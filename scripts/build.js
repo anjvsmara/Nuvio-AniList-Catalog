@@ -63,14 +63,22 @@ async function anilistPost(payload, label) {
         let errorPayload;
         try { errorPayload = JSON.parse(bodyText); } catch {}
         const errors = errorPayload?.errors;
-        const isGraphqlNotFound = errorPayload?.data == null &&
-          Array.isArray(errors) && errors.length > 0 &&
+        const isGraphqlNotFound = Array.isArray(errors) && errors.length > 0 &&
           errors.every(x => Number(x.status) === 404 && /^not found\.?$/i.test(String(x.message || "").trim()) &&
             !/use POST request/i.test(String(x.hint || "")));
         if (isGraphqlNotFound) {
           const notFound = new Error((label || "AniList") + " confirmed GraphQL 404: Media not found");
           notFound.code = "ANILIST_MEDIA_NOT_FOUND";
           throw notFound;
+        }
+        if (errorPayload) {
+          console.warn((label || "AniList") + " 404 GraphQL diagnostic:", JSON.stringify({
+            hasData: Object.prototype.hasOwnProperty.call(errorPayload, "data"),
+            dataIsNull: errorPayload.data === null,
+            errors: Array.isArray(errors) ? errors.slice(0, 12).map(x => ({
+              message: x.message, status: x.status, hint: x.hint || null
+            })) : null
+          }));
         }
       }
 

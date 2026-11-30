@@ -1,7 +1,7 @@
 const REPO = "anjvsmara/Nuvio-AniList-Catalog";
 const CACHE_SECONDS = 60 * 60;
 const MANIFEST_CACHE_SECONDS = 60;
-const CACHE_VERSION = "v7";
+const CACHE_VERSION = "v8";
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Access-Control-Allow-Origin": "*",
@@ -89,7 +89,9 @@ export default {
     }
 
     const headers = new Headers(JSON_HEADERS);
-    headers.set("Cache-Control", "public, max-age=" + cacheSeconds + ", s-maxage=" + cacheSeconds);
+    headers.set("Cache-Control", isManifest
+      ? "public, max-age=" + cacheSeconds + ", s-maxage=" + cacheSeconds
+      : "no-cache, must-revalidate");
     headers.set("X-Catalog-Source-Branch", branch);
     headers.set("X-Catalog-Cache", "MISS");
     const response = new Response(body, { status: 200, headers });

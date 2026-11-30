@@ -176,7 +176,9 @@ for (const item of seasonalDefinitions) {
     jikanSeason(2026, item.season, false),
     jikanSeason(2026, item.season, true)
   ]);
-  seasonalMal[item.id] = { fresh, continuing };
+  const freshIds = new Set(fresh.map(x => x.mal_id));
+  const onlyContinuing = continuing.filter(x => !freshIds.has(x.mal_id));
+  seasonalMal[item.id] = { fresh, continuing: onlyContinuing };
   console.log(item.id + " MAL TV New:", fresh.length, "TV Continuing:", continuing.length);
 }
 

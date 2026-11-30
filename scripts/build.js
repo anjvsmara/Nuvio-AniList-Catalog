@@ -233,10 +233,6 @@ const seasonalDefinitions = [
 ];
 
 const catalogs = {
-  "currently-airing": (await anilist({
-    page: 1, perPage: PAGE_SIZE, sort: ["POPULARITY_DESC"],
-    status: "RELEASING", minScore: 50, minPopularity: 5000, format: "TV"
-  })).sort((a, b) => Number(b.nextAiringEpisode?.episode || 0) - Number(a.nextAiringEpisode?.episode || 0)),
   "top-rated": await anilist({
     page: 1, perPage: PAGE_SIZE, sort: ["POPULARITY_DESC"],
     minScore: 70, minPopularity: 5000, format: "TV"

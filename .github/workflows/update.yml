@@ -1,6 +1,11 @@
 name: Update Seasonal and Top Rated catalogs
 
 on:
+  push:
+    branches: [test-airing-history]
+    paths:
+      - .github/workflows/update.yml
+      - scripts/build.js
   workflow_dispatch:
   schedule:
     # Sunday 04:00 WIB

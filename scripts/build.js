@@ -62,21 +62,41 @@ async function kitsuFetch(url) {
 let lastJikanRequest = 0;
 const JIKAN_DELAY = 1100;
 
+async function jikanRequest(url) {
+  let lastError;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const wait = JIKAN_DELAY - (Date.now() - lastJikanRequest);
+    if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
+    lastJikanRequest = Date.now();
+    try {
+      const response = await fetch(url, {
+        headers: { Accept: "application/json", "User-Agent": "Nuvio-AniList-Catalog/0.5.0" },
+        signal: AbortSignal.timeout(30000)
+      });
+      if (response.ok) return response.json();
+      const body = await response.text();
+      lastError = new Error("Jikan HTTP " + response.status + " :: " + body.slice(0, 180));
+      if (![408, 429, 500, 502, 503, 504].includes(response.status)) throw lastError;
+      const retryAfter = Number(response.headers.get("retry-after")) || (2 ** attempt * 2);
+      await new Promise(resolve => setTimeout(resolve, Math.min(retryAfter * 1000, 30000)));
+    } catch (error) {
+      lastError = error;
+      if (attempt === 4) break;
+      await new Promise(resolve => setTimeout(resolve, Math.min(2000 * (2 ** attempt), 30000)));
+    }
+  }
+  throw new Error("Jikan request failed after retries: " + (lastError?.message || "unknown error"));
+}
+
 async function jikanSeason(year, season, continuing) {
   const all = [];
   let page = 1;
   let hasNext = true;
   while (hasNext) {
-    const wait = JIKAN_DELAY - (Date.now() - lastJikanRequest);
-    if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
     const params = new URLSearchParams({ page: String(page), limit: "25", sfw: "true" });
     if (continuing) params.set("continuing", "true");
-    lastJikanRequest = Date.now();
-    const response = await fetch(JIKAN_API + "/seasons/" + year + "/" + season.toLowerCase() + "?" + params.toString(), {
-      headers: { Accept: "application/json" }
-    });
-    if (!response.ok) throw new Error("Jikan HTTP " + response.status + " for " + year + "/" + season + " page " + page);
-    const json = await response.json();
+    const url = JIKAN_API + "/seasons/" + year + "/" + season.toLowerCase() + "?" + params.toString();
+    const json = await jikanRequest(url);
     all.push(...(json.data || []).filter(x => x.type === "TV"));
     hasNext = Boolean(json.pagination?.has_next_page);
     page++;

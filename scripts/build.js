@@ -3,7 +3,7 @@ import path from "node:path";
 
 const ANILIST_API = "https://graphql.anilist.co";
 const KITSU_API = "https://kitsu.io/api/edge";
-const JIKAN_API = "https://api.jikan.moe/v4";
+const JIKAN_API = "https://jikan.lucashdo.com/v1";
 const OUT = process.env.OUT_DIR || ".";
 const PAGE_SIZE = 50;
 const KITSU_DELAY = 400;
@@ -89,20 +89,18 @@ async function jikanRequest(url) {
 }
 
 async function jikanSeason(year, season, continuing) {
-  const all = [];
-  let page = 1;
-  let hasNext = true;
-  while (hasNext) {
-    const params = new URLSearchParams({ page: String(page), limit: "25", sfw: "true" });
-    if (continuing) params.set("continuing", "true");
-    const url = JIKAN_API + "/seasons/" + year + "/" + season.toLowerCase() + "?" + params.toString();
-    const json = await jikanRequest(url);
-    all.push(...(json.data || []).filter(x => x.type === "TV"));
-    hasNext = Boolean(json.pagination?.has_next_page);
-    page++;
-    if (page > 40) throw new Error("Jikan pagination safety limit reached");
+  const params = new URLSearchParams();
+  if (!continuing) params.set("continuing", "false");
+  const suffix = params.toString() ? "?" + params.toString() : "";
+  const json = await jikanRequest(
+    JIKAN_API + "/seasons/" + year + "/" + season.toLowerCase() + suffix
+  );
+  if (!Array.isArray(json.data)) {
+    throw new Error("Season API returned an invalid data payload for " + year + "/" + season);
   }
-  return all;
+  return json.data.filter(x =>
+    x.type === "TV" && (continuing ? x.continuing === true : x.continuing !== true)
+  );
 }
 
 async function anilistByMalIds(entries) {
@@ -196,8 +194,8 @@ for (const item of seasonalDefinitions) {
     jikanSeason(2026, item.season, false),
     jikanSeason(2026, item.season, true)
   ]);
-  const freshIds = new Set(fresh.map(x => x.mal_id));
-  const onlyContinuing = continuing.filter(x => !freshIds.has(x.mal_id));
+  const freshIds = new Set(fresh.map(x => x.malId));
+  const onlyContinuing = continuing.filter(x => x.continuing === true && !freshIds.has(x.malId));
   seasonalMal[item.id] = { fresh, continuing: onlyContinuing };
   console.log(item.id + " MAL TV New:", fresh.length, "TV Continuing:", continuing.length);
 }
@@ -207,7 +205,7 @@ const anilistByMal = await anilistByMalIds(allSeasonalMal);
 
 for (const item of seasonalDefinitions) {
   const groups = seasonalMal[item.id];
-  catalogs[item.id] = groups.fresh.map(x => anilistByMal.get(x.mal_id)).filter(Boolean);
+  catalogs[item.id] = groups.fresh.map(x => anilistByMal.get(x.malId)).filter(Boolean);
   catalogs[item.id + "-continuing"] = groups.continuing.map(x => anilistByMal.get(x.mal_id)).filter(Boolean);
   console.log(item.id, "AniList matches:",
     catalogs[item.id].length + "/" + groups.fresh.length,

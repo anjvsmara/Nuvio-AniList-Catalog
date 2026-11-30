@@ -2,10 +2,12 @@ name: Update Airing Now catalog
 
 on:
   push:
-    branches: [main]
+    branches: [main, testing]
     paths:
       - .github/workflows/update-airing.yml
       - scripts/build-airing.js
+      - tests/airing-now.test.js
+      - data/airing-exclude.json
   workflow_dispatch:
   schedule:
     # Every 6 hours: 04:00, 10:00, 16:00, 22:00 WIB
@@ -19,32 +21,35 @@ permissions:
   contents: write
 
 jobs:
-  sort:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v5
       - name: Sync latest branch before building
         run: |
-          git fetch origin "${GITHUB_REF_NAME}"
-          git reset --hard "origin/${GITHUB_REF_NAME}"
+          git fetch origin "\${GITHUB_REF_NAME}"
+          git reset --hard "origin/\${GITHUB_REF_NAME}"
       - name: Setup Node
         uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Validate JavaScript syntax
         run: node --check scripts/build.js && node --check scripts/build-airing.js
-      - name: Build Airing Now with persistent schedule cache
+      - name: Run Airing Now unit tests
+        run: node --test tests/airing-now.test.js
+      - name: Build dynamic Airing Now catalog
         run: node scripts/build-airing.js
-      - name: Publish only Airing Now
+      - name: Publish only Airing Now and its cache
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add catalog/series/currently-airing.json data/airing-cache.json
           if git diff --cached --quiet; then
-            echo "Airing Now order is unchanged."
+            echo "Airing Now catalog and cache are unchanged."
           else
-            git commit -m "chore: sort Airing Now by latest aired episode"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            git commit -m "chore: refresh dynamic Airing Now catalog"
+            git pull --rebase origin "\${GITHUB_REF_NAME}"
+            git push origin "HEAD:\${GITHUB_REF_NAME}"
           fi

@@ -42,11 +42,12 @@ jobs:
             catalog/series/spring-2026.json \
             catalog/series/winter-2026.json \
             catalog/series/top-rated.json \
-            catalog/movie/top-rated-movies.json
+            catalog/movie/top-rated-movies.json \
+            data/mapping-cache.json
           if git diff --cached --quiet; then
             echo "No weekly catalog changes."
           else
-            git commit -m "chore: update seasonal and top rated catalogs"
+            git commit -m "chore: update weekly catalogs and mapping cache"
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

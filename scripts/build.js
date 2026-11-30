@@ -81,7 +81,8 @@ async function kitsuFetch(url) {
 
   for (let attempt = 0; attempt < 4; attempt++) {
     const response = await fetch(url, {
-      headers: { Accept: "application/vnd.api+json" }
+      headers: { Accept: "application/vnd.api+json" },
+      signal: AbortSignal.timeout(20000)
     });
     if (response.ok) return response.json();
 
@@ -140,10 +141,25 @@ async function jikanSeason(year, season, continuing) {
 }
 
 async function anilistByMalIds(entries) {
-  const unique = [...new Set(entries.map(x => x.malId).filter(Boolean))];
+  const unique = [...new Set(entries.map(x => String(x.malId || "")).filter(Boolean))];
   const found = new Map();
-  const batchSize = 10;
+  const pending = [];
+  const now = Date.now();
 
+  for (const id of unique) {
+    const cached = mappingCache.malToAniList[id];
+    const ttl = cached?.media ? POSITIVE_CACHE_TTL : NEGATIVE_CACHE_TTL;
+    if (cached && now - Number(cached.cachedAt || 0) < ttl) {
+      if (cached.media?.id) found.set(id, cached.media);
+      continue;
+    }
+    pending.push(id);
+  }
+
+  const cacheHits = unique.length - pending.length;
+  console.log("AniList MAL cache:", cacheHits + "/" + unique.length, "hits;", pending.length, "API lookups needed");
+
+  const batchSize = 10;
   async function mapBatch(batch, label) {
     const fields = batch.map((id, index) =>
       "m" + index + ": Media(idMal: " + Number(id) + ", type: ANIME) { id title { romaji english native } description(asHtml: false) coverImage { extraLarge large } bannerImage averageScore seasonYear genres duration }"
@@ -151,13 +167,8 @@ async function anilistByMalIds(entries) {
 
     let json;
     try {
-      json = await anilistPost(
-        { query: "query { " + fields + " }" },
-        label
-      );
+      json = await anilistPost({ query: "query { " + fields + " }" }, label);
     } catch (error) {
-      // AniList can return HTTP 404 when a GraphQL alias contains an unknown MAL ID.
-      // Split the batch so valid IDs still resolve; skip only the individual bad ID.
       if (/HTTP 404/.test(error.message) && batch.length > 1) {
         const middle = Math.ceil(batch.length / 2);
         console.warn(label + " returned 404; splitting batch", batch.length, "into", middle, "and", batch.length - middle);
@@ -166,22 +177,30 @@ async function anilistByMalIds(entries) {
         return;
       }
       if (/HTTP 404/.test(error.message) && batch.length === 1) {
-        console.warn("AniList has no MAL mapping for ID", batch[0], "- skipping");
+        mappingCache.malToAniList[batch[0]] = { cachedAt: Date.now(), notFound: true };
+        console.warn("AniList has no MAL mapping for ID", batch[0], "- negative result cached");
         return;
       }
       throw error;
     }
 
     for (let j = 0; j < batch.length; j++) {
+      const id = batch[j];
       const media = json.data?.["m" + j];
-      if (media?.id) found.set(batch[j], media);
+      if (media?.id) {
+        found.set(id, media);
+        mappingCache.malToAniList[id] = { cachedAt: Date.now(), media };
+      } else {
+        mappingCache.malToAniList[id] = { cachedAt: Date.now(), notFound: true };
+      }
     }
   }
 
-  for (let i = 0; i < unique.length; i += batchSize) {
-    const batch = unique.slice(i, i + batchSize);
+  for (let i = 0; i < pending.length; i += batchSize) {
+    const batch = pending.slice(i, i + batchSize);
     await mapBatch(batch, "AniList MAL mapping batch " + (Math.floor(i / batchSize) + 1));
-    console.log("AniList MAL mapping:", Math.min(i + batch.length, unique.length) + "/" + unique.length);
+    await saveMappingCache();
+    console.log("AniList MAL API mapping:", Math.min(i + batch.length, pending.length) + "/" + pending.length, "uncached IDs");
   }
   return found;
 }
@@ -223,6 +242,39 @@ async function writeJson(file, data) {
   const full = path.join(OUT, file);
   await fs.mkdir(path.dirname(full), { recursive: true });
   await fs.writeFile(full, JSON.stringify(data, null, 2) + "\n");
+}
+
+const CACHE_PATH = path.join(OUT, "data", "mapping-cache.json");
+const POSITIVE_CACHE_TTL = 180 * 24 * 60 * 60 * 1000;
+const NEGATIVE_CACHE_TTL = 14 * 24 * 60 * 60 * 1000;
+
+async function loadMappingCache() {
+  try {
+    const parsed = JSON.parse(await fs.readFile(CACHE_PATH, "utf8"));
+    if (parsed.version !== 1 || !parsed.malToAniList || !parsed.anilistToKitsu) {
+      throw new Error("Unsupported mapping cache structure");
+    }
+    console.log("Loaded mapping cache:",
+      Object.keys(parsed.malToAniList).length, "MAL entries;",
+      Object.keys(parsed.anilistToKitsu).length, "Kitsu entries");
+    return parsed;
+  } catch (error) {
+    if (error.code === "ENOENT") {
+      console.log("No mapping cache yet; this build will warm it.");
+      return { version: 1, updatedAt: null, malToAniList: {}, anilistToKitsu: {} };
+    }
+    throw new Error("Cannot read mapping cache safely: " + error.message);
+  }
+}
+
+const mappingCache = await loadMappingCache();
+
+async function saveMappingCache() {
+  mappingCache.updatedAt = new Date().toISOString();
+  await fs.mkdir(path.dirname(CACHE_PATH), { recursive: true });
+  const temp = CACHE_PATH + ".tmp";
+  await fs.writeFile(temp, JSON.stringify(mappingCache, null, 2) + String.fromCharCode(10));
+  await fs.rename(temp, CACHE_PATH);
 }
 
 const seasonalDefinitions = [
@@ -269,15 +321,35 @@ for (const entries of Object.values(catalogs)) {
 }
 
 const idByAniList = new Map();
+let kitsuCacheHits = 0;
+let kitsuLookups = 0;
 for (const m of uniqueAniList.values()) {
+  const key = String(m.id);
+  const cached = mappingCache.anilistToKitsu[key];
+  const ttl = cached?.kitsuId ? POSITIVE_CACHE_TTL : NEGATIVE_CACHE_TTL;
+  if (cached && Date.now() - Number(cached.cachedAt || 0) < ttl) {
+    if (cached.kitsuId) idByAniList.set(m.id, String(cached.kitsuId));
+    kitsuCacheHits++;
+    continue;
+  }
+
   try {
     const kitsuId = await findKitsuId(m.id);
-    if (kitsuId) idByAniList.set(m.id, kitsuId);
-    else console.warn("No Kitsu mapping for AniList ID", m.id);
+    mappingCache.anilistToKitsu[key] = kitsuId
+      ? { cachedAt: Date.now(), kitsuId: String(kitsuId) }
+      : { cachedAt: Date.now(), notFound: true };
+    if (kitsuId) idByAniList.set(m.id, String(kitsuId));
+    else console.warn("No Kitsu mapping for AniList ID", m.id, "- negative result cached");
   } catch (error) {
     console.warn("Kitsu mapping failed for AniList ID", m.id, error.message);
   }
+
+  kitsuLookups++;
+  if (kitsuLookups % 25 === 0) await saveMappingCache();
 }
+await saveMappingCache();
+console.log("Kitsu mapping cache:", kitsuCacheHits, "hits;", kitsuLookups, "API lookups;");
+console.log("Kitsu IDs resolved:", idByAniList.size + "/" + uniqueAniList.size);
 
 let totalBuilt = 0;
 for (const [catalogId, entries] of Object.entries(catalogs)) {

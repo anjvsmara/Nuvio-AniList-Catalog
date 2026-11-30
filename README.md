@@ -32,3 +32,13 @@ The workflows have separate concurrency groups and publish only their own catalo
 - Anime without an AniList-to-Kitsu mapping are skipped in the weekly catalogs.
 - If mappings fail entirely, the weekly build fails rather than publishing empty catalogs.
 - Airing Now titles without a matching aired schedule in the latest 365 days remain in the catalog at the bottom, preserving their original relative order.
+
+
+### Mapping cache
+
+The weekly builder stores MAL-to-AniList media matches and AniList-to-Kitsu IDs in
+`data/mapping-cache.json`. Existing successful matches are reused between builds;
+new IDs are looked up and added automatically. Positive entries are refreshed after
+180 days, while negative results expire after 14 days. Temporary API failures are
+not cached. The first build warms the cache; subsequent weekly builds should require
+far fewer AniList and Kitsu mapping requests.

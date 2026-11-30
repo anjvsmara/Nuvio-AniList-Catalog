@@ -1,8 +1,8 @@
 {
   "id": "com.anjvsmara.nuvio.anilist",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "name": "AniList Anime Catalog",
-  "description": "AniList anime discovery catalog using Kitsu IDs; metadata is resolved by Nuvio's configured metadata addons.",
+  "description": "AniList discovery catalogs with MAL-style seasonal TV New and TV Continuing lists via Jikan; metadata is resolved by Nuvio's configured metadata addons.",
   "types": [
     "series"
   ],
@@ -25,25 +25,49 @@
     {
       "type": "series",
       "id": "winter-2026",
-      "name": "Winter 2026",
+      "name": "Winter 2026 · TV New",
+      "extra": []
+    },
+    {
+      "type": "series",
+      "id": "winter-2026-continuing",
+      "name": "Winter 2026 · TV Continuing",
       "extra": []
     },
     {
       "type": "series",
       "id": "spring-2026",
-      "name": "Spring 2026",
+      "name": "Spring 2026 · TV New",
+      "extra": []
+    },
+    {
+      "type": "series",
+      "id": "spring-2026-continuing",
+      "name": "Spring 2026 · TV Continuing",
       "extra": []
     },
     {
       "type": "series",
       "id": "summer-2026",
-      "name": "Summer 2026",
+      "name": "Summer 2026 · TV New",
+      "extra": []
+    },
+    {
+      "type": "series",
+      "id": "summer-2026-continuing",
+      "name": "Summer 2026 · TV Continuing",
       "extra": []
     },
     {
       "type": "series",
       "id": "fall-2026",
-      "name": "Fall 2026",
+      "name": "Fall 2026 · TV New",
+      "extra": []
+    },
+    {
+      "type": "series",
+      "id": "fall-2026-continuing",
+      "name": "Fall 2026 · TV Continuing",
       "extra": []
     }
   ]

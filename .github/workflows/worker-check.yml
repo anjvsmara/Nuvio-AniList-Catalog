@@ -1,0 +1,31 @@
+name: Validate catalog Worker
+
+on:
+  push:
+    branches: [testing]
+    paths:
+      - worker/**
+      - tests/worker.test.js
+      - wrangler.toml
+      - package.json
+      - .github/workflows/worker-check.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  worker-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --ignore-scripts
+      - name: Validate Worker and run tests
+        run: npm run worker:check

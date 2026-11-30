@@ -75,7 +75,7 @@ jobs:
                 latestAiredAt: schedule?.airingAt || null,
                 latestAiredWIB: schedule ? new Date(schedule.airingAt*1000).toLocaleString('sv-SE',{timeZone:'Asia/Jakarta'}) : null,
                 latestEpisode: schedule?.episode || null,
-                fallbackNextEpisode: !schedule ? media.find(x=>x.id===anilistId)?.nextAiringEpisode?.episode || null : null,
+                fallbackNextEpisode: null,
                 originalIndex: originalOrder.get(item.id)
               };
             }).sort((a,b) => {

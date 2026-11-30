@@ -1,18 +1,18 @@
 const REPO = "anjvsmara/Nuvio-AniList-Catalog";
-const CACHE_SECONDS = 6 * 60 * 60;
+const CACHE_SECONDS = 60 * 60;
 const MANIFEST_CACHE_SECONDS = 60;
-const CACHE_VERSION = "v5";
+const CACHE_VERSION = "v6";
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
-  "Cache-Control": "public, max-age=21600, s-maxage=21600"
+  "Cache-Control": "public, max-age=3600, s-maxage=3600"
 };
 
 export function resolveCatalogPath(pathname) {
   if (pathname === "/" || pathname === "/manifest.json") return "manifest.json";
-  if (/^\/catalog\/(series|movie)\/[a-z0-9-]+\.json$/.test(pathname)) {
+  if (/^\\/catalog\\/(series|movie)\\/[a-z0-9-]+\\.json$/.test(pathname)) {
     return pathname.slice(1);
   }
   return null;

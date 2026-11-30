@@ -1,6 +1,6 @@
 {
   "id": "com.anjvsmara.nuvio.anilist",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "name": "AniList Anime Catalog",
   "description": "AniList anime discovery catalog using Kitsu IDs; metadata is resolved by Nuvio's configured metadata addons.",
   "types": [
@@ -20,6 +20,30 @@
       "type": "series",
       "id": "top-rated",
       "name": "Top Rated",
+      "extra": []
+    },
+    {
+      "type": "series",
+      "id": "winter-2026",
+      "name": "Winter 2026",
+      "extra": []
+    },
+    {
+      "type": "series",
+      "id": "spring-2026",
+      "name": "Spring 2026",
+      "extra": []
+    },
+    {
+      "type": "series",
+      "id": "summer-2026",
+      "name": "Summer 2026",
+      "extra": []
+    },
+    {
+      "type": "series",
+      "id": "fall-2026",
+      "name": "Fall 2026",
       "extra": []
     }
   ]

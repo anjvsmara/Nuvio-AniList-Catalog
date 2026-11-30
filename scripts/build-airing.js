@@ -36,13 +36,13 @@ export function catalogItem(m, kitsuId) {
   return JSON.parse(JSON.stringify(value, (k, v) => v === undefined || v === "" ? undefined : v));
 }
 export function validateReleasingMedia(media) {
-  if (!Array.isArray(media) || !media.length) throw new Error("AniList returned an empty RELEASING TV/ONA catalog; refusing to publish");
+  if (!Array.isArray(media) || !media.length) throw new Error("AniList returned an empty RELEASING TV catalog; refusing to publish");
   const seen = new Set();
   for (const m of media) {
     if (!Number.isInteger(m?.id) || m.id <= 0 || seen.has(m.id)) throw new Error("AniList returned an invalid or duplicate media ID");
     seen.add(m.id);
-    if (m.type !== "ANIME" || !["TV", "ONA"].includes(m.format) || m.status !== "RELEASING" || m.isAdult) {
-      throw new Error("AniList returned media outside the RELEASING non-adult TV/ONA filter: " + m.id);
+    if (m.type !== "ANIME" || m.format !== "TV" || m.status !== "RELEASING" || m.isAdult) {
+      throw new Error("AniList returned media outside the RELEASING non-adult TV filter: " + m.id);
     }
     if (!m.title || !(m.coverImage?.extraLarge || m.coverImage?.large)) throw new Error("AniList media " + m.id + " lacks title/cover metadata");
   }
@@ -125,7 +125,7 @@ async function discoverReleasing() {
   const all = [];
   for (let page = 1; page <= MAX_MEDIA_PAGES; page++) {
     const query = "query { Page(page: " + page + ", perPage: " + PAGE_SIZE + ") { " +
-      "pageInfo { hasNextPage } media(type: ANIME, format_in: [TV, ONA], status: RELEASING, isAdult: false, sort: POPULARITY_DESC) { " +
+      "pageInfo { hasNextPage } media(type: ANIME, format: TV, status: RELEASING, isAdult: false, sort: POPULARITY_DESC) { " +
       "id type format status isAdult title { romaji english native } description(asHtml: false) " +
       "coverImage { extraLarge large } bannerImage averageScore seasonYear genres duration } } }";
     const result = (await anilist(query, "AniList RELEASING page " + page))?.Page;
@@ -228,7 +228,7 @@ export async function main() {
   const excluded = await readExclusions(), now = Math.floor(Date.now() / 1000), cache = await readCache();
   console.log("Airing cache", Object.keys(cache.byAniListId).length, "schedule entries;", Object.keys(cache.kitsuByAniListId).length, "mapping entries");
   const media = await discoverReleasing();
-  console.log("Discovered RELEASING TV + ONA anime:", media.length);
+  console.log("Discovered RELEASING TV anime:", media.length);
   const kitsu = await resolveKitsu(media, cache, now);
   const unmapped = media.filter(m => !kitsu.has(m.id));
   const included = media.filter(m => kitsu.has(m.id) && !excluded.has(kitsu.get(m.id)));

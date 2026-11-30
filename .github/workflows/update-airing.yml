@@ -39,5 +39,6 @@ jobs:
             echo "Airing Now order is unchanged."
           else
             git commit -m "chore: sort Airing Now by latest aired episode"
-            git push
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

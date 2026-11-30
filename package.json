@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.js",
-    "worker:check": "node --check worker/index.js && node --test tests/worker.test.js",
+    "test": "node --test tests/*.test.js",
+    "worker:check": "node --check worker/index.js && npm test",
     "deploy": "wrangler deploy",
     "preview": "wrangler preview"
   },

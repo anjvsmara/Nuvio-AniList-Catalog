@@ -18,7 +18,7 @@ test("OPTIONS responds with CORS headers without reading upstream", async () => 
   assert.equal(response.headers.get("Access-Control-Allow-Origin"), "*");
 });
 
-test("GET reads from the configured branch and sets six-hour cache headers", async () => {
+test("GET reads the configured branch and applies the short manifest cache", async () => {
   const oldFetch = globalThis.fetch;
   const oldCaches = globalThis.caches;
   const stored = new Map();
@@ -41,7 +41,7 @@ test("GET reads from the configured branch and sets six-hour cache headers", asy
     assert.equal(response.headers.get("Cache-Control"), "public, max-age=60, s-maxage=60");
     assert.equal(response.headers.get("X-Catalog-Source-Branch"), "testing");
     assert.equal(response.headers.get("X-Catalog-Cache"), "MISS");
-    assert.match(requestedUrl, /Nuvio-AniList-Catalog\/testing\/manifest\.json$/);
+    assert.match(requestedUrl, /Nuvio-AniList-Catalog\/testing\/manifest\.json\?catalog-cache-version=v4$/);
     assert.deepEqual(await response.json(), { id: "test-addon" });
   } finally {
     globalThis.fetch = oldFetch;

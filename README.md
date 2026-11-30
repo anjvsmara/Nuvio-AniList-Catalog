@@ -21,7 +21,7 @@ This addon exposes catalog resources only; it does not provide metadata or episo
 - AniList is queried every 6 hours for the complete paginated list of non-adult TV anime with status RELEASING.
 - Every discovered AniList ID is resolved to a Kitsu ID. Successful mappings are cached for 180 days; confirmed missing mappings are cached for 14 days.
 - Titles no longer returned as RELEASING automatically leave Airing Now on the next successful run.
-- Conan (kitsu:210), Doraemon (kitsu:5443), and Crayon Shin-chan (kitsu:856) remain excluded through data/airing-exclude.json.
+- The manual exclusion list in data/airing-exclude.json removes Conan (210), Doraemon (5443), Crayon Shin-chan (856), Chibi Maruko-chan (4445), Ninjala the Animation (45575), Sore Ike! Anpanman (1766), Nintama Rantarou (1078), and Sirotan (51013).
 - The latest actually-aired episode is used for sorting. Future episodes are never used. Titles without a schedule in the 365-day lookup window remain at the bottom in AniList popularity order.
 - data/airing-cache.json stores schedule history and AniList-to-Kitsu mappings. Existing version-1 schedule cache is migrated in memory to version 2.
 - API/network errors, invalid JSON/GraphQL payloads, incomplete pagination, unexpectedly low Kitsu mapping coverage, duplicate IDs, or empty results stop the build. The workflow does not commit a partial catalog or advance the successful-check checkpoint.
@@ -33,7 +33,7 @@ The `catalogs` Worker serves only `manifest.json` and catalog JSON files from th
 
 - Production Worker reads the `main` branch.
 - Worker Preview reads the `testing` branch.
-- Manifest and catalog JSON responses use a six-hour HTTP/edge cache (`max-age=21600`).
+- Manifest responses use a 60-second HTTP/edge cache; catalog JSON responses use a six-hour cache (`max-age=21600`).
 - Only the manifest and paths under `catalog/series/` or `catalog/movie/` are exposed. Cache and source data files are not public routes.
 - The Worker returns an error rather than caching an invalid JSON response or a failed upstream request.
 - The Cloudflare build check is `npm run worker:check`; do not use `npm run build` as the Worker build command because that command rebuilds the full static catalogs and calls the external anime APIs.
@@ -42,7 +42,7 @@ The Nuvio install URL after production deployment will be `https://catalogs.anjv
 
 ## Update schedule
 
-- **Airing Now:** every 6 hours (04:00, 10:00, 16:00, 22:00 WIB). The workflow publishes only catalog/series/currently-airing.json and data/airing-cache.json.
+- **Airing Now:** dynamically discovers and refreshes the complete RELEASING list every 6 hours (04:00, 10:00, 16:00, 22:00 WIB) on `main`; the `testing` branch can be refreshed by push or manual dispatch. It publishes only catalog/series/currently-airing.json and data/airing-cache.json.
 - **Seasonal + Top Rated:** weekly, Sunday at 05:00 WIB. Its workflow rebuilds and publishes only the six seasonal and Top Rated catalog files.
 - The Airing Now workflow supports manual dispatch on the testing branch. Scheduled runs remain on the repository's default branch (main).
 

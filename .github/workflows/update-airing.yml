@@ -2,16 +2,19 @@ name: Update Airing Now catalog
 
 on:
   push:
-    branches: [testing]
+    branches: [main, testing]
     paths:
       - .github/workflows/update-airing.yml
       - scripts/build-airing.js
       - tests/airing-now.test.js
       - data/airing-exclude.json
   workflow_dispatch:
+  schedule:
+    # Every 6 hours: 04:00, 10:00, 16:00, 22:00 WIB
+    - cron: "0 3,9,15,21 * * *"
 
 concurrency:
-  group: nuvio-catalog-testing
+  group: nuvio-catalog-${{ github.ref_name }}
   cancel-in-progress: false
 
 permissions:
@@ -24,7 +27,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
-      - name: Sync latest testing branch before building
+      - name: Sync latest branch before building
         run: |
           git fetch origin "${GITHUB_REF_NAME}"
           git reset --hard "origin/${GITHUB_REF_NAME}"
@@ -34,11 +37,11 @@ jobs:
           node-version: 22
       - name: Validate JavaScript syntax
         run: node --check scripts/build.js && node --check scripts/build-airing.js
-      - name: Run Airing Now unit tests
-        run: node --test tests/airing-now.test.js
+      - name: Run catalog tests
+        run: npm test
       - name: Build dynamic Airing Now catalog
         run: node scripts/build-airing.js
-      - name: Publish only Airing Now and its cache to testing
+      - name: Publish only Airing Now and its cache
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -46,7 +49,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Airing Now catalog and cache are unchanged."
           else
-            git commit -m "test: refresh dynamic Airing Now catalog"
+            git commit -m "chore: refresh dynamic Airing Now catalog"
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

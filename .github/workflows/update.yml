@@ -2,7 +2,7 @@ name: Update Seasonal and Top Rated catalogs
 
 on:
   push:
-    branches: [main]
+    branches: [main, testing]
     paths:
       - .github/workflows/update.yml
       - scripts/build.js
@@ -12,7 +12,7 @@ on:
     - cron: "0 22 * * 6"
 
 concurrency:
-  group: nuvio-catalog-publish
+  group: nuvio-catalog-${{ github.ref_name }}
   cancel-in-progress: false
 
 permissions:
@@ -34,11 +34,12 @@ jobs:
           node-version: 22
       - name: Validate JavaScript syntax
         run: node --check scripts/build.js && node --check scripts/build-airing.js
+      - name: Run catalog tests
+        run: npm test
       - name: Build Seasonal and Top Rated catalogs
         run: |
-          rm -rf meta
           node scripts/build.js
-      - name: Publish only the six weekly catalogs
+      - name: Publish only the four seasonal and two Top Rated catalogs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

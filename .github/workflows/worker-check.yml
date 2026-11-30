@@ -1,0 +1,36 @@
+name: Validate catalog Worker and project tests
+
+on:
+  push:
+    branches: [main, testing]
+    paths:
+      - .github/workflows/**
+      - scripts/**
+      - tests/**
+      - worker/**
+      - data/airing-exclude.json
+      - manifest.json
+      - package.json
+      - wrangler.toml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  worker-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --ignore-scripts
+      - name: Validate Worker and run all tests
+        run: npm run worker:check
+      - name: Validate Wrangler configuration without deploying
+        run: npx wrangler deploy --dry-run

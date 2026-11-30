@@ -2,25 +2,28 @@ name: Update Airing Now catalog
 
 on:
   push:
-    branches: [main]
+    branches: [main, testing]
     paths:
       - .github/workflows/update-airing.yml
       - scripts/build-airing.js
+      - tests/airing-now.test.js
+      - data/airing-exclude.json
   workflow_dispatch:
   schedule:
     # Every 6 hours: 04:00, 10:00, 16:00, 22:00 WIB
     - cron: "0 3,9,15,21 * * *"
 
 concurrency:
-  group: nuvio-catalog-publish
+  group: nuvio-catalog-${{ github.ref_name }}
   cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  sort:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -34,17 +37,19 @@ jobs:
           node-version: 22
       - name: Validate JavaScript syntax
         run: node --check scripts/build.js && node --check scripts/build-airing.js
-      - name: Build Airing Now with persistent schedule cache
+      - name: Run catalog tests
+        run: npm test
+      - name: Build dynamic Airing Now catalog
         run: node scripts/build-airing.js
-      - name: Publish only Airing Now
+      - name: Publish only Airing Now and its cache
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add catalog/series/currently-airing.json data/airing-cache.json
           if git diff --cached --quiet; then
-            echo "Airing Now order is unchanged."
+            echo "Airing Now catalog and cache are unchanged."
           else
-            git commit -m "chore: sort Airing Now by latest aired episode"
+            git commit -m "chore: refresh dynamic Airing Now catalog"
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

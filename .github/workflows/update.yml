@@ -8,7 +8,7 @@ on:
       - scripts/build.js
   workflow_dispatch:
   schedule:
-    # Sunday 05:00 WIB
+    # Sunday 05:00 WIB (Saturday 22:00 UTC) — branch test
     - cron: "0 22 * * 6"
 
 concurrency:
@@ -28,6 +28,8 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Validate JavaScript syntax
+        run: node --check scripts/build.js && node --check scripts/build-airing.js
       - name: Build Seasonal and Top Rated catalogs
         run: |
           rm -rf meta

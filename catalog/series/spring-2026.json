@@ -1,6 +1,23 @@
 {
   "metas": [
     {
+      "id": "kitsu:46043",
+      "type": "series",
+      "name": "Witch Hat Atelier",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx147105-rwOX8qyUy8gV.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/147105-fTjmRrILFixZ.jpg",
+      "description": "In a world where everyone takes wonders like magic spells and dragons for granted, Coco is a girl with a simple dream: she wants to be a witch. But everybody knows magicians are born, not made, and Coco was not born with a gift for magic. Resigned to her un-magical life, Coco is about to give up on her dream to become a witch … until the day she meets Qifrey, a mysterious, traveling magician. After secretly seeing Qifrey perform magic in a way she’s never seen before, Coco soon learns what everybody “knows” might not be the truth, and discovers that her magical dream may not be as far away as it may seem... <br>\n<br>\n(Source: Kodansha USA) <br><br>\n\n<i>Note: Tongari Boushi no Atelier episode 2 was streamed a week in advance on Crunchyroll, ABEMA, and Netflix, alongside episode 1. Streaming is one week ahead of the TV broadcast.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Fantasy"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "8.5"
+    },
+    {
       "id": "kitsu:49746",
       "type": "series",
       "name": "Re:ZERO -Starting Life in Another World- Season 4",
@@ -40,6 +57,22 @@
       "imdbRating": "8.3"
     },
     {
+      "id": "kitsu:49194",
+      "type": "series",
+      "name": "Classroom of the Elite 4th Season: Second Year, First Semester",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180745-OEZaBeEdWozn.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/180745-Iicz1F6Kuj4e.jpg",
+      "description": "As Ayanokouji and his classmates begin their second year at the Advanced Nurturing High School, they’re greeted by a fresh gauntlet of exams and a fresh batch of rather unique first-year students. They’ll have to get to know each other quickly, because the first special exam pairs the first-years with the second-years on a written test—with only the second-years facing expulsion if their team performs poorly! Worse yet? It seems one of the new first-years is also from the White Room. Can Ayanokouji avoid expulsion while sussing out the identity of this hidden foe?\n<br><br>\n(Source: Seven Seas)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Drama",
+        "Psychological"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.8"
+    },
+    {
       "id": "kitsu:50023",
       "type": "series",
       "name": "Daemons of the Shadow Realm",
@@ -77,20 +110,22 @@
       "imdbRating": "8.2"
     },
     {
-      "id": "kitsu:49194",
+      "id": "kitsu:50187",
       "type": "series",
-      "name": "Classroom of the Elite 4th Season: Second Year, First Semester",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180745-OEZaBeEdWozn.png",
+      "name": "Dr. STONE SCIENCE FUTURE Cour 3",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199221-TReDQMNhslHu.jpg",
       "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/180745-Iicz1F6Kuj4e.jpg",
-      "description": "As Ayanokouji and his classmates begin their second year at the Advanced Nurturing High School, they’re greeted by a fresh gauntlet of exams and a fresh batch of rather unique first-year students. They’ll have to get to know each other quickly, because the first special exam pairs the first-years with the second-years on a written test—with only the second-years facing expulsion if their team performs poorly! Worse yet? It seems one of the new first-years is also from the White Room. Can Ayanokouji avoid expulsion while sussing out the identity of this hidden foe?\n<br><br>\n(Source: Seven Seas)",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/199221-b3W0FfJd4zMy.jpg",
+      "description": "After reconciling with Dr. Xeno, Senkuu Ishigami is close to realizing his long-held dream: the space mission to the Moon is finally underway. While Dr. Xeno begins the development of their rocket's engine, Senkuu's team continues navigating through continents and seas in search of essential resources and people to assemble the necessary infrastructure for the mission as well as revive the entire human population.\n<br><br>\nMeanwhile, the enigmatic Whyman continues to cast its shadow over Earth from the Moon. But with the combined might of humanity finally coming together, it is only a matter of time before Senkuu and the others confront Whyman and get the answers that have eluded humanity for centuries.\n<br><br>\n(Source: MAL Rewrite)",
       "releaseInfo": "2026",
       "genres": [
-        "Drama",
-        "Psychological"
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Sci-Fi"
       ],
       "runtime": "24 min",
-      "imdbRating": "7.8"
+      "imdbRating": "8.3"
     },
     {
       "id": "kitsu:47987",
@@ -107,24 +142,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "7.9"
-    },
-    {
-      "id": "kitsu:50218",
-      "type": "series",
-      "name": "MARRIAGETOXIN",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199547-LAaG3cmKCGhr.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/199547-7230SVo56b42.jpg",
-      "description": "For centuries, the deadly arts have been perfected by those known as the Masters.\nAmong them, the Poison Masters of the Five Great Families hold the most fearsome power and influence. \nHikaru Gero, heir to the Poison Masters’ Gero Family, has lived his entire life in the underworld, far removed from love or marriage.\nBut when the Gero Family head decrees that Hikaru’s sister must bear an heir to preserve the bloodline—by force if necessary—Hikaru resolves to protect her at all costs.\nIt is then that Hikaru encounters Mei Kinosaki, a brilliant marriage swindler who becomes the target of his latest job.\nRealizing that the only way of solving the family succession problem and protecting his sister is through marriage, Hikaru impulsively asks Mei for help in finding a bride.\n<br><br>\n(Source: EMOTION Label Channel)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Action",
-        "Comedy",
-        "Drama",
-        "Romance"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "7.6"
     },
     {
       "id": "kitsu:50465",
@@ -145,22 +162,22 @@
       "imdbRating": "8.3"
     },
     {
-      "id": "kitsu:50187",
+      "id": "kitsu:50218",
       "type": "series",
-      "name": "Dr. STONE SCIENCE FUTURE Cour 3",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199221-TReDQMNhslHu.jpg",
+      "name": "MARRIAGETOXIN",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199547-LAaG3cmKCGhr.jpg",
       "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/199221-b3W0FfJd4zMy.jpg",
-      "description": "After reconciling with Dr. Xeno, Senkuu Ishigami is close to realizing his long-held dream: the space mission to the Moon is finally underway. While Dr. Xeno begins the development of their rocket's engine, Senkuu's team continues navigating through continents and seas in search of essential resources and people to assemble the necessary infrastructure for the mission as well as revive the entire human population.\n<br><br>\nMeanwhile, the enigmatic Whyman continues to cast its shadow over Earth from the Moon. But with the combined might of humanity finally coming together, it is only a matter of time before Senkuu and the others confront Whyman and get the answers that have eluded humanity for centuries.\n<br><br>\n(Source: MAL Rewrite)",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/199547-7230SVo56b42.jpg",
+      "description": "For centuries, the deadly arts have been perfected by those known as the Masters.\nAmong them, the Poison Masters of the Five Great Families hold the most fearsome power and influence. \nHikaru Gero, heir to the Poison Masters’ Gero Family, has lived his entire life in the underworld, far removed from love or marriage.\nBut when the Gero Family head decrees that Hikaru’s sister must bear an heir to preserve the bloodline—by force if necessary—Hikaru resolves to protect her at all costs.\nIt is then that Hikaru encounters Mei Kinosaki, a brilliant marriage swindler who becomes the target of his latest job.\nRealizing that the only way of solving the family succession problem and protecting his sister is through marriage, Hikaru impulsively asks Mei for help in finding a bride.\n<br><br>\n(Source: EMOTION Label Channel)",
       "releaseInfo": "2026",
       "genres": [
         "Action",
-        "Adventure",
         "Comedy",
-        "Sci-Fi"
+        "Drama",
+        "Romance"
       ],
       "runtime": "24 min",
-      "imdbRating": "8.3"
+      "imdbRating": "7.6"
     },
     {
       "id": "kitsu:48069",
@@ -195,21 +212,21 @@
       "imdbRating": "7.5"
     },
     {
-      "id": "kitsu:49984",
+      "id": "kitsu:50550",
       "type": "series",
-      "name": "I Want to End this Love Game",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx194393-0H9yYABu6y0i.jpg",
+      "name": "NIPPON SANGOKU: The Three Nations of the Crimson Sun",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206914-SHKX08LarRzB.jpg",
       "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/194393-FmUDMgF0apUJ.jpg",
-      "description": "Childhood friends Yukiya and Miku share everything…except their feelings. Ever since sixth grade, they’ve played a “love game”: they take turns saying “I love you” and whoever gets flustered first loses. Now in high school, their hearts are closer than ever—but will they finally find the courage to confess?\n<br><br>\n(Source: Crunchyroll)",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/206914-owssGq2CGhRZ.jpg",
+      "description": "A revolution sparked by nuclear war, natural disaster, and misrule leads to the collapse of Japanese society. The country splits into three nations vying for hegemony, and the Sangoku era begins. Aoteru Misumi, a former agricultural officer, vows to reunify Japan. He rises through the ranks with only his knowledge and eloquence. Witness the legend of the man later hailed as a genius strategist.\n<br><br>\n(Source: Amazon Prime Video)",
       "releaseInfo": "2026",
       "genres": [
-        "Comedy",
-        "Romance",
-        "Slice of Life"
+        "Action",
+        "Drama",
+        "Sci-Fi"
       ],
-      "runtime": "24 min",
-      "imdbRating": "7.5"
+      "runtime": "26 min",
+      "imdbRating": "8.4"
     },
     {
       "id": "kitsu:49930",
@@ -230,6 +247,23 @@
       "imdbRating": "6.9"
     },
     {
+      "id": "kitsu:49984",
+      "type": "series",
+      "name": "I Want to End this Love Game",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx194393-0H9yYABu6y0i.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/194393-FmUDMgF0apUJ.jpg",
+      "description": "Childhood friends Yukiya and Miku share everything…except their feelings. Ever since sixth grade, they’ve played a “love game”: they take turns saying “I love you” and whoever gets flustered first loses. Now in high school, their hearts are closer than ever—but will they finally find the courage to confess?\n<br><br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Slice of Life"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.5"
+    },
+    {
       "id": "kitsu:50117",
       "type": "series",
       "name": "Farming Life in Another World 2",
@@ -244,90 +278,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "7.3"
-    },
-    {
-      "id": "kitsu:50128",
-      "type": "series",
-      "name": "KILL BLUE",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx198113-NRa47idWSlnx.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/198113-5hYeMXL2zilW.jpg",
-      "description": "Juuzou Oogami is a legendary hitman who has never failed an assignment, no matter how impossible. One day, after wiping out a powerful organization, he is stung by a mysterious wasp and collapses. When he wakes up, the fearsome 39-year-old assassin has been transformed into a 13-year-old boy!<br><br>\n\nBefore he can even process what happened, his boss delivers a new order: “In that body, infiltrate a middle school.”<br><br>\n\nWhat awaits him is an unexpected school life filled with colorful classmates, youthful chaos, and looming danger. Can Juuzou ever return to his original form? Or will the assassins closing in on him end his second life before it even begins!?<br><br>\n(Source: Official Site)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Action",
-        "Comedy"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "7.3"
-    },
-    {
-      "id": "kitsu:49854",
-      "type": "series",
-      "name": "Mistress Kanan is Devilishly Easy",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx190704-Ts1VvkrNdnCZ.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/190704-bLXpyNFVZbss.jpg",
-      "description": "Kanan, a female demon, infiltrates a high school with the goal of devouring some delicious human souls. She sets her sights on the perfect target, a teen boy named Kyougi Youji, and goes for the kill—only to somehow end up in a relationship with him instead?! Kanan’s never been in love before, and this oddly innocent demon creates absolute chaos as the two venture into romance with a first date and beyond!<br>\n<br>\n(Source: Crunchyroll)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Comedy",
-        "Ecchi",
-        "Fantasy",
-        "Romance"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "7.0"
-    },
-    {
-      "id": "kitsu:49983",
-      "type": "series",
-      "name": "The Beginning After the End Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx194317-M7t2ymBDHqyW.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/194317-p7wkLgp4yKrz.jpg",
-      "description": "Arthur faces one last mission with Jasmine, but the quest unleashes a tragedy no one saw coming.\n<br><br>\n(Source: Crunchyoll News)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ],
-      "runtime": "23 min",
-      "imdbRating": "6.5"
-    },
-    {
-      "id": "kitsu:49839",
-      "type": "series",
-      "name": "Agents of the Four Seasons: Dance of Spring",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx190143-IqqbkMAF0GOo.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/190143-0Ffw9Tb9Sjdo.jpg",
-      "description": "When the Agent of Spring, Hinagiku Kayo, is abducted, spring itself vanishes—plunging the world into unending winter. Refusing to give up, her devoted guard, Sakura Himedaka, searches for her for years. When Hinagiku suddenly returns, the two set out to restore the lost season, face the past that tore them apart, and reclaim the warmth they refuse to lose again.\n<br><br>\n(Source: Crunchyroll)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Drama",
-        "Fantasy",
-        "Romance"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "7.6"
-    },
-    {
-      "id": "kitsu:50108",
-      "type": "series",
-      "name": "LIAR GAME",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx197754-Q5KqcUhIdypp.png",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/197754-cMWxeRdhYrFW.jpg",
-      "description": "Wishing she would live up to the ideal, Kanzaki Nao's father named her thusly for “honesty”. Nao has more than lived up to her father's wishes--even exceeding them and earning the label of \"a foolishly honest girl\". This makes Nao the least qualified candidate for the high stakes 'Liar Game', where winning requires deceiving the opponent out of their money and losing means receiving massive debt. However, that doesn't stop a box containing a hundred million yen in cash and a card informing her of her participation in the game from arriving at her doorstep, nor does it stop her from being promptly tricked out of the entire sum of money. Upon hearing that a genius swindler, responsible for the bankruptcy of a major corporation, is being released from jail, Nao goes to the swindler, Shinichi Akiyama, to enlist his help. With that, the two are drawn into the dark, greed-filled, and deceptive world of the Liar Game.",
-      "releaseInfo": "2026",
-      "genres": [
-        "Drama",
-        "Psychological"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "6.6"
     },
     {
       "id": "kitsu:49361",
@@ -364,6 +314,157 @@
       "imdbRating": "7.7"
     },
     {
+      "id": "kitsu:50128",
+      "type": "series",
+      "name": "KILL BLUE",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx198113-NRa47idWSlnx.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/198113-5hYeMXL2zilW.jpg",
+      "description": "Juuzou Oogami is a legendary hitman who has never failed an assignment, no matter how impossible. One day, after wiping out a powerful organization, he is stung by a mysterious wasp and collapses. When he wakes up, the fearsome 39-year-old assassin has been transformed into a 13-year-old boy!<br><br>\n\nBefore he can even process what happened, his boss delivers a new order: “In that body, infiltrate a middle school.”<br><br>\n\nWhat awaits him is an unexpected school life filled with colorful classmates, youthful chaos, and looming danger. Can Juuzou ever return to his original form? Or will the assassins closing in on him end his second life before it even begins!?<br><br>\n(Source: Official Site)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Comedy"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.3"
+    },
+    {
+      "id": "kitsu:49854",
+      "type": "series",
+      "name": "Mistress Kanan is Devilishly Easy",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx190704-Ts1VvkrNdnCZ.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/190704-bLXpyNFVZbss.jpg",
+      "description": "Kanan, a female demon, infiltrates a high school with the goal of devouring some delicious human souls. She sets her sights on the perfect target, a teen boy named Kyougi Youji, and goes for the kill—only to somehow end up in a relationship with him instead?! Kanan’s never been in love before, and this oddly innocent demon creates absolute chaos as the two venture into romance with a first date and beyond!<br>\n<br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Ecchi",
+        "Fantasy",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.0"
+    },
+    {
+      "id": "kitsu:49839",
+      "type": "series",
+      "name": "Agents of the Four Seasons: Dance of Spring",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx190143-IqqbkMAF0GOo.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/190143-0Ffw9Tb9Sjdo.jpg",
+      "description": "When the Agent of Spring, Hinagiku Kayo, is abducted, spring itself vanishes—plunging the world into unending winter. Refusing to give up, her devoted guard, Sakura Himedaka, searches for her for years. When Hinagiku suddenly returns, the two set out to restore the lost season, face the past that tore them apart, and reclaim the warmth they refuse to lose again.\n<br><br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.6"
+    },
+    {
+      "id": "kitsu:49983",
+      "type": "series",
+      "name": "The Beginning After the End Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx194317-M7t2ymBDHqyW.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/194317-p7wkLgp4yKrz.jpg",
+      "description": "Arthur faces one last mission with Jasmine, but the quest unleashes a tragedy no one saw coming.\n<br><br>\n(Source: Crunchyoll News)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "23 min",
+      "imdbRating": "6.5"
+    },
+    {
+      "id": "kitsu:50108",
+      "type": "series",
+      "name": "LIAR GAME",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx197754-Q5KqcUhIdypp.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/197754-cMWxeRdhYrFW.jpg",
+      "description": "Wishing she would live up to the ideal, Kanzaki Nao's father named her thusly for “honesty”. Nao has more than lived up to her father's wishes--even exceeding them and earning the label of \"a foolishly honest girl\". This makes Nao the least qualified candidate for the high stakes 'Liar Game', where winning requires deceiving the opponent out of their money and losing means receiving massive debt. However, that doesn't stop a box containing a hundred million yen in cash and a card informing her of her participation in the game from arriving at her doorstep, nor does it stop her from being promptly tricked out of the entire sum of money. Upon hearing that a genius swindler, responsible for the bankruptcy of a major corporation, is being released from jail, Nao goes to the swindler, Shinichi Akiyama, to enlist his help. With that, the two are drawn into the dark, greed-filled, and deceptive world of the Liar Game.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Drama",
+        "Psychological"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.6"
+    },
+    {
+      "id": "kitsu:50076",
+      "type": "series",
+      "name": "Akane-banashi",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx196935-RnLWBsEvNp8M.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/196935-tl3sNMXDMfaQ.jpg",
+      "description": "<i>\"With only your voice and body—master the art.\"</i><br><br>\n\nAkane Ousaki, captivated since childhood by the magical performances of her father, Shinta Arakawa, witnesses a shocking incident during his decisive performance for promotion to shin’uchi (master rank).<br><br>\n\nSix years later, now a high school student, she sets her sights on becoming a shin’uchi herself—pushing forward in the highly competitive world of rakugo.<br><br>\nA passionate and authentic rakugo drama begins now!\n<br><br>\n(Source: TV Asahi, edited)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Drama"
+      ],
+      "runtime": "25 min",
+      "imdbRating": "7.9"
+    },
+    {
+      "id": "kitsu:49912",
+      "type": "series",
+      "name": "An Observation Log of My Fiancée Who Calls Herself a Villainess",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx192808-tfrX4Gn2Y1Ye.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/192808-iaS1GnOo5l3G.jpg",
+      "description": "Bertia is reincarnated into her favorite otome game—not as the heroine, but as the villainess engaged to the perfect Crown Prince Cecil! Fully aware that her role is to sabotage his future romance, she’s determined to bloom as a wicked flower and wither away according to the story. But no matter how hard she tries to scheme, her “evil” plans only make her more endearing!<br>\n<br>\n(Source: Crunchyroll)\n<br><br>\n<i>Note: Jishou Akuyaku Reijou na Konyakusha no Kansatsu Kiroku. was streamed 3 days in advance of the TV broadcast on Prime Video, and Crunchyroll beginning April 3, 2026. Regular broadcasting began on April 6, 2026.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Fantasy",
+        "Romance",
+        "Slice of Life"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.7"
+    },
+    {
+      "id": "kitsu:49834",
+      "type": "series",
+      "name": "The Klutzy Class Monitor and the Girl with the Short Skirt",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx189987-CkTDPfD7vu2Y.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/189987-0UGf5F7zWNvv.jpg",
+      "description": "Sakuradaimon is the school's prefect. A prefect is a student who is authorized to enforce discipline. As a prefect, he's supposed to be a role model to other students, but unfortunately he's not perfect. Kohinata is one of the people who Sakuradaimon has tried to discipline into wearing appropriate school attire, but she has thusfar been disobedient.<br>\n<br>\nAnd so this is a story of the two interacting with one another.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Slice of Life"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.6"
+    },
+    {
+      "id": "kitsu:49123",
+      "type": "series",
+      "name": "Go For It, Nakamura-kun!!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180228-MuZ7adbGiYVj.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/180228-WAvqro5AamHj.jpg",
+      "description": "Love at first sight is no myth—just ask Okuto Nakamura. Whenever his dreamy classmate Aiki Hirose enters the room, his heart skips a beat, despite the fact that they’ve never actually spoken. Not to mention, Nakamura is a complete klutz with zero friends. Will he ruin his chance at love before it even begins?\n<br><br>\n(Source: Crunchyroll)\n<br><br>\n<i>Note: The series streamed a week in advance on Hulu Japan starting with episode 2 released alongside episode 1.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Slice of Life"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "8.1"
+    },
+    {
       "id": "kitsu:50341",
       "type": "series",
       "name": "NEEDY GIRL OVERDOSE",
@@ -382,28 +483,428 @@
       "imdbRating": "6.8"
     },
     {
-      "id": "kitsu:50076",
+      "id": "kitsu:49671",
       "type": "series",
-      "name": "Akane-banashi",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx196935-RnLWBsEvNp8M.jpg",
+      "name": "Botan Kamiina Fully Blossoms When Drunk",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx187869-LUn3dyTzuKUq.jpg",
       "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/196935-tl3sNMXDMfaQ.jpg",
-      "description": "<i>\"With only your voice and body—master the art.\"</i><br><br>\n\nAkane Ousaki, captivated since childhood by the magical performances of her father, Shinta Arakawa, witnesses a shocking incident during his decisive performance for promotion to shin’uchi (master rank).<br><br>\n\nSix years later, now a high school student, she sets her sights on becoming a shin’uchi herself—pushing forward in the highly competitive world of rakugo.<br><br>\nA passionate and authentic rakugo drama begins now!\n<br><br>\n(Source: TV Asahi, edited)",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/187869-WuaolpHqNqHk.jpg",
+      "description": "New university life, new dormmates…and a whole new world of drinks! Botan Kamiina takes her first sip of alcohol after spotting the quiet dorm leader, Ibuki Tonami, enjoying a highball alone. From shochu to whisky, Botan shares the joy of drinking with friends, while Ibuki slowly learns that some pleasures are better when shared.\n<br><br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Romance",
+        "Slice of Life"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "8.2"
+    },
+    {
+      "id": "kitsu:50275",
+      "type": "series",
+      "name": "The strongest job is apparently not a hero or a sage, but an appraiser (provisional)!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx200769-8WkFkoFxc2fw.jpg",
+      "posterShape": "poster",
+      "description": "Hibiki, a high school student who was suddenly transferred to another world, wanders alone in a vast grassland of a fantasy world where monsters inhabit. All he has are non-combat skills such as \"Appraisal\"! From a hopeless situation, he is saved by encounters, and his all-powerful abilities blossom! An another world adventure tale of miraculous reversal cheats burst forth!\n<br><br>\n(Source: Alpha Manga)\n<br><br>\n<i>Note: Saikyou no Shokugyou wa Yuusha demo Kenja demo Naku Kanteishi (Kari) Rashii desu yo? was streamed a week in advance of the TV broadcast on dAnimestore, and ABEMA starting with episode 2. The first episode was released on April 1, 2026. Regular broadcasting began on April 4, 2026.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Fantasy"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "5.7"
+    },
+    {
+      "id": "kitsu:49118",
+      "type": "series",
+      "name": "Petals of Reincarnation",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx179950-g95odyBfYEbU.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/179950-j8dYIqYi8KLC.jpg",
+      "description": "Touya Senji is talentless. He's tried everything but he can't seem to excel at anything no matter how hard he tries. Then he meets Haito, a Kendo champion and... humanity's protector? She uses the Stem of Reincarnation to draw on the abilities of her past lives, but it only works when she slits her own throat. And now she wants Touya to join her?!\n<br><br>\n(Source: Mangamo, edited)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Supernatural"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.0"
+    },
+    {
+      "id": "kitsu:50182",
+      "type": "series",
+      "name": "Rent-a-Girlfriend Season 5",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199029-8eMkhHlD62Ik.png",
+      "posterShape": "poster",
+      "description": "With his family's traditional spa resort trip underway, Kazuya Kinoshita has been unable to take his relationship further with his rental girlfriend Chizuru Ichinose. After receiving mixed signals from her, Kazuya comes to the decision to finally end their long-lasting facade upon returning to Tokyo.\n<br><br>\nMeanwhile, Kazuya's ex-girlfriend Mami Nanami is willing to do anything to break Chizuru's pretense with him. As Mami abruptly causes the couple's fake relationship to collapse in front of his family and friends, Kazuya will have to take immediate action if he wants to save his social life.\n<br><br>\n(Source: MAL Rewrite)\n<br><br>\n<i>Note: Kanojo, Okarishimasu 5th Season was streamed 2 days in advance of the TV broadcast on DMM TV beginning April 8, 2026. Regular broadcasting began on April 11, 2026.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.2"
+    },
+    {
+      "id": "kitsu:50320",
+      "type": "series",
+      "name": "Always a Catch!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx201817-pyfL9F8muPeq.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/201817-I5zjpJCelDjB.jpg",
+      "description": "Born into a legendary ducal family, martial prodigy Maria “Mimi” Annovazzi loses her claim as heir and is suddenly ordered to marry into prestige. With no options left in her homeland, she transfers to a neighboring kingdom—only to be publicly dumped at graduation by a prince she’s never met over an engagement she didn’t even know she had! Will Maria be doomed to the life of a spinster?!<Br><br>(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Fantasy",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.1"
+    },
+    {
+      "id": "kitsu:50073",
+      "type": "series",
+      "name": "The Most Heretical Last Boss Queen: From Villainess to Savior Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195268-HkEv0z9iTCJK.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/195268-dsEz7gM76ykF.jpg",
+      "description": "The reborn villainess, Pride Royal Ivy, must weather the storm of a story thrown off track or die in the attempt.\n<br><br>\n(Source: HIDIVE)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Fantasy",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.9"
+    },
+    {
+      "id": "kitsu:49402",
+      "type": "series",
+      "name": "Yowayowa Sensei",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx185211-ewfgT5Cn99k0.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/185211-2wkjFD6tz7l3.jpg",
+      "description": "High school homeroom teacher Hiyori Hiwamura is known as the “Scary Teacher,” and if you offend her, she’ll put a curse on you! Or at least that’s what everyone believes. She’s secretly a total softy who’s deeply misunderstood, and once you see her sweet side, she’ll put a different kind of spell on you... Unfortunately, one of her students, Akihito Abikura, has accidentally discovered her secret.\n<br><br>\n(Source: HIDIVE)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Ecchi",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.4"
+    },
+    {
+      "id": "kitsu:49269",
+      "type": "series",
+      "name": "Mission: Yozakura Family Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx182578-Te8W0EwesgrS.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/182578-p3J3Cs24qe9J.jpg",
+      "description": "Taiyou Asano has settled into his career, having married into the Yozakura spy family. While he still struggles to control the powers granted to him by his wife, Mutsumi Yozakura, Taiyou works hard to complete missions alongside his new siblings. After taking down the organization Tanpopo, Taiyou and the Yozakuras agree to look after six-year-old Ai, one of Tanpopo's test subjects.\n\nHowever, Taiyou's health soon begins to decline due to the Yozakura blood within his body. He dreams that the first head of the family, Tsubomi Yozakura, gives him a new mission: to kill her. To that end, he will have to learn more about his new family, become a silver-ranked spy, and push himself even more to succeed and continue protecting his family.\n<br><br>\n(Source: MAL Rewrite)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.6"
+    },
+    {
+      "id": "kitsu:50374",
+      "type": "series",
+      "name": "Haibara's Teenage New Game+",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195333-KUIF1eqOdVdd.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/195333-66Rnkl0TzxtO.jpg",
+      "description": "We all have embarrassing memories or deep regrets from high school, right? Socially anxious college senior Natsuki Haibara sure does. When he thinks back on that time of his life, all he has are fleeting fantasies of a happy adolescence that could have been. Imagine his bewilderment and surprise, then, when he inexplicably finds himself seven years in the past—one month before his first year of high school! Can Haibara avoid his previous mistakes, make his way to the top of the school social pyramid, and end up with the girl of his dreams? Or will he be forced to relive three years of solitude as the most hated guy in school? He’ll need all the help he can get in order to succeed, from a workout regimen to online how-to guides, a childhood friend, and plenty of sheer willpower. Watch as Haibara takes a second shot at his teenage years!\n<br><br>\n(Source: J-Novel Club)\n<br><br>\n<i>Note: The first 4 episodes had an advance screening on March 15th, 2026. The start date reflects the start of the regular series broadcasting.</i>\n\n",
+      "releaseInfo": "2026",
+      "genres": [
+        "Romance",
+        "Slice of Life"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.6"
+    },
+    {
+      "id": "kitsu:50079",
+      "type": "series",
+      "name": "The Classroom of the Black Cat and a Witch",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx196974-mZk1uyrx0XNx.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/196974-wOXpVEgXm7aR.jpg",
+      "description": "Spica Virgo is an apprentice witch, but can’t use any magic. She needs someone to be her master in order to get into the academy of her dreams, but she has no money and no connections. Suddenly, a mysterious talking black cat that can use magic appears before her!! Spica wants to learn magic, and the black cat wants his curse broken—goals on the same path. Therefore, a secret master-apprentice relationship was born! But the key to breaking the curse is kissing his…?! A clumsy witch and the teachings of a black cat—the magic academy fantasy starts here!!\n<br><br>\n(Source: K Manga)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Fantasy"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.9"
+    },
+    {
+      "id": "kitsu:49071",
+      "type": "series",
+      "name": "Rooster Fighter",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx179813-cLHpUPV1IiEm.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/179813-RZI6o4qilPyH.jpg",
+      "description": "Humanity is on the verge of collapse after the demonic Kaiju descend without warning, laying waste to cities and crushing all in their path. Resistance fails. Hope fades. Things look bad…until a lone rooster steps forward. Keiji, the neighborhood cock of the walk is more than just an ordinary rooster—he’s humanity’s greatest defender! His opponents may be ten stories tall, but \nwith razor-sharp spurs and a battle cry that splits the sky, this unlikely hero carries the fate of the world on his wings. When defenses fall and hope fades, one bird will rise.\n<br><br>\n(Source: Crunchyroll, VIZ Media, edited)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Supernatural"
+      ],
+      "runtime": "23 min",
+      "imdbRating": "6.6"
+    },
+    {
+      "id": "kitsu:50642",
+      "type": "series",
+      "name": "My Ribdiculous Reincarnation",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206951-qiHcrw7pwzuq.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/206951-P1BNNpbqN4zG.jpg",
+      "description": "My reincarnation destination is... “the rib of a harem-loving, happy-ending, overpowered hero”!? An isekai reincarnation anime that defies animation conventions is born!<br><br>\n\nBeyond traditional animation, this series delivers an exhilarating isekai reincarnation tale through unconventional techniques like stop-motion, puppet theater, and live-action—featuring the aloof “Goddess” in charge of isekai reincarnations and the protagonist “Me,” who endures one absurd reincarnation after another!<br><br>\n\n(Source: YouTube Channel, translated)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Fantasy"
+      ],
+      "runtime": "23 min",
+      "imdbRating": "7.1"
+    },
+    {
+      "id": "kitsu:50171",
+      "type": "series",
+      "name": "Kusunoki's Garden of Gods",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx196029-4ML0UHngkZhn.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/196029-7awWJNlMM0BQ.jpg",
+      "description": "Minato Kusunoki is assigned to manage his family’s haunted, abandoned countryside estate. However, thanks to his overwhelming spiritual power, Minato accidentally purifies the entire place, turning the once-cursed property into a peaceful haven for wandering gods and deities! As Minato settles in, he finds himself surrounded by quirky divine neighbors and the lively chaos of life among the gods.\n<br><br>\n (Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Fantasy",
+        "Slice of Life"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.1"
+    },
+    {
+      "id": "kitsu:50035",
+      "type": "series",
+      "name": "MAO",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx196012-R3YNjunufpYh.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/196012-BbzGv8DuqVah.jpg",
+      "description": "<b>A curse that binds past and present.</b>\n<br><br>\nMao, a young mystic who lives in the Taisho period of early 1900s Japan, is a mysterious onmyoji who, after suffering a life-altering curse, has continued to live for nine hundred long years. His world becomes even stranger when he meets Nanoka Kiba, a junior high schooler who seems to have traveled from the future. In spite of her tender years, Nanoka has lived a strange life herself, marked by her traumatic experience as a young child losing both her parents to a grisly accident. But when Nanoka decides to return to that fateful shopping arcade, she is transported to another time and place - a world where supernatural ayakashi thrive in an era long before her own. There she meets Mao, whose abrupt and bizarre question prompts Nanoka to see herself and her curious life in a completely new light. Now the two travelers from different worlds unite as they take on the dark powers that grip both their lives.\n<br><br>(Source: VIZ Media, Hulu, edited)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Romance",
+        "Supernatural"
+      ],
+      "runtime": "25 min",
+      "imdbRating": "6.6"
+    },
+    {
+      "id": "kitsu:50155",
+      "type": "series",
+      "name": "Reborn as a Vending Machine, I Now Wander the Dungeon Season 3",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx198939-95aqzBr0Lzcv.jpg",
+      "posterShape": "poster",
+      "description": "An entire year has passed since Boxxo arrived at the village of Clearflow Lake. Alongside Lammis and his other friends, Boxxo has been able to create a steady customer base and even halt the Netherlord's evil plans to invade the different strata within the dungeon. However, some of the former members of Menagerie of Fools, who have joined the Netherlord's side, are still at large. Determined to protect everyone's safety and maintain the status quo of Clearflow Lake, Boxxo sets out to find the fugitives and put an end to the Netherlord's oppression—using the various vending machine forms at his disposal.\n<br><br>\n(Source: MAL Rewrite)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Fantasy"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.7"
+    },
+    {
+      "id": "kitsu:50554",
+      "type": "series",
+      "name": "Killed again, Mr. Detective.",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx202381-bxgyUXGtGtZj.jpg",
+      "posterShape": "poster",
+      "description": "Sakuya Otsuki is the son of a legendary detective, working to follow in his father's footsteps with his assistant, Lilithea. However, something's different about this high-school sleuth. Wherever he goes, he always manages to get himself entangled in his cases—as a murder victim! When Sakuya is tasked to infiltrate a luxury cruise ship, he finds himself killed once again. But every time he reopens his eyes, Lilithea is there by his side, ready to help him get to the bottom of the mystery…<br><br>\n(Source: Yen Press)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Mystery",
+        "Psychological",
+        "Supernatural"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.0"
+    },
+    {
+      "id": "kitsu:49592",
+      "type": "series",
+      "name": "Even a Replica Can Fall in Love",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx186744-nFH4y2slUrO4.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/186744-9w7jadRZWwYR.jpg",
+      "description": "When she doesn’t feel well, when there’s a test, when she doesn’t want to go to school... I take her place. I’m her replica. I’m not meant for anything else. But that changed when I fell in love. I wear my hair up so the boy I fell for knows it’s me. We skip school and promise to meet again tomorrow, and every day after. I’m her replica. Everything about me is borrowed and empty, but my heart is mine.<br>\n<br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Drama",
+        "Romance",
+        "Supernatural"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.9"
+    },
+    {
+      "id": "kitsu:50041",
+      "type": "series",
+      "name": "SNOWBALL EARTH",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx196144-UqVOcMjThkqa.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/196144-oWeLz0DOjhYV.jpg",
+      "description": "\"Yukio... I'm going to make a friend.\" A shy boy named Tetsuo. The only thing he had was a giant robot named Yukio. They became \"saviors\" in the fight against the galactic monsters coming from outer space. After the final battle, Tetsuo returns to Earth for the first time in ten years and witnesses an astonishing world. It's a frozen Earth (named Snowball Earth), where the entire land is covered in snow and ice, being turned into a deadly world! What happened to the human race? And will Tetsuo be able to fulfill the promise he made to Yukio?<br><br>\n(Source: Shogakukan, translated)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "runtime": "23 min",
+      "imdbRating": "6.8"
+    },
+    {
+      "id": "kitsu:50580",
+      "type": "series",
+      "name": "Marika's Love Meter Malfunction",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx202523-NHeyiypiPnGP.jpg",
+      "posterShape": "poster",
+      "description": "Confessing to my childhood friend Marika was impossible for someone as unpopular as me. So, I did what any desperate boy would do—I wished upon a shooting star! When I woke up, that dream had come true?! I could see a love meter for people, just like in a love simulation game. Once I realized this was real and not a dream I went straight to see Marika. Her love meter was so low it had broken and practically fallen all the way to hell! If she hated me so much why was she so nice?! Is this how she really felt or...?!\n<br><br>\n(Source: Coolmic)\n<br><br>\n<i>Note: Episode 1 received an advanced distribution on AnimeFesta on March 13th, 2026. The start date reflects the start of the regular series broadcasting.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Ecchi",
+        "Romance",
+        "Supernatural"
+      ],
+      "runtime": "6 min",
+      "imdbRating": "4.7"
+    },
+    {
+      "id": "kitsu:50643",
+      "type": "series",
+      "name": "Pardon the Intrusion, I'm Home!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx202985-lyp5TYpTnqSg.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/202985-CJxaDe1kJTyp.jpg",
+      "description": "So is this what it means to have roommates now?! Office worker Rinko, 24, lives alone and is secretly an otaku. One day, her apartment gets connected to the two neighboring rooms through a \"hole\" in the wall. In the room on the left is a fresh-faced yet mysterious guy who is overly-sweet to Rinko. The room on the right is occupied by a guy with violent tendences who is similarly mysterious... But wait! \"I... I think I know him!\" Rinko's only source of solitude, her apartment, has been turned upside down. Now, every day is full of heart-pounding surprises! \n<br><br>\n(Source: Manga Plaza)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Slice of Life"
+      ],
+      "runtime": "23 min",
+      "imdbRating": "6.5"
+    },
+    {
+      "id": "kitsu:48878",
+      "type": "series",
+      "name": "Ace of the Diamond act II -Second Season-",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx177634-jYdKdbPOwWhR.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/177634-bU4CFWC8Q4dt.jpg",
+      "description": "The Seido baseball club heads to the spring invitational for an ultimate, heated baseball game!\n<br><br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Sports"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "8.0"
+    },
+    {
+      "id": "kitsu:50119",
+      "type": "series",
+      "name": "The Food Diary of Miss Maid",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx197868-sm5jcjPKWhNL.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/197868-wBmzwZ3Ay4bD.jpg",
+      "description": "What’s a maid to do when she finds herself suddenly stuck in Japan for a year? Eat, of course! Follow maid-in-training Suzume Tachibana as she tries all sorts of Japanese food, from sweets like taiyaki and melon bread to savory snacks like takoyaki and onigiri! Be warned, though-while Suzume sates her appetite through delicious treat after delicious treat, she might just end up whetting yours!\n<br><br>\n(Source: Crunchyroll)\n<br><br>\n<i>Note: Maid-san wa Taberu dake was streamed a week in advance on dAnimestore, ABEMA, and U-Next starting with episode 2. Episode 1 was streamed on April 1, 2026. Regular broadcasting began on April 5, 2026.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Slice of Life"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.7"
+    },
+    {
+      "id": "kitsu:48846",
+      "type": "series",
+      "name": "A Hundred Scenes of AWAJIMA",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx177501-BwdlSMEXGZWz.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/177501-oucV5vhyzxjb.jpg",
+      "description": "At Awajima Opera School, girls from across Japan strive to earn a place on stage. Wakana is driven by her love of musical theater, while Kinue studies with quiet discipline. Scholarship student Emi draws attention from all—but especially from Keiko, who struggles with admiration and comparison. Through shifting perspectives, their intertwined days explore ambition, friendship, and self-discovery.\n<br><br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Drama",
+        "Music",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.2"
+    },
+    {
+      "id": "kitsu:50570",
+      "type": "series",
+      "name": "Monster Eater",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx210234-MZaMjdbBzEHz.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/210234-s396ooB96p0H.jpg",
+      "description": "Rude, an E-rank adventurer. His only skill, \"Status Ailment Nullification,\" is a niche ability considered useful only for gathering medicinal herbs in miasma-choked dungeons. With virtually zero combat prowess, his fellow adventurers mock him with the nickname \"Miasma Scavenger.\" In a desperate bid to change his life, Rude ventures into a new dungeon—only to be betrayed by his party and left for dead. With his supplies gone and his life fading, he makes a forbidden choice: to consume the flesh of a monster. So begins the tale of Rude’s \"Monster Devouring\" adventure, where he gains new skills by simply consuming his foes!\n<br><br>\n(Source: Ani-One Asia)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "13 min",
+      "imdbRating": "4.9"
+    },
+    {
+      "id": "kitsu:46806",
+      "type": "series",
+      "name": "Eren the Southpaw",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx158036-KfXv0BFBUsWl.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/158036-gWgQ6wMNsqW7.jpg",
+      "description": "As high school reaches its midpoint, Koichi Asakura—who dreams of studying design at art school—has his plans shaken by explosive graffiti on a museum wall. The artist is Eren Yamagishi, a left-handed girl who buried her talent after a past incident. Drawn together by art, Koichi pursues design as Eren returns to painting, but fear, ambition, and old scars threaten their paths.<br><br>(Source: Crunchyroll)",
       "releaseInfo": "2026",
       "genres": [
         "Drama"
       ],
       "runtime": "25 min",
-      "imdbRating": "7.9"
+      "imdbRating": "5.9"
     },
     {
-      "id": "kitsu:49834",
+      "id": "kitsu:49503",
       "type": "series",
-      "name": "The Klutzy Class Monitor and the Girl with the Short Skirt",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx189987-CkTDPfD7vu2Y.jpg",
+      "name": "Kirio Fan Club",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx181284-JJafhd5gDT53.jpg",
       "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/189987-0UGf5F7zWNvv.jpg",
-      "description": "Sakuradaimon is the school's prefect. A prefect is a student who is authorized to enforce discipline. As a prefect, he's supposed to be a role model to other students, but unfortunately he's not perfect. Kohinata is one of the people who Sakuradaimon has tried to discipline into wearing appropriate school attire, but she has thusfar been disobedient.<br>\n<br>\nAnd so this is a story of the two interacting with one another.",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/181284-BthvQRasKf46.jpg",
+      "description": "What would you do if your crush had ear-splitting farts?\n<br><br>\nFor Aimi and Nami, the answer is to cry tears of joy for being able to pinpoint at a distance the object of their affections, Kirio, from a single toot. These are the kinds of deep, philosophical questions the two friends/rivals in romance pose to each other to prove their love for this boy who hardly seems to know they exist. That won’t stop them from conducting nightly rituals to entice him into their dreams, though, or listing out what exactly they like about him, down to the very last organ. But when push comes to shove, will they choose their hilarious friendship over a shot at love?\n<br><br>\nGet ready for a rip-roaring romcom about the friendship behind what is fair in love and war!\n<br><br>\n(Source: Kodansha USA)",
       "releaseInfo": "2026",
       "genres": [
         "Comedy",
@@ -411,7 +912,225 @@
         "Slice of Life"
       ],
       "runtime": "24 min",
-      "imdbRating": "7.6"
+      "imdbRating": "6.8"
+    },
+    {
+      "id": "kitsu:50659",
+      "type": "series",
+      "name": "Ichijyoma Mankitsu Gurashi!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195734-submxAA36thQ.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/195734-ZWNh9PToiW12.jpg",
+      "description": "High school girl in the manga cafe! Meiko is a countryside girl who enters a rich girls' school. All expenses will be paid if she participates in activities... But who knew it would mean live-in work in a manga cafe?! Living in a small manga cafe booth turns out not to be so bad! Would you like to have your fill of the manga cafe staffed by cute high school girls?<br><br>\n(Source: Bookwalker, translated)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Ecchi",
+        "Slice of Life"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.4"
+    },
+    {
+      "id": "kitsu:47934",
+      "type": "series",
+      "name": "FIST OF THE NORTH STAR: HOKUTO NO KEN",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx169228-y79xDpZ29Vv4.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/169228-L0wA8BGp54fa.jpg",
+      "description": "In the year 199X, the world is engulfed in a nuclear inferno! The seas have vanished. The earth lies in ruins. It seems all life has been wiped out...but humanity has not perished!<br><br>\n\nAcross the scorched and broken land, survivors cling to hope, desperately searching for food and water. However, their hopes are trampled underfoot by violence. Might makes right in this world, and the weak are crushed without mercy.<br><br>\n\nFrom the depths of that despair, a lone man with seven scars on his chest emerges. His name is Kenshiro, heir to the legendary assassination art Hokuto Shinken. As he roams the wasteland in pursuit of his sworn enemy Shin, who stole his fiancée Yuria, Kenshiro answers the cries of the oppressed, becoming a beacon of hope in a world of despair.<br><br>\n\nStanding in his path are brutal survivors of the apocalypse, their ambitions twisted by power and greed. In a world where the weak are prey and prayers go unheard, Kenshiro forges a path with his iron fists!<br><br>\n\n(Source: Official Website)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Drama",
+        "Sci-Fi"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.3"
+    },
+    {
+      "id": "kitsu:50651",
+      "type": "series",
+      "name": "Ingoku Danchi:Deviant's Apartment Complex",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206166-xTJ9h6RmMCKR.jpg",
+      "posterShape": "poster",
+      "description": "It's a place where greedy wives live... A married woman's erotic suspense!\n<br><br>\nThis is the extreme suspense of a married woman by the author of <i>Libido Hunter Takeru</i>! In this story, a group of perverted married women wearing the mysterious \"libido cross\" costume that amplifies human desires come under attack! Protect the apartment complex from the threat of perverted wives, new janitor Yoshida!",
+      "releaseInfo": "2026",
+      "genres": [
+        "Ecchi"
+      ],
+      "runtime": "3 min",
+      "imdbRating": "4.5"
+    },
+    {
+      "id": "kitsu:50648",
+      "type": "series",
+      "name": "Daikenja Riddle no Jikan Gyakko",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx210375-Nfj4cciZ35un.jpg",
+      "posterShape": "poster",
+      "description": "The story follows Riddle, a young man who lost his companions to a mysterious group known as the \"Box of Malice.\" On the brink of despair, after 1,000 years, Riddle eventually achieves the ability to reverse time. With a thousand years of knowledge and experience, the Great Sage Riddle journeys to the past.<br><br>\n(Source: Anime News Network)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Fantasy"
+      ],
+      "runtime": "5 min",
+      "imdbRating": "4.5"
+    },
+    {
+      "id": "kitsu:48845",
+      "type": "series",
+      "name": "Kujima: Why Sing, When You Can Warble?",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx177508-Ajz9UrU5SsQ0.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/177508-AAws5SPLJL2S.jpg",
+      "description": "In the fall of his first year of junior high school, Arata Kouda encountered a strange thing----. In this home comedy, a mysterious creature named “Kujima” brings new life to the Konohda family, where the atmosphere is slightly tense due to the concern for the eldest son, a ronin student who is preparing for the entrance examinations! By the way, the creature, who calls himself Kujima, speaks normal language and eats the same food as humans (or insects). Did he come from outer space, or did he...!<br>\n<br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Fantasy",
+        "Slice of Life"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.4"
+    },
+    {
+      "id": "kitsu:50354",
+      "type": "series",
+      "name": "The Drops of God",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx202508-dk6LEyevJYUY.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/202508-K276v0truxE0.jpg",
+      "description": "World-renowned wine critic Yutaka Kanzaki has passed away, leaving behind a wine collection worth over 12 billion yen. His will states that his collection will be given to the one who can identify the origin and year of twelve wines he’s chosen, the “Twelve Apostles”, and one that’s superior even to them, <i>“The Drops of God”. </i><br><br>\nCompeting for the prize are Yutaka’s son, Shizuku, who received a world-class education in wine but rebelled against his father and has never drank a drop, and Issei Tomine, a young charismatic wine critic whom Yutaka had recently adopted as his son. <br><br>\nWhat is wine? What is a parent and a child? What is life?<br>\nThe complex and fragrant battle surrounding the legendary <i>”Drops of God”</i> is about to begin… <br><br>\n(Source: Pony Canyon)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Slice of Life"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "5.8"
+    },
+    {
+      "id": "kitsu:49677",
+      "type": "series",
+      "name": "Magical Sisters LuluttoLilly",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178749-2TRwfr1T7jzI.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/178749-55kXPhUDKYvQ.jpg",
+      "description": "Fuu and Rui are two sisters who used to be close, but have been a bit distant from each other recently. One day, Fuu encounters a mysterious spaceship and gains magical powers. At that same time, Rui also gains magical powers, and both transform into the adults they dream to be. The sisters' powers come with two conditions: their magic powers can only be used in one year, and no one must know about it. Unaware of each other's secrets, Fuu and Rui become active as idols. \n<br><br>\n(Source: Anime News Network, edited)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Mahou Shoujo",
+        "Music"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.7"
+    },
+    {
+      "id": "kitsu:50579",
+      "type": "series",
+      "name": "GHOST CONCERT : missing Songs",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx201090-HzQKUjjvde32.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/201090-YIO0HtbUiCwC.jpg",
+      "description": "The year is 2045, in a world where songs have been banned. Instead of humans playing instruments and creating music, a music app titled \"MiucS\" is in charge of these things. High school student Seria goes out with her friends one day, but she happens to hear someone singing, which is supposed to be prohibited. What she finds is a lone ghost, a \"Great Ghost\" who has appeared from outside this world. Now Seria must decide whether to stay silent or risk everything to bring music back to the world.\n<br><br>\n(Source: Anime News Network, Crunchyroll, edited)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Music",
+        "Sci-Fi",
+        "Supernatural"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "5.0"
+    },
+    {
+      "id": "kitsu:50614",
+      "type": "series",
+      "name": "Hyakki Yakoushou",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx207675-h3TZK82jG5aD.png",
+      "posterShape": "poster",
+      "description": "Ritsu inherited his sixth sense from his grandfather, along with a demon guardian named Blue Storm. Strange things just seem to happen around these two, and it's left to them to get to the bottom of all these mysterious events. Each story is independent but features recurring characters you'll come to know and appreciate as they, each in their own way, try to deal with things 'not of this world'.\n<br><br>\n(Source: MU)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Horror",
+        "Mystery",
+        "Supernatural"
+      ],
+      "runtime": "4 min",
+      "imdbRating": "4.9"
+    },
+    {
+      "id": "kitsu:50567",
+      "type": "series",
+      "name": "RILAKKUMA",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b183231-z7SgjmXZBcoX.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/183231-JFjTqQe3rPCw.jpg",
+      "description": "Everyday life gets a cozy twist with the laid-back Rilakkuma. Gentle moments of friendship, change, and small joys unfold, turning ordinary moments into something quietly magical—one soft, comforting day at a time.\n<br><br>\nIt's a moment that will make your heart feel lighter and lighter. No matter where you are or what you're doing, Rilakkuma will be by your side. An exciting new story begins! Experience the stress-free world of Rilakkuma, the relaxed bear who makes being lazy look effortless!<br><br>\n(Source: Crunchyroll, Rilakkuma Anime Site, translated)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Fantasy",
+        "Slice of Life"
+      ],
+      "runtime": "1 min",
+      "imdbRating": "6.5"
+    },
+    {
+      "id": "kitsu:50647",
+      "type": "series",
+      "name": "Komekami! Girls",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209940-AmmMcfBXmB3c.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/209940-5otPJXyKJkbf.jpg",
+      "description": "This is the story of the seven-sister unit \"Komekami! Girls,\" children of the rice deity, born from the tradition: \"In a single grain of rice, seven gods reside.\"<br><br>\n\nWhen their mother (the deity of rice, or the rice-god queen) was called back in haste to the celestial realm and no longer able to return to the earthly realm they search for her traces using Usa City (Oita Prefecture) as their base, and teleport to Hachiman shrines throughout Kyushu island. As they solve local problems, they learn about food, take part in cooking battles, and grow.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy"
+      ],
+      "runtime": "23 min",
+      "imdbRating": "3.6"
+    },
+    {
+      "id": "kitsu:50571",
+      "type": "series",
+      "name": "Onegai AiPri",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
+      "posterShape": "poster",
+      "description": "The latest entry in the <i>Pretty Series</i> franchise and a new chapter in the <i>AiPri</i> series.\n<br><br>\n<i>Note: Relations are provisional and will be updated when more info is announced.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Music"
+      ],
+      "imdbRating": "5.8"
+    },
+    {
+      "id": "kitsu:50464",
+      "type": "series",
+      "name": "Candy Caries",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx205772-kb2YOaXFfPAB.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/205772-fJwBre4r2a53.jpg",
+      "description": "Ame is a child who loves sweets, and the tooth decay that lives in her mouth called Caries. Caries lives a carefree life inside Ame's mouth and even calls her \"Mama\", and Ame's body is always at Caries' mercy.\n<br><br>\n(Source: Anime News Network, edited)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy"
+      ],
+      "runtime": "3 min",
+      "imdbRating": "6.4"
+    },
+    {
+      "id": "kitsu:50576",
+      "type": "series",
+      "name": "Nezumi-kun no Chokki (TV)",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx198411-FuPLk3KBEoFH.png",
+      "posterShape": "poster",
+      "releaseInfo": "2026",
+      "genres": [
+        "Fantasy"
+      ],
+      "runtime": "5 min"
     }
   ]
 }

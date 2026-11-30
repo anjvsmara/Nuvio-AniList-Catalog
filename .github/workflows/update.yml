@@ -8,8 +8,8 @@ on:
       - scripts/build.js
   workflow_dispatch:
   schedule:
-    # Sunday 04:00 WIB
-    - cron: "0 21 * * 6"
+    # Sunday 05:00 WIB
+    - cron: "0 22 * * 6"
 
 concurrency:
   group: nuvio-weekly-catalogs
@@ -47,5 +47,6 @@ jobs:
             echo "No weekly catalog changes."
           else
             git commit -m "chore: update seasonal and top rated catalogs"
-            git push
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

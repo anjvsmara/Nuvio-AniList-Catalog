@@ -42,68 +42,31 @@ jobs:
             const media = uniqueIds.map((id,i) => mediaData['m'+i]).filter(Boolean);
             const ids = media.map(x => x.id);
             const byId = new Map();
-
-            // Only the most recent 12 months are needed to rank currently-releasing shows.
-            const lower = now - 365*24*60*60;
-            let page = 1, total = null, hasNext = true, pages = 0;
-            while (hasNext && page <= 30 && byId.size < ids.length) {
+          const lower = now - 365*24*60*60;
+          let total = 0, pages = 0;
+          const batches = [];
+          for (let i=0;i<ids.length;i+=20) batches.push(ids.slice(i,i+20));
+          for (const batchIds of batches) {
+            let page = 1, hasNext = true, found = new Set();
+            while (hasNext && page <= 30 && found.size < batchIds.length) {
               const schedules = await gql(`query {
                 Page(page:${page}, perPage:25) {
                   pageInfo { hasNextPage total }
-                  airingSchedules(notYetAired:false, airingAt_greater:${lower}, airingAt_lesser:${now}, sort:TIME_DESC, mediaId_in:[${ids.join(',')}]) {
+                  airingSchedules(notYetAired:false, airingAt_greater:${lower}, airingAt_lesser:${now}, sort:TIME_DESC, mediaId_in:[${batchIds.join(',')}]) {
                     episode airingAt media { id }
                   }
                 }
               }`);
               const result = schedules.Page;
-              total = result.pageInfo.total;
+              total += result.pageInfo.total;
               for (const s of result.airingSchedules) {
-                if (s.media?.id && !byId.has(s.media.id)) byId.set(s.media.id, s);
+                if (s.media?.id && !byId.has(s.media.id)) {
+                  byId.set(s.media.id, s);
+                  found.add(s.media.id);
+                }
               }
               hasNext = result.pageInfo.hasNextPage;
-              pages = page;
+              pages++;
               page++;
             }
-
-            const originalOrder = new Map(catalog.metas.map((m,i) => [m.id, i]));
-            const sorted = catalog.metas.map(item => {
-              const match = (item.poster || '').match(/b(?:x)?(\d+)-/);
-              const anilistId = match ? Number(match[1]) : null;
-              const schedule = byId.get(anilistId);
-              return {
-                name: item.name, kitsuId: item.id, anilistId,
-                latestAiredAt: schedule?.airingAt || null,
-                latestAiredWIB: schedule ? new Date(schedule.airingAt*1000).toLocaleString('sv-SE',{timeZone:'Asia/Jakarta'}) : null,
-                latestEpisode: schedule?.episode || null,
-                fallbackNextEpisode: null,
-                originalIndex: originalOrder.get(item.id)
-              };
-            }).sort((a,b) => {
-              if (a.latestAiredAt && b.latestAiredAt) return b.latestAiredAt-a.latestAiredAt;
-              if (a.latestAiredAt) return -1;
-              if (b.latestAiredAt) return 1;
-              return a.originalIndex-b.originalIndex;
-            });
-
-            const output = {
-              testedAt: new Date().toISOString(),
-              sourceCatalogCount: catalog.metas.length,
-              uniqueAniListIds: ids.length,
-              schedulesMatched: byId.size,
-              schedulesMissing: ids.length-byId.size,
-              schedulePagesFetched: pages,
-              apiReportedScheduleTotal: total,
-              resultCount: sorted.length,
-              countPreserved: sorted.length === catalog.metas.length,
-              sortedPreview: sorted.slice(0,25),
-              unscheduledTitles: sorted.filter(x=>!x.latestAiredAt).map(x=>x.name)
-            };
-            fs.writeFileSync('airing-sort-test-result.json', JSON.stringify(output,null,2));
-            console.log(JSON.stringify(output,null,2));
-            if (!output.countPreserved) throw new Error('Sorting changed catalog item count');
-          })().catch(e=>{console.error(e);process.exit(1)});
-          NODE
-      - uses: actions/upload-artifact@v4
-        with:
-          name: airing-now-full-list-sort-test
-          path: airing-sort-test-result.json
+          }

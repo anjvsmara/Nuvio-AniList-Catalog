@@ -41,7 +41,7 @@ test("GET reads the configured branch and applies the short manifest cache", asy
     assert.equal(response.headers.get("Cache-Control"), "public, max-age=60, s-maxage=60");
     assert.equal(response.headers.get("X-Catalog-Source-Branch"), "testing");
     assert.equal(response.headers.get("X-Catalog-Cache"), "MISS");
-    assert.ok(requestedUrl.endsWith("Nuvio-AniList-Catalog/testing/manifest.json?catalog-cache-version=v6"));
+    assert.ok(requestedUrl.endsWith("Nuvio-AniList-Catalog/testing/manifest.json?catalog-cache-version=v7"));
     assert.deepEqual(await response.json(), { id: "test-addon" });
   } finally {
     globalThis.fetch = oldFetch;
@@ -94,6 +94,37 @@ test("cached responses are served without a second upstream request", async () =
     assert.equal(calls, 1);
     assert.equal(second.headers.get("X-Catalog-Cache"), "HIT");
     assert.deepEqual(await second.json(), { metas: [] });
+  } finally {
+    globalThis.fetch = oldFetch;
+    globalThis.caches = oldCaches;
+  }
+});
+
+test("main and testing branches never share cached catalog responses", async () => {
+  const oldFetch = globalThis.fetch;
+  const oldCaches = globalThis.caches;
+  const stored = new Map();
+  globalThis.caches = {
+    default: {
+      async match(key) { return stored.get(key.url)?.clone(); },
+      async put(key, value) { stored.set(key.url, value.clone()); }
+    }
+  };
+  const requested = [];
+  globalThis.fetch = async url => {
+    requested.push(String(url));
+    return new Response(JSON.stringify({ source: String(url).includes("/testing/") ? "testing" : "main" }), { status: 200 });
+  };
+
+  try {
+    const request = new Request("https://catalogs.example/catalog/series/currently-airing.json");
+    const main = await worker.fetch(request, { CATALOG_BRANCH: "main" });
+    const testing = await worker.fetch(request, { CATALOG_BRANCH: "testing" });
+    assert.deepEqual(await main.json(), { source: "main" });
+    assert.deepEqual(await testing.json(), { source: "testing" });
+    assert.equal(requested.length, 2);
+    assert.equal(main.headers.get("X-Catalog-Source-Branch"), "main");
+    assert.equal(testing.headers.get("X-Catalog-Source-Branch"), "testing");
   } finally {
     globalThis.fetch = oldFetch;
     globalThis.caches = oldCaches;

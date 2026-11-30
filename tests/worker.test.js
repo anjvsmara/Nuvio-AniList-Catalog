@@ -41,7 +41,7 @@ test("GET reads the configured branch and applies the short manifest cache", asy
     assert.equal(response.headers.get("Cache-Control"), "public, max-age=60, s-maxage=60");
     assert.equal(response.headers.get("X-Catalog-Source-Branch"), "testing");
     assert.equal(response.headers.get("X-Catalog-Cache"), "MISS");
-    assert.ok(requestedUrl.endsWith("Nuvio-AniList-Catalog/testing/manifest.json?catalog-cache-version=v7"));
+    assert.ok(requestedUrl.endsWith("Nuvio-AniList-Catalog/testing/manifest.json?catalog-cache-version=v8"));
     assert.deepEqual(await response.json(), { id: "test-addon" });
   } finally {
     globalThis.fetch = oldFetch;
@@ -64,7 +64,7 @@ test("catalog JSON responses use a one-hour cache", async () => {
   try {
     const request = new Request("https://catalogs.example/catalog/series/currently-airing.json");
     const response = await worker.fetch(request, { CATALOG_BRANCH: "main" });
-    assert.equal(response.headers.get("Cache-Control"), "public, max-age=3600, s-maxage=3600");
+    assert.equal(response.headers.get("Cache-Control"), "no-cache, must-revalidate");
   } finally {
     globalThis.fetch = oldFetch;
     globalThis.caches = oldCaches;

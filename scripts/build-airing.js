@@ -188,8 +188,8 @@ async function main() {
   }
 
   await fs.mkdir("data", { recursive: true });
-  await fs.writeFile(FILE, JSON.stringify(output, null, 2) + "\\n");
-  await fs.writeFile(CACHE_FILE, JSON.stringify(nextCache, null, 2) + "\\n");
+  await fs.writeFile(FILE, JSON.stringify(output, null, 2) + "\n");
+  await fs.writeFile(CACHE_FILE, JSON.stringify(nextCache, null, 2) + "\n");
 
   const missing = rows.filter(x => !schedules.has(x.anilistId)).map(x => x.item.name);
   console.log(JSON.stringify({

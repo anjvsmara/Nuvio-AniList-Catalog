@@ -143,20 +143,43 @@ async function anilistByMalIds(entries) {
   const found = new Map();
   const batchSize = 10;
 
-  for (let i = 0; i < unique.length; i += batchSize) {
-    const batch = unique.slice(i, i + batchSize);
+  async function mapBatch(batch, label) {
     const fields = batch.map((id, index) =>
       "m" + index + ": Media(idMal: " + Number(id) + ", type: ANIME) { id title { romaji english native } description(asHtml: false) coverImage { extraLarge large } bannerImage averageScore seasonYear genres duration }"
     ).join("\n");
-    const json = await anilistPost(
-      { query: "query { " + fields + " }" },
-      "AniList MAL mapping batch " + (Math.floor(i / batchSize) + 1)
-    );
+
+    let json;
+    try {
+      json = await anilistPost(
+        { query: "query { " + fields + " }" },
+        label
+      );
+    } catch (error) {
+      // AniList can return HTTP 404 when a GraphQL alias contains an unknown MAL ID.
+      // Split the batch so valid IDs still resolve; skip only the individual bad ID.
+      if (/HTTP 404/.test(error.message) && batch.length > 1) {
+        const middle = Math.ceil(batch.length / 2);
+        console.warn(label + " returned 404; splitting batch", batch.length, "into", middle, "and", batch.length - middle);
+        await mapBatch(batch.slice(0, middle), label + "a");
+        await mapBatch(batch.slice(middle), label + "b");
+        return;
+      }
+      if (/HTTP 404/.test(error.message) && batch.length === 1) {
+        console.warn("AniList has no MAL mapping for ID", batch[0], "- skipping");
+        return;
+      }
+      throw error;
+    }
 
     for (let j = 0; j < batch.length; j++) {
       const media = json.data?.["m" + j];
       if (media?.id) found.set(batch[j], media);
     }
+  }
+
+  for (let i = 0; i < unique.length; i += batchSize) {
+    const batch = unique.slice(i, i + batchSize);
+    await mapBatch(batch, "AniList MAL mapping batch " + (Math.floor(i / batchSize) + 1));
     console.log("AniList MAL mapping:", Math.min(i + batch.length, unique.length) + "/" + unique.length);
   }
   return found;

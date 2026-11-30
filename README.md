@@ -43,5 +43,5 @@ Both workflows share one publish concurrency group, so their commits cannot race
 The weekly builder stores MAL-to-AniList media matches and AniList-to-Kitsu IDs in
 `data/mapping-cache.json`. Existing successful matches are reused between builds;
 new IDs are looked up and added automatically. Positive entries are refreshed after
-180 days, while negative results expire after 14 days. Only confirmed empty HTTP 200 GraphQL mapping results are cached as negative. HTTP errors, including 404, are retried and fail the build if unresolved; they are never cached as missing mappings. Kitsu lookup failures also stop the build rather than publishing partial catalogs. The first build warms the cache; subsequent weekly builds should require
+180 days, while negative results expire after 14 days. Only a confirmed structured AniList GraphQL 404 for a missing `Media` result, or a successful HTTP 200 response with a null alias, is cached as a negative mapping. Unstructured HTTP 404 responses and other API failures are retried and fail the build if unresolved; they are never cached as missing mappings. Kitsu lookup failures also stop the build rather than publishing partial catalogs. The first build warms the cache; subsequent weekly builds should require
 far fewer AniList and Kitsu mapping requests.

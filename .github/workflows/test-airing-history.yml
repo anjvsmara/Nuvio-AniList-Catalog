@@ -37,43 +37,43 @@ jobs:
           }
 
           (async () => {
-            const start = 1795971600; // 2026-11-30 00:00 WIB
-            const end = 1796576399;   // 2026-12-06 23:59:59 WIB
+            const currentStart = 1795971600; // Mon 2026-11-30 00:00 WIB
+            const currentEnd = 1796576399;   // Sun 2026-12-06 23:59:59 WIB
+            const previousStart = 1795366800; // Mon 2026-11-23 00:00 WIB
+            const previousEnd = 1795971599;   // Sun 2026-11-29 23:59:59 WIB
             const query = `
               query WeeklyAiringProbe {
-                weekly: Page(page: 1, perPage: 50) {
+                current: Page(page: 1, perPage: 50) {
                   pageInfo { currentPage hasNextPage total }
                   airingSchedules(
                     notYetAired: false
-                    airingAt_greater: ${start}
-                    airingAt_lesser: ${end}
+                    airingAt_greater: ${currentStart}
+                    airingAt_lesser: ${currentEnd}
                     sort: TIME_DESC
                   ) {
-                    episode
-                    airingAt
-                    media {
-                      id
-                      title { romaji english }
-                      format
-                      status
-                    }
+                    episode airingAt
+                    media { id title { romaji english } format status }
                   }
                 }
-                scheduleType: __type(name: "AiringSchedule") {
-                  fields { name }
+                previous: Page(page: 1, perPage: 50) {
+                  pageInfo { currentPage hasNextPage total }
+                  airingSchedules(
+                    notYetAired: false
+                    airingAt_greater: ${previousStart}
+                    airingAt_lesser: ${previousEnd}
+                    sort: TIME_DESC
+                  ) {
+                    episode airingAt
+                    media { id title { romaji english } format status }
+                  }
                 }
               }
             `;
             const data = await gql(query);
-            const output = {
-              testedAt: new Date().toISOString(),
-              timezone: 'Asia/Jakarta',
-              weekStartWIB: '2026-11-30T00:00:00+07:00',
-              weekEndWIB: '2026-12-06T23:59:59+07:00',
-              scheduleFields: data.scheduleType?.fields?.map(x => x.name) || [],
-              weeklyPageInfo: data.weekly.pageInfo,
-              count: data.weekly.airingSchedules.length,
-              schedules: data.weekly.airingSchedules.map(x => ({
+            const summarize = page => ({
+              pageInfo: page.pageInfo,
+              count: page.airingSchedules.length,
+              schedules: page.airingSchedules.map(x => ({
                 title: x.media?.title?.english || x.media?.title?.romaji,
                 id: x.media?.id,
                 episode: x.episode,
@@ -82,6 +82,20 @@ jobs:
                 format: x.media?.format,
                 status: x.media?.status
               }))
+            });
+            const output = {
+              testedAt: new Date().toISOString(),
+              timezone: 'Asia/Jakarta',
+              currentWeek: {
+                start: '2026-11-30T00:00:00+07:00',
+                end: '2026-12-06T23:59:59+07:00',
+                ...summarize(data.current)
+              },
+              previousFullWeek: {
+                start: '2026-11-23T00:00:00+07:00',
+                end: '2026-11-29T23:59:59+07:00',
+                ...summarize(data.previous)
+              }
             };
             fs.writeFileSync('airing-test-result.json', JSON.stringify(output, null, 2));
             console.log(JSON.stringify(output, null, 2));

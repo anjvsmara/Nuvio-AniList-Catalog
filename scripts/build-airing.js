@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 // Persistent cache for latest aired episode timestamps.
 const FILE = "catalog/series/currently-airing.json";
 const CACHE_FILE = "data/airing-cache.json";
+const EXCLUDE_FILE = "data/airing-exclude.json";
 const API = "https://graphql.anilist.co";
 const PAGE_SIZE = 50;
 const BATCH_SIZE = 20;
@@ -24,6 +25,20 @@ async function readCache() {
     if (error.code !== "ENOENT") throw new Error("Cannot read Airing cache safely: " + error.message);
   }
   return { version: 1, lastSuccessfulCheckAt: 0, byAniListId: {} };
+}
+
+async function readExcludedKitsuIds() {
+  const config = JSON.parse(await fs.readFile(EXCLUDE_FILE, "utf8"));
+  if (!config || !Array.isArray(config.exclude) ||
+      config.exclude.some(id => typeof id !== "string" || !/^\d+$/.test(id))) {
+    throw new Error("Invalid Airing exclusion file; expected an exclude array of numeric Kitsu IDs");
+  }
+  return new Set(config.exclude);
+}
+
+function getKitsuId(item) {
+  const match = String(item.id || "").match(/^kitsu:(\d+)(?::.*)?$/);
+  return match ? match[1] : null;
 }
 
 async function anilist(query, label) {
@@ -170,11 +185,17 @@ async function main() {
   const source = JSON.parse(await fs.readFile(FILE, "utf8"));
   if (!Array.isArray(source.metas)) throw new Error("Airing Now catalog has no metas array");
 
-  const rows = source.metas.map((item, index) => ({
+  const excludedKitsuIds = await readExcludedKitsuIds();
+  const sourceRows = source.metas.map((item, index) => ({
     item,
     index,
-    anilistId: getAniListId(item)
+    kitsuId: getKitsuId(item)
   }));
+  const excludedRows = sourceRows.filter(x => x.kitsuId && excludedKitsuIds.has(x.kitsuId));
+  const rows = sourceRows
+    .filter(x => !x.kitsuId || !excludedKitsuIds.has(x.kitsuId))
+    .map(x => ({ ...x, anilistId: getAniListId(x.item) }));
+  console.log("Airing exclusions:", excludedRows.map(x => x.item.name + " (kitsu:" + x.kitsuId + ")"));
   const rowsWithoutId = rows.filter(x => !x.anilistId).map(x => x.item.name);
   if (rowsWithoutId.length) {
     throw new Error("Airing Now contains " + rowsWithoutId.length + " item(s) without an AniList poster ID: " + rowsWithoutId.join(", "));
@@ -199,8 +220,8 @@ async function main() {
     metas: sorted.map(x => x.item)
   };
 
-  if (output.metas.length !== source.metas.length) {
-    throw new Error("Airing Now sort changed the catalog item count; refusing to write");
+  if (output.metas.length !== source.metas.length - excludedRows.length) {
+    throw new Error("Airing Now output count does not match the exclusion list; refusing to write");
   }
 
   const nextCache = { version: 1, lastSuccessfulCheckAt: now, byAniListId: {} };
@@ -225,6 +246,8 @@ async function main() {
   const missing = rows.filter(x => !schedules.has(x.anilistId)).map(x => x.item.name);
   console.log(JSON.stringify({
     sourceCount: source.metas.length,
+    excludedCount: excludedRows.length,
+    excludedTitles: excludedRows.map(x => x.item.name),
     outputCount: output.metas.length,
     uniqueAniListIds: ids.length,
     schedulesMatched: schedules.size,

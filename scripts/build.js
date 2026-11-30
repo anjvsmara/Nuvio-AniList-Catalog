@@ -308,7 +308,7 @@ const anilistByMal = await anilistByMalIds(allSeasonalMal);
 
 for (const item of seasonalDefinitions) {
   const entries = seasonalMal[item.id];
-  catalogs[item.id] = entries.map(x => anilistByMal.get(x.malId)).filter(Boolean);
+  catalogs[item.id] = entries.map(x => anilistByMal.get(String(x.malId))).filter(Boolean);
   console.log(item.id, "AniList matches:", catalogs[item.id].length + "/" + entries.length);
   if (entries.length && !catalogs[item.id].length) {
     throw new Error("No AniList matches for MAL seasonal catalog " + item.id + ". Refusing to publish incomplete seasonal list.");

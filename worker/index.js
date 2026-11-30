@@ -1,7 +1,7 @@
 const REPO = "anjvsmara/Nuvio-AniList-Catalog";
 const CACHE_SECONDS = 60 * 60;
 const MANIFEST_CACHE_SECONDS = 60;
-const CACHE_VERSION = "v8";
+const CACHE_VERSION = "v9";
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Access-Control-Allow-Origin": "*",
@@ -12,7 +12,7 @@ const JSON_HEADERS = {
 
 export function resolveCatalogPath(pathname) {
   if (pathname === "/" || pathname === "/manifest.json") return "manifest.json";
-  if (/^\/catalog\/(series|movie)\/[a-z0-9-]+\.json$/.test(pathname)) {
+  if (/^\\/catalog\\/(series|movie)\\/[a-z0-9-]+\\.json$/.test(pathname)) {
     return pathname.slice(1);
   }
   return null;
@@ -49,20 +49,19 @@ export default {
 
     const isManifest = filePath === "manifest.json";
     const cacheSeconds = isManifest ? MANIFEST_CACHE_SECONDS : CACHE_SECONDS;
-    // Bump this version to bypass old Worker response-cache entries.
     const cacheKey = new Request(url.origin + url.pathname + "?branch=" + branch + "&cache-version=" + CACHE_VERSION, { method: "GET" });
     const cache = caches.default;
     const cached = await cache.match(cacheKey);
     if (cached) {
       const headers = new Headers(cached.headers);
       headers.set("X-Catalog-Cache", "HIT");
+      if (!isManifest) headers.set("Cache-Control", "no-cache, must-revalidate");
       return new Response(request.method === "HEAD" ? null : cached.body, {
         status: cached.status,
         headers
       });
     }
 
-    // Query parameter also bypasses stale Cloudflare caching on the raw GitHub subrequest.
     const sourceUrl = "https://raw.githubusercontent.com/" + REPO + "/" +
       branch + "/" + filePath + "?catalog-cache-version=" + CACHE_VERSION;
 
@@ -94,9 +93,13 @@ export default {
       : "no-cache, must-revalidate");
     headers.set("X-Catalog-Source-Branch", branch);
     headers.set("X-Catalog-Cache", "MISS");
-    const response = new Response(body, { status: 200, headers });
 
-    await cache.put(cacheKey, response.clone());
+    // Store catalogs with a one-hour internal TTL, but tell clients to revalidate.
+    const storedHeaders = new Headers(headers);
+    storedHeaders.set("Cache-Control", "public, max-age=" + cacheSeconds + ", s-maxage=" + cacheSeconds);
+    await cache.put(cacheKey, new Response(body, { status: 200, headers: storedHeaders }));
+
+    const response = new Response(body, { status: 200, headers });
     if (request.method === "HEAD") {
       return new Response(null, { status: 200, headers });
     }

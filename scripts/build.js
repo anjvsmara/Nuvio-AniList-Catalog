@@ -208,13 +208,7 @@ function catalogItem(m, kitsuId, type = "series") {
   });
 }
 
-const KITSU_ID_OVERRIDES = {
-  // Confirmed manually in Nuvio: Aoki Denshou: Welsh & Shedar
-  216895: "51064"
-};
-
 async function findKitsuId(anilistId) {
-  if (KITSU_ID_OVERRIDES[anilistId]) return KITSU_ID_OVERRIDES[anilistId];
   const params = new URLSearchParams({
     "filter[externalSite]": "anilist/anime",
     "filter[externalId]": String(anilistId),

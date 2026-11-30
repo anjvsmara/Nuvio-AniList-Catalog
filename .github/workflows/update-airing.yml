@@ -2,13 +2,13 @@ name: Update Airing Now catalog
 
 on:
   push:
-    branches: [test-airing-history]
+    branches: [main]
     paths:
       - .github/workflows/update-airing.yml
       - scripts/build-airing.js
   workflow_dispatch:
   schedule:
-    # Every 6 hours: 04:00, 10:00, 16:00, 22:00 WIB — branch test / warm-cache verification
+    # Every 6 hours: 04:00, 10:00, 16:00, 22:00 WIB
     - cron: "0 3,9,15,21 * * *"
 
 concurrency:

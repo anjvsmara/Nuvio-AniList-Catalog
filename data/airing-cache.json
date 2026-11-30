@@ -1,58 +1,22 @@
 {
   "version": 2,
-  "lastSuccessfulCheckAt": 1796039966,
+  "lastSuccessfulCheckAt": 1796041920,
   "byAniListId": {
     "21": {
       "episode": 1180,
       "airingAt": 1790518560
     },
-    "118123": {
-      "episode": 394,
-      "airingAt": 1795942800
-    },
-    "137653": {
-      "episode": 169,
-      "airingAt": 1796004000
-    },
-    "137671": {
-      "episode": 160,
-      "airingAt": 1777428000
-    },
-    "137683": {
-      "episode": 181,
-      "airingAt": 1795831200
-    },
-    "146004": {
-      "episode": 90,
-      "airingAt": 1795773600
-    },
     "152677": {
       "episode": 8,
       "airingAt": 1795609800
-    },
-    "155723": {
-      "episode": 433,
-      "airingAt": 1795917600
     },
     "158871": {
       "episode": 159,
       "airingAt": 1795773300
     },
-    "159042": {
-      "episode": 9,
-      "airingAt": 1795620600
-    },
     "160803": {
       "episode": 8,
       "airingAt": 1795453200
-    },
-    "166219": {
-      "episode": 123,
-      "airingAt": 1769479200
-    },
-    "169581": {
-      "episode": 10,
-      "airingAt": 1795878000
     },
     "172192": {
       "episode": 8,
@@ -78,17 +42,9 @@
       "episode": 22,
       "airingAt": 1795706760
     },
-    "180894": {
-      "episode": 9,
-      "airingAt": 1795867200
-    },
     "185756": {
       "episode": 10,
       "airingAt": 1795962600
-    },
-    "186151": {
-      "episode": 8,
-      "airingAt": 1774004400
     },
     "186541": {
       "episode": 9,
@@ -102,10 +58,6 @@
       "episode": 8,
       "airingAt": 1795530600
     },
-    "187402": {
-      "episode": 10,
-      "airingAt": 1795870800
-    },
     "187990": {
       "episode": 8,
       "airingAt": 1795528800
@@ -113,10 +65,6 @@
     "188034": {
       "episode": 8,
       "airingAt": 1795703400
-    },
-    "188753": {
-      "episode": 20,
-      "airingAt": 1796007600
     },
     "189123": {
       "episode": 8,
@@ -154,10 +102,6 @@
       "episode": 9,
       "airingAt": 1795618800
     },
-    "199409": {
-      "episode": 21,
-      "airingAt": 1795572000
-    },
     "199426": {
       "episode": 9,
       "airingAt": 1795963500
@@ -182,17 +126,9 @@
       "episode": 9,
       "airingAt": 1795883400
     },
-    "202851": {
-      "episode": 26,
-      "airingAt": 1795834800
-    },
     "202957": {
       "episode": 43,
       "airingAt": 1795908600
-    },
-    "203275": {
-      "episode": 5,
-      "airingAt": 1795780800
     },
     "203473": {
       "episode": 8,
@@ -206,10 +142,6 @@
       "episode": 6,
       "airingAt": 1794837600
     },
-    "204389": {
-      "episode": 10,
-      "airingAt": 1795872600
-    },
     "204650": {
       "episode": 9,
       "airingAt": 1795789800
@@ -221,10 +153,6 @@
     "205909": {
       "episode": 8,
       "airingAt": 1795789800
-    },
-    "206215": {
-      "episode": 1,
-      "airingAt": 1795917600
     },
     "206401": {
       "episode": 9,
@@ -242,13 +170,9 @@
       "episode": 8,
       "airingAt": 1795523100
     },
-    "207084": {
-      "episode": 2,
-      "airingAt": 1792058400
-    },
     "207191": {
-      "episode": 8,
-      "airingAt": 1795437000
+      "episode": 9,
+      "airingAt": 1796041800
     },
     "207329": {
       "episode": 8,
@@ -261,10 +185,6 @@
     "209032": {
       "episode": 9,
       "airingAt": 1795959000
-    },
-    "209219": {
-      "episode": 8,
-      "airingAt": 1795438800
     },
     "209463": {
       "episode": 9,
@@ -298,17 +218,9 @@
       "episode": 9,
       "airingAt": 1795857900
     },
-    "212888": {
-      "episode": 10,
-      "airingAt": 1795962600
-    },
     "213068": {
       "episode": 8,
       "airingAt": 1795620600
-    },
-    "213356": {
-      "episode": 24,
-      "airingAt": 1795917600
     },
     "213657": {
       "episode": 8,
@@ -322,21 +234,9 @@
       "episode": 9,
       "airingAt": 1795704960
     },
-    "215835": {
-      "episode": 10,
-      "airingAt": 1795953600
-    },
     "216557": {
       "episode": 9,
       "airingAt": 1795825800
-    },
-    "217624": {
-      "episode": 9,
-      "airingAt": 1795685400
-    },
-    "218938": {
-      "episode": 8,
-      "airingAt": 1796029200
     }
   },
   "kitsuByAniListId": {

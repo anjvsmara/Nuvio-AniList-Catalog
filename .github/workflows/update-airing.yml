@@ -8,7 +8,7 @@ on:
       - scripts/build-airing.js
   workflow_dispatch:
   schedule:
-    # Every 6 hours: 04:00, 10:00, 16:00, 22:00 WIB
+    # Every 6 hours: 04:00, 10:00, 16:00, 22:00 WIB — branch test
     - cron: "0 3,9,15,21 * * *"
 
 concurrency:
@@ -28,6 +28,8 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Validate JavaScript syntax
+        run: node --check scripts/build.js && node --check scripts/build-airing.js
       - name: Build Airing Now with persistent schedule cache
         run: node scripts/build-airing.js
       - name: Publish only Airing Now

@@ -54,25 +54,43 @@ async function anilistPost(payload, label) {
       continue;
     }
 
-    if (response.ok) {
-      const json = await response.json();
-      if (json.errors?.length) {
-        throw new Error((label || "AniList") + " GraphQL error: " + json.errors.map(x => x.message).join("; "));
+    const bodyText = response.ok ? "" : await response.text();
+    if (!response.ok) {
+      // AniList documents HTTP 404 for a singular Media lookup when the
+      // requested media does not exist. Accept only its structured GraphQL
+      // not-found response; HTML/proxy/edge 404s remain retryable failures.
+      if (response.status === 404) {
+        let errorPayload;
+        try { errorPayload = JSON.parse(bodyText); } catch {}
+        const errors = errorPayload?.errors;
+        const isGraphqlNotFound = errorPayload?.data === null &&
+          Array.isArray(errors) &&
+          errors.some(x => Number(x.status) === 404 && /^not found\.?$/i.test(String(x.message || "").trim()) &&
+            !/use POST request/i.test(String(x.hint || "")));
+        if (isGraphqlNotFound) {
+          const notFound = new Error((label || "AniList") + " confirmed GraphQL 404: Media not found");
+          notFound.code = "ANILIST_MEDIA_NOT_FOUND";
+          throw notFound;
+        }
       }
-      if (!json.data) throw new Error((label || "AniList") + " returned HTTP 200 without GraphQL data");
-      return json;
+
+      lastError = new Error((label || "AniList") + " HTTP " + response.status + " :: " + bodyText.slice(0, 300));
+      if (![404, 408, 429, 500, 502, 503, 504].includes(response.status)) throw lastError;
+      const retryHeader = Number(response.headers.get("retry-after"));
+      const delay = retryHeader > 0
+        ? Math.min(retryHeader * 1000, 60000)
+        : Math.min(60000, 5000 * (2 ** attempt));
+      console.warn((label || "AniList") + " HTTP " + response.status + " (non-GraphQL response); retry", attempt + 1, "in", delay, "ms");
+      if (attempt < 6) await new Promise(resolve => setTimeout(resolve, delay));
+      continue;
     }
 
-    const body = await response.text();
-    lastError = new Error((label || "AniList") + " HTTP " + response.status + " :: " + body.slice(0, 300));
-    if (![404, 408, 429, 500, 502, 503, 504].includes(response.status)) throw lastError;
-
-    const retryHeader = Number(response.headers.get("retry-after"));
-    const delay = retryHeader > 0
-      ? Math.min(retryHeader * 1000, 60000)
-      : Math.min(60000, 5000 * (2 ** attempt));
-    console.warn((label || "AniList") + " HTTP " + response.status + "; retry", attempt + 1, "in", delay, "ms");
-    if (attempt < 6) await new Promise(resolve => setTimeout(resolve, delay));
+    const json = await response.json();
+    if (json.errors?.length) {
+      throw new Error((label || "AniList") + " GraphQL error: " + json.errors.map(x => x.message).join("; "));
+    }
+    if (!json.data) throw new Error((label || "AniList") + " returned HTTP 200 without GraphQL data");
+    return json;
   }
   throw new Error((label || "AniList") + " failed after retries; no negative cache entry was written: " + (lastError?.message || "unknown error"));
 }
@@ -174,10 +192,24 @@ async function anilistByMalIds(entries) {
       "m" + index + ": Media(idMal: " + Number(id) + ", type: ANIME) { id title { romaji english native } description(asHtml: false) coverImage { extraLarge large } bannerImage averageScore seasonYear genres duration }"
     ).join("\n");
 
-    // Only a successful HTTP 200 GraphQL response with a null alias is a
-    // legitimate negative mapping. HTTP errors (including 404) abort after
-    // retries and are never split or cached as "not found".
-    const json = await anilistPost({ query: "query { " + fields + " }" }, label);
+    let json;
+    try {
+      json = await anilistPost({ query: "query { " + fields + " }" }, label);
+    } catch (error) {
+      if (error.code === "ANILIST_MEDIA_NOT_FOUND" && batch.length > 1) {
+        const middle = Math.ceil(batch.length / 2);
+        console.warn(label + " contains a confirmed missing MAL mapping; splitting", batch.length, "IDs into", middle, "and", batch.length - middle);
+        await mapBatch(batch.slice(0, middle), label + "a");
+        await mapBatch(batch.slice(middle), label + "b");
+        return;
+      }
+      if (error.code === "ANILIST_MEDIA_NOT_FOUND" && batch.length === 1) {
+        mappingCache.malToAniList[batch[0]] = { cachedAt: Date.now(), notFound: true };
+        console.warn("AniList confirmed no anime for MAL ID", batch[0], "- negative result cached");
+        return;
+      }
+      throw error;
+    }
 
     for (let j = 0; j < batch.length; j++) {
       const id = batch[j];

@@ -41,7 +41,7 @@ test("GET reads the configured branch and applies the short manifest cache", asy
     assert.equal(response.headers.get("Cache-Control"), "public, max-age=60, s-maxage=60");
     assert.equal(response.headers.get("X-Catalog-Source-Branch"), "testing");
     assert.equal(response.headers.get("X-Catalog-Cache"), "MISS");
-    assert.match(requestedUrl, /Nuvio-AniList-Catalog\/testing\/manifest\.json\?catalog-cache-version=v5$/);
+    assert.match(requestedUrl, /Nuvio-AniList-Catalog\/testing\/manifest\.json\?catalog-cache-version=v6$/);
     assert.deepEqual(await response.json(), { id: "test-addon" });
   } finally {
     globalThis.fetch = oldFetch;

@@ -21,45 +21,59 @@ async function readCache() {
       return cache;
     }
   } catch (error) {
-    if (error.code !== "ENOENT") console.warn("Ignoring invalid Airing cache:", error.message);
+    if (error.code !== "ENOENT") throw new Error("Cannot read Airing cache safely: " + error.message);
   }
   return { version: 1, lastSuccessfulCheckAt: 0, byAniListId: {} };
 }
 
 async function anilist(query, label) {
-  const wait = REQUEST_DELAY_MS - (Date.now() - lastRequestAt);
-  if (wait > 0) await sleep(wait);
-  lastRequestAt = Date.now();
-
   let lastError;
   for (let attempt = 0; attempt < 6; attempt++) {
+    const wait = REQUEST_DELAY_MS - (Date.now() - lastRequestAt);
+    if (wait > 0) await sleep(wait);
+    lastRequestAt = Date.now();
+
+    let response;
     try {
-      const response = await fetch(API, {
+      response = await fetch(API, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ query }),
         signal: AbortSignal.timeout(30000)
       });
-      const bodyText = await response.text();
-      let body;
-      try { body = JSON.parse(bodyText); }
-      catch { throw new Error("AniList returned invalid JSON: " + bodyText.slice(0, 200)); }
-
-      if (response.ok && !body.errors?.length) return body.data;
-      const message = body.errors?.map(x => x.message).join("; ") || bodyText.slice(0, 200);
-      lastError = new Error((label || "AniList") + " HTTP " + response.status + ": " + message);
-      if (![408, 429, 500, 502, 503, 504].includes(response.status)) throw lastError;
     } catch (error) {
       lastError = error;
-      if (attempt === 5 || !/HTTP (408|429|5\d\d)|fetch failed|timeout/i.test(error.message)) throw error;
+      if (attempt === 5) break;
+      const delay = Math.min(60000, 4000 * (2 ** attempt));
+      console.warn((label || "AniList") + " network/timeout retry", attempt + 1, "in", delay, "ms:", error.message);
+      await sleep(delay);
+      continue;
     }
-    const backoff = Math.min(60000, 4000 * (2 ** attempt));
-    console.warn((label || "AniList") + " retry", attempt + 1, "in", backoff, "ms:", lastError.message);
-    await sleep(backoff);
-  }
-  throw lastError || new Error("AniList request failed");
-}
 
+    const bodyText = await response.text();
+    if (!response.ok) {
+      lastError = new Error((label || "AniList") + " HTTP " + response.status + ": " + bodyText.slice(0, 300));
+      if (![404, 408, 429, 500, 502, 503, 504].includes(response.status)) throw lastError;
+      const retryAfter = Number(response.headers.get("retry-after"));
+      const delay = retryAfter > 0
+        ? Math.min(retryAfter * 1000, 60000)
+        : Math.min(60000, 4000 * (2 ** attempt));
+      console.warn((label || "AniList") + " HTTP " + response.status + " retry", attempt + 1, "in", delay, "ms");
+      if (attempt < 5) await sleep(delay);
+      continue;
+    }
+
+    let body;
+    try { body = JSON.parse(bodyText); }
+    catch { throw new Error((label || "AniList") + " returned invalid JSON with HTTP 200: " + bodyText.slice(0, 200)); }
+    if (body.errors?.length) {
+      throw new Error((label || "AniList") + " GraphQL error: " + body.errors.map(x => x.message).join("; "));
+    }
+    if (!body.data) throw new Error((label || "AniList") + " returned HTTP 200 without GraphQL data");
+    return body.data;
+  }
+  throw new Error((label || "AniList") + " failed after retries: " + (lastError?.message || "unknown error"));
+}
 function getAniListId(item) {
   const match = String(item.poster || "").match(/b(?:x)?(\d+)-/);
   return match ? Number(match[1]) : null;
@@ -111,7 +125,12 @@ async function latestAiredSchedules(ids, now, cache) {
       apiScheduleCount += result.airingSchedules.length;
       for (const schedule of result.airingSchedules) {
         const id = schedule.media?.id;
-        if (!id) continue;
+        if (!id || !batch.includes(id)) {
+          throw new Error("AniList returned an invalid or out-of-batch airing schedule");
+        }
+        if (!Number.isFinite(schedule.airingAt) || !Number.isFinite(schedule.episode) || schedule.airingAt > now) {
+          throw new Error("AniList returned an invalid/future aired schedule for media " + id);
+        }
         const previous = latestById.get(id) || cache.byAniListId[id];
         if (!previous || schedule.airingAt > previous.airingAt) {
           latestById.set(id, schedule);
@@ -120,6 +139,9 @@ async function latestAiredSchedules(ids, now, cache) {
       }
 
       if (!result.pageInfo?.hasNextPage || result.airingSchedules.length === 0) break;
+      if (page === MAX_PAGES_PER_BATCH) {
+        throw new Error("Airing schedule pagination exceeded " + MAX_PAGES_PER_BATCH + " pages; refusing to publish a potentially incomplete sort");
+      }
       page++;
     }
 
@@ -153,7 +175,11 @@ async function main() {
     index,
     anilistId: getAniListId(item)
   }));
-  const ids = [...new Set(rows.map(x => x.anilistId).filter(Boolean))];
+  const rowsWithoutId = rows.filter(x => !x.anilistId).map(x => x.item.name);
+  if (rowsWithoutId.length) {
+    throw new Error("Airing Now contains " + rowsWithoutId.length + " item(s) without an AniList poster ID: " + rowsWithoutId.join(", "));
+  }
+  const ids = [...new Set(rows.map(x => x.anilistId))];
   if (!ids.length) throw new Error("Could not extract AniList IDs from Airing Now poster URLs");
 
   const now = Math.floor(Date.now() / 1000);
@@ -189,8 +215,12 @@ async function main() {
   }
 
   await fs.mkdir("data", { recursive: true });
-  await fs.writeFile(FILE, JSON.stringify(output, null, 2) + "\n");
-  await fs.writeFile(CACHE_FILE, JSON.stringify(nextCache, null, 2) + "\n");
+  const outputTemp = FILE + ".tmp";
+  const cacheTemp = CACHE_FILE + ".tmp";
+  await fs.writeFile(outputTemp, JSON.stringify(output, null, 2) + "\n");
+  await fs.writeFile(cacheTemp, JSON.stringify(nextCache, null, 2) + "\n");
+  await fs.rename(outputTemp, FILE);
+  await fs.rename(cacheTemp, CACHE_FILE);
 
   const missing = rows.filter(x => !schedules.has(x.anilistId)).map(x => x.item.name);
   console.log(JSON.stringify({

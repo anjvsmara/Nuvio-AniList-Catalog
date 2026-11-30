@@ -12,7 +12,7 @@ const JSON_HEADERS = {
 
 export function resolveCatalogPath(pathname) {
   if (pathname === "/" || pathname === "/manifest.json") return "manifest.json";
-  if (/^\\/catalog\\/(series|movie)\\/[a-z0-9-]+\\.json$/.test(pathname)) {
+  if (/^\/catalog\/(series|movie)\/[a-z0-9-]+\.json$/.test(pathname)) {
     return pathname.slice(1);
   }
   return null;

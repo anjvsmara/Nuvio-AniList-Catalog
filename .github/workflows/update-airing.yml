@@ -1,6 +1,11 @@
 name: Update Airing Now catalog
 
 on:
+  push:
+    branches: [test-airing-history]
+    paths:
+      - .github/workflows/update-airing.yml
+      - scripts/build-airing.js
   workflow_dispatch:
   schedule:
     # Every 6 hours: 04:00, 10:00, 16:00, 22:00 WIB

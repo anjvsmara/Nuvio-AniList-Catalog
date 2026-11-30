@@ -1,7 +1,7 @@
 const REPO = "anjvsmara/Nuvio-AniList-Catalog";
 const CACHE_SECONDS = 60 * 60;
 const MANIFEST_CACHE_SECONDS = 60;
-const CACHE_VERSION = "v6";
+const CACHE_VERSION = "v7";
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Access-Control-Allow-Origin": "*",
@@ -50,7 +50,7 @@ export default {
     const isManifest = filePath === "manifest.json";
     const cacheSeconds = isManifest ? MANIFEST_CACHE_SECONDS : CACHE_SECONDS;
     // Bump this version to bypass old Worker response-cache entries.
-    const cacheKey = new Request(url.origin + url.pathname + "?cache-version=" + CACHE_VERSION, { method: "GET" });
+    const cacheKey = new Request(url.origin + url.pathname + "?branch=" + branch + "&cache-version=" + CACHE_VERSION, { method: "GET" });
     const cache = caches.default;
     const cached = await cache.match(cacheKey);
     if (cached) {

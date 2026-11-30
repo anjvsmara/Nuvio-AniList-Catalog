@@ -9,9 +9,9 @@ const KITSU_DELAY = 400;
 let lastKitsuRequest = 0;
 
 const query = `
-query ($page: Int, $perPage: Int, $sort: [MediaSort], $status: MediaStatus, $minScore: Int, $minPopularity: Int) {
+query ($page: Int, $perPage: Int, $sort: [MediaSort], $status: MediaStatus, $season: MediaSeason, $seasonYear: Int, $minScore: Int, $minPopularity: Int) {
   Page(page: $page, perPage: $perPage) {
-    media(type: ANIME, format: TV, sort: $sort, status: $status, averageScore_greater: $minScore, popularity_greater: $minPopularity, isAdult: false) {
+    media(type: ANIME, format: TV, sort: $sort, status: $status, season: $season, seasonYear: $seasonYear, averageScore_greater: $minScore, popularity_greater: $minPopularity, isAdult: false) {
       id
       title { romaji english native }
       description(asHtml: false)
@@ -97,17 +97,36 @@ async function writeJson(file, data) {
   await fs.writeFile(full, JSON.stringify(data, null, 2) + "\n");
 }
 
-const currentlyAiring = await anilist({
-  page: 1, perPage: PAGE_SIZE, sort: ["POPULARITY_DESC"],
-  status: "RELEASING", minScore: 65, minPopularity: 20000
-});
-const topRated = await anilist({
-  page: 1, perPage: PAGE_SIZE, sort: ["SCORE_DESC"],
-  minScore: 80, minPopularity: 20000
-});
+const seasonalDefinitions = [
+  { season: "WINTER", id: "winter-2026", label: "Winter 2026" },
+  { season: "SPRING", id: "spring-2026", label: "Spring 2026" },
+  { season: "SUMMER", id: "summer-2026", label: "Summer 2026" },
+  { season: "FALL", id: "fall-2026", label: "Fall 2026" }
+];
+
+const catalogs = {
+  "currently-airing": await anilist({
+    page: 1, perPage: PAGE_SIZE, sort: ["POPULARITY_DESC"],
+    status: "RELEASING", minScore: 65, minPopularity: 20000
+  }),
+  "top-rated": await anilist({
+    page: 1, perPage: PAGE_SIZE, sort: ["SCORE_DESC"],
+    minScore: 80, minPopularity: 20000
+  })
+};
+
+for (const item of seasonalDefinitions) {
+  catalogs[item.id] = await anilist({
+    page: 1, perPage: PAGE_SIZE, sort: ["POPULARITY_DESC"],
+    season: item.season, seasonYear: 2026,
+    minScore: 30, minPopularity: 40000
+  });
+}
 
 const uniqueAniList = new Map();
-for (const m of [...currentlyAiring, ...topRated]) uniqueAniList.set(m.id, m);
+for (const entries of Object.values(catalogs)) {
+  for (const m of entries) uniqueAniList.set(m.id, m);
+}
 
 const idByAniList = new Map();
 for (const m of uniqueAniList.values()) {
@@ -120,23 +139,27 @@ for (const m of uniqueAniList.values()) {
   }
 }
 
-const airingMetas = currentlyAiring
-  .filter(m => idByAniList.has(m.id))
-  .map(m => catalogItem(m, idByAniList.get(m.id)));
-const topRatedMetas = topRated
-  .filter(m => idByAniList.has(m.id))
-  .map(m => catalogItem(m, idByAniList.get(m.id)));
+let totalBuilt = 0;
+for (const [catalogId, entries] of Object.entries(catalogs)) {
+  const metas = entries
+    .filter(m => idByAniList.has(m.id))
+    .map(m => catalogItem(m, idByAniList.get(m.id)));
 
-if (airingMetas.length + topRatedMetas.length === 0) {
+  if (entries.length > 0 && metas.length === 0) {
+    throw new Error("No Kitsu mappings for " + catalogId + ". Refusing to publish an empty catalog.");
+  }
+
+  await writeJson("catalog/series/" + catalogId + ".json", { metas });
+  console.log(catalogId + ":", metas.length + "/" + entries.length, "entries");
+  totalBuilt += metas.length;
+}
+
+if (totalBuilt === 0) {
   throw new Error("No AniList entries could be mapped to Kitsu. Refusing to publish empty catalogs.");
 }
 
-await writeJson("catalog/series/currently-airing.json", { metas: airingMetas });
-await writeJson("catalog/series/top-rated.json", { metas: topRatedMetas });
-
 console.log(
   "Built catalog-only AniList catalogs with Kitsu IDs:",
-  airingMetas.length, "airing entries;",
-  topRatedMetas.length, "top-rated entries;",
+  totalBuilt, "total entries;",
   idByAniList.size, "unique Kitsu mappings."
 );

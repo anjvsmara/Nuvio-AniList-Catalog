@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 
-const FILE = "catalog/series/currently-airing.json";
+// Warm-cache verification: no behavior change.\nconst FILE = "catalog/series/currently-airing.json";
 const CACHE_FILE = "data/airing-cache.json";
 const API = "https://graphql.anilist.co";
 const PAGE_SIZE = 50;

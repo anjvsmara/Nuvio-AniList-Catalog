@@ -1,0 +1,10 @@
+name = "catalogs"
+main = "worker/index.js"
+compatibility_date = "2026-11-30"
+workers_dev = true
+
+[vars]
+CATALOG_BRANCH = "main"
+
+[previews.vars]
+CATALOG_BRANCH = "testing"

@@ -20,9 +20,13 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const catalog = JSON.parse(fs.readFileSync('catalog/series/currently-airing.json', 'utf8'));
-          const currentIds = catalog.metas.map(x => Number((x.poster || '').match(/b(?:x)?(\d+)-/)?.[1])).filter(Boolean);
-          const uniqueIds = [...new Set(currentIds)];
-          if (!uniqueIds.length) throw new Error('Could not recover AniList IDs from existing catalog posters');
+          const items = catalog.metas;
+          const rows = items.map((item, index) => {
+            const match = (item.poster || '').match(/b(?:x)?(\d+)-/);
+            return { item, index, anilistId: match ? Number(match[1]) : null };
+          });
+          const ids = [...new Set(rows.map(x => x.anilistId).filter(Boolean))];
+          if (!ids.length) throw new Error('Could not recover AniList IDs from existing catalog posters');
 
           async function gql(query) {
             const r = await fetch('https://graphql.anilist.co', {
@@ -37,36 +41,75 @@ jobs:
 
           (async () => {
             const now = Math.floor(Date.now()/1000);
-            const mediaFields = uniqueIds.map((id,i) => `m${i}: Media(id:${id}) { id title { english romaji } format status nextAiringEpisode { episode airingAt } }`).join('\n');
-            const mediaData = await gql(`query { ${mediaFields} }`);
-            const media = uniqueIds.map((id,i) => mediaData['m'+i]).filter(Boolean);
-            const ids = media.map(x => x.id);
+            const lower = now - 365*24*60*60;
             const byId = new Map();
-          const lower = now - 365*24*60*60;
-          let total = 0, pages = 0;
-          const batches = [];
-          for (let i=0;i<ids.length;i+=20) batches.push(ids.slice(i,i+20));
-          for (const batchIds of batches) {
-            let page = 1, hasNext = true, found = new Set();
-            while (hasNext && page <= 30 && found.size < batchIds.length) {
-              const schedules = await gql(`query {
-                Page(page:${page}, perPage:25) {
-                  pageInfo { hasNextPage total }
-                  airingSchedules(notYetAired:false, airingAt_greater:${lower}, airingAt_lesser:${now}, sort:TIME_DESC, mediaId_in:[${batchIds.join(',')}]) {
-                    episode airingAt media { id }
+            let total = 0, pages = 0;
+            const batches = [];
+            for (let i=0;i<ids.length;i+=20) batches.push(ids.slice(i,i+20));
+
+            for (const batchIds of batches) {
+              let page = 1, hasNext = true, found = new Set();
+              while (hasNext && page <= 30 && found.size < batchIds.length) {
+                const data = await gql(`query {
+                  Page(page:${page}, perPage:25) {
+                    pageInfo { hasNextPage total }
+                    airingSchedules(notYetAired:false, airingAt_greater:${lower}, airingAt_lesser:${now}, sort:TIME_DESC, mediaId_in:[${batchIds.join(',')}]) {
+                      episode airingAt media { id }
+                    }
+                  }
+                }`);
+                const result = data.Page;
+                total += result.pageInfo.total;
+                for (const schedule of result.airingSchedules) {
+                  const id = schedule.media?.id;
+                  if (id && !byId.has(id)) {
+                    byId.set(id, schedule);
+                    found.add(id);
                   }
                 }
-              }`);
-              const result = schedules.Page;
-              total += result.pageInfo.total;
-              for (const s of result.airingSchedules) {
-                if (s.media?.id && !byId.has(s.media.id)) {
-                  byId.set(s.media.id, s);
-                  found.add(s.media.id);
-                }
+                hasNext = result.pageInfo.hasNextPage;
+                pages++;
+                page++;
               }
-              hasNext = result.pageInfo.hasNextPage;
-              pages++;
-              page++;
             }
-          }
+
+            const sorted = rows.map(row => {
+              const schedule = byId.get(row.anilistId);
+              return {
+                name: row.item.name,
+                kitsuId: row.item.id,
+                anilistId: row.anilistId,
+                latestAiredAt: schedule?.airingAt || null,
+                latestAiredWIB: schedule ? new Date(schedule.airingAt*1000).toLocaleString('sv-SE',{timeZone:'Asia/Jakarta'}) : null,
+                latestEpisode: schedule?.episode || null,
+                originalIndex: row.index
+              };
+            }).sort((a,b) => {
+              if (a.latestAiredAt && b.latestAiredAt) return b.latestAiredAt-a.latestAiredAt;
+              if (a.latestAiredAt) return -1;
+              if (b.latestAiredAt) return 1;
+              return a.originalIndex-b.originalIndex;
+            });
+
+            const output = {
+              testedAt: new Date().toISOString(),
+              sourceCatalogCount: items.length,
+              uniqueAniListIds: ids.length,
+              schedulesMatched: byId.size,
+              schedulesMissing: ids.length-byId.size,
+              schedulePagesFetched: pages,
+              apiReportedScheduleTotalAcrossBatches: total,
+              resultCount: sorted.length,
+              countPreserved: sorted.length === items.length,
+              sortedPreview: sorted.slice(0,25),
+              unscheduledTitles: sorted.filter(x=>!x.latestAiredAt).map(x=>x.name)
+            };
+            fs.writeFileSync('airing-sort-test-result.json', JSON.stringify(output,null,2));
+            console.log(JSON.stringify(output,null,2));
+            if (!output.countPreserved) throw new Error('Sorting changed catalog item count');
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: airing-now-full-list-sort-test
+          path: airing-sort-test-result.json

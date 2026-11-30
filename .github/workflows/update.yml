@@ -1,14 +1,13 @@
-name: Update AniList catalog
+name: Update Seasonal and Top Rated catalogs
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: "17 */6 * * *"
+    # Sunday 04:00 WIB
+    - cron: "0 21 * * 6"
 
 concurrency:
-  group: nuvio-anilist-kitsu-catalog
+  group: nuvio-weekly-catalogs
   cancel-in-progress: true
 
 permissions:
@@ -24,18 +23,24 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build catalog
+      - name: Build Seasonal and Top Rated catalogs
         run: |
           rm -rf meta
           node scripts/build.js
-      - name: Publish generated catalog JSON
+      - name: Publish only the six weekly catalogs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add \
+            catalog/series/fall-2026.json \
+            catalog/series/summer-2026.json \
+            catalog/series/spring-2026.json \
+            catalog/series/winter-2026.json \
+            catalog/series/top-rated.json \
+            catalog/movie/top-rated-movies.json
           if git diff --cached --quiet; then
-            echo "No catalog changes."
+            echo "No weekly catalog changes."
           else
-            git commit -m "chore: update AniList catalog"
+            git commit -m "chore: update seasonal and top rated catalogs"
             git push
           fi

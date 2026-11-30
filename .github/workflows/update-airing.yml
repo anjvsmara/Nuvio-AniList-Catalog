@@ -28,7 +28,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Sort Airing Now by latest aired episode
+      - name: Sort Airing Now using cached latest aired schedules
         run: node scripts/build-airing.js
       - name: Publish only Airing Now
         run: |

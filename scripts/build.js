@@ -104,7 +104,7 @@ async function jikanSeason(year, season, continuing) {
 }
 
 async function anilistByMalIds(entries) {
-  const unique = [...new Set(entries.map(x => x.mal_id).filter(Boolean))];
+  const unique = [...new Set(entries.map(x => x.malId).filter(Boolean))];
   const found = new Map();
   for (let i = 0; i < unique.length; i += 20) {
     const batch = unique.slice(i, i + 20);
@@ -206,7 +206,7 @@ const anilistByMal = await anilistByMalIds(allSeasonalMal);
 for (const item of seasonalDefinitions) {
   const groups = seasonalMal[item.id];
   catalogs[item.id] = groups.fresh.map(x => anilistByMal.get(x.malId)).filter(Boolean);
-  catalogs[item.id + "-continuing"] = groups.continuing.map(x => anilistByMal.get(x.mal_id)).filter(Boolean);
+  catalogs[item.id + "-continuing"] = groups.continuing.map(x => anilistByMal.get(x.malId)).filter(Boolean);
   console.log(item.id, "AniList matches:",
     catalogs[item.id].length + "/" + groups.fresh.length,
     "continuing:", catalogs[item.id + "-continuing"].length + "/" + groups.continuing.length);

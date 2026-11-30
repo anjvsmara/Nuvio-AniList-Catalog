@@ -1,6 +1,51 @@
 {
   "metas": [
     {
+      "id": "kitsu:51176",
+      "type": "series",
+      "name": "Hotaru no Yomeiri: Choitashi",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx218938-i29Q90gbQcZQ.png",
+      "posterShape": "poster",
+      "description": "Mini anime for <i>Hotari no Yomeiri</i> released on YouTube.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "runtime": "1 min"
+    },
+    {
+      "id": "kitsu:49961",
+      "type": "series",
+      "name": "Gekkan! Nanmono Anime",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx188753-Rkuiizca4QFD.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/188753-njd1uzJV3jp3.jpg",
+      "description": "A new short anime series based on the characters \"Nandemo Ikimono\" created by illustrator and character designer Yuri Yokomizo. The stories follow the lives of any and all things, from animals and plants to food and objects.\n<br><br>\nThe shorts will stream monthly on various social media services such as Twitter, Instagram, YouTube, and TikTok, as well as on ABEMA.\n<br><br>\n(Source: Anime News Network, edited)",
+      "genres": [
+        "Comedy",
+        "Slice of Life"
+      ],
+      "runtime": "1 min"
+    },
+    {
+      "id": "kitsu:48036",
+      "type": "series",
+      "name": "Renegade Immortal",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
+      "posterShape": "poster",
+      "description": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength.<br>\n<br>\n(Source: WeTV)",
+      "releaseInfo": "2023",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Fantasy"
+      ],
+      "runtime": "23 min",
+      "imdbRating": "8.3"
+    },
+    {
       "id": "kitsu:50610",
       "type": "series",
       "name": "From Far Away",
@@ -29,6 +74,24 @@
       ],
       "runtime": "23 min",
       "imdbRating": "6.1"
+    },
+    {
+      "id": "kitsu:50743",
+      "type": "series",
+      "name": "Overgeared",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx212888-NhyvqPt5aIuJ.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/212888-ZsnNegBCKXQq.jpg",
+      "description": "Sin Yeong-U (a.k.a. Grid), an unlucky man in life and a low-level player in the popular VR game “Satisfy,” finds a powerful item that earns him a rare legendary class title: “Pagma’s Successor.” He’s now a skilled blacksmith who can forge unique weapons and equip the game’s most powerful gear. Grid resolves to use his new abilities to achieve fame and fortune, but as his very existence begins to stir up trouble in Satisfy, he realizes that life as a legend may be more than he bargained for….<br><br>\n\n(Source: Tapas, edited)<br><br>\n\n<i>Note: Tempal: Item no Chikara is streaming a week in advance of the TV broadcast on Prime Video and Crunchyroll beginning September 27th, 2026. Regular broadcasting began on October 2nd, 2026.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Fantasy"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.8"
     },
     {
       "id": "kitsu:49437",
@@ -160,6 +223,38 @@
       "imdbRating": "6.9"
     },
     {
+      "id": "kitsu:51017",
+      "type": "series",
+      "name": "Umayuru: Full Gate!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx215835-B0seSw93V5qM.png",
+      "posterShape": "poster",
+      "description": "\"Umayuru\" is a short anime series featuring pint-sized Uma Musume! This time, it’s a \"Full-Gate\" three-minute race where *all* the Uma Musume take to the track! A super-sized, laid-back gathering with everyone!",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Slice of Life"
+      ],
+      "runtime": "3 min",
+      "imdbRating": "7.0"
+    },
+    {
+      "id": "kitsu:43740",
+      "type": "series",
+      "name": "Holo no Graffiti",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx118123-xqn5fYsjKXJU.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/118123-BvHyzWd850nZ.jpg",
+      "description": "From unraveling the secrets of opening and closing doors to defusing surprise packages more commonly known as bombs, there is never a dull day at the Hololive Production office! <i>Holo no Graffiti</i> follows an eccentric cast of Virtual YouTubers, also known as \"VTubers,\" going about their absurd yet hilarious daily lives, detailing all their cute moments and mishaps.\n<br><br>\n(Source: MAL Rewrite)",
+      "releaseInfo": "2019",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy"
+      ],
+      "runtime": "2 min",
+      "imdbRating": "7.8"
+    },
+    {
       "id": "kitsu:50822",
       "type": "series",
       "name": "Ace of the Diamond act II -Second Season-",
@@ -219,6 +314,50 @@
       ],
       "runtime": "24 min",
       "imdbRating": "8.2"
+    },
+    {
+      "id": "kitsu:48033",
+      "type": "series",
+      "name": "Wushen Zhuzai: Da Wei Pian",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx155723-hM261Imc5yfd.png",
+      "posterShape": "poster",
+      "description": "The second season of <i>Wushen Zhuzai</i>.",
+      "releaseInfo": "2022",
+      "genres": [
+        "Action",
+        "Fantasy"
+      ],
+      "runtime": "7 min",
+      "imdbRating": "6.9"
+    },
+    {
+      "id": "kitsu:50835",
+      "type": "series",
+      "name": "Beyond Time's Gaze 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213356-nYFTX2yeMBd5.jpg",
+      "posterShape": "poster",
+      "description": "Second season of <i>Guangyin Zhi Wai</i>.\n<br><br>\n<i>Note: Episodes 27 to 78.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "imdbRating": "7.4"
+    },
+    {
+      "id": "kitsu:50979",
+      "type": "series",
+      "name": "Wu Dong Qiankun 7",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206215-bmriRWFtSSo0.jpg",
+      "posterShape": "poster",
+      "description": "The seventh season of <i>Wu Dong Qiankun</i>.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ]
     },
     {
       "id": "kitsu:50571",
@@ -281,6 +420,25 @@
       ],
       "runtime": "24 min",
       "imdbRating": "7.9"
+    },
+    {
+      "id": "kitsu:47985",
+      "type": "series",
+      "name": "Magical Explorer",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx169581-UlAviVH36Hxi.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/169581-cdooqY7Jqy3x.jpg",
+      "description": "Few titles are more revered among horndogs-(ahem) connoisseurs of Japanese erotic video games-than Magical Explorer. One day, our smut-loving hero wakes up to find he has been reincarnated into the body of the game’s dreamboat protagonist! Or rather, his hapless comic-relief best friend, Kousuke Takioto. But with his unparalleled knowledge of Magical Explorer and Kousuke’s unorthodox abilities (a scarf that doubles as a fist?), our hero vows to turn the game’s unluckiest loser into its mightiest heartthrob. In this world, nothing is out of reach when you’ve got the know-how!\n<br><br>\n(Source: Yen Press)\n<br><br>\n<i>Note: Each episode streamed 1 week early on ABEMA and d anime store. The original TV broadcast started on October 4th, 2026.<i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Ecchi",
+        "Fantasy",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.8"
     },
     {
       "id": "kitsu:50994",
@@ -352,6 +510,57 @@
       "imdbRating": "8.8"
     },
     {
+      "id": "kitsu:50404",
+      "type": "series",
+      "name": "A Wild Last Boss Appeared! Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx204389-jCoFCeTthDMy.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/204389-PFtzs8KcRzCz.jpg",
+      "description": "The second season of <i>Yasei no Last Boss ga Arawareta!</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.4"
+    },
+    {
+      "id": "kitsu:50850",
+      "type": "series",
+      "name": "A Tale of the Secret Saint",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx187402-ReKkLwFmMV3q.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/187402-bRt4OO90jcmt.jpg",
+      "description": "Fia always dreamed of becoming a knight. Born into a family of knights, she’s the least talented among them, but she still clutches to her hope and trains with everything she has. When the day comes for her to slay a small demon and prove her worth, she ends up face to face with a dragon instead! A deadly injury makes her life flash before her eyes…and she suddenly remembers her former life, when she was a powerful Saint in a bygone era who defeated the Demon King. That life ended in pain because of who she was, making her fear ever becoming a Saint again. Now that the magic from her previous life has been rekindled, she may become a more powerful knight than she ever dreamed–if only she can survive long enough!\n<br><br>\n(Source: Seven Seas Entertainment)\n<br><br>\n<i>Note: The series streamed a week in advance on ABEMA, Prime Video, and Crunchyroll starting with episode 2 released alongside episode 1.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.9"
+    },
+    {
+      "id": "kitsu:49196",
+      "type": "series",
+      "name": "Romelia War Chronicle",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180894-o3pz4DWFm3je.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/180894-msSUHJ5Qejvf.jpg",
+      "description": "Romelia and her party succeed in defeating the Demon King Zelgis, though Prince Henri’s reckless charge forces them into a grueling battle. In the aftermath, Romelia is branded \"dead weight\" for not fighting directly, and the Prince unilaterally breaks off their engagement. Denied a place in the victory celebrations, Romelia returns home, only to be met with cold indifference from her family and society. Yet, she refuses to break. She has already set her sights on the path that lies ahead.\n<br><br>\n(Source: Crunchyroll)\n<br><br>\n<i>Note: Romelia War Chronicle streamed 2 days in advance of the TV broadcast on AnimeTimes, U-NEXT, and Netflix beginning October 3, 2026. Regular broadcasting began on October 5, 2026.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Fantasy"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.4"
+    },
+    {
       "id": "kitsu:51015",
       "type": "series",
       "name": "The Seven Knights of the Marronnier Kingdom",
@@ -383,6 +592,40 @@
       ],
       "runtime": "24 min",
       "imdbRating": "6.7"
+    },
+    {
+      "id": "kitsu:50789",
+      "type": "series",
+      "name": "Fanren Xiu Xian Zhuan Di Wu Ji",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx202851-iHwg4I1NdfMx.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/202851-o9JMx6xWGQUT.jpg",
+      "description": "The fifth season of <i>Fanren Xiu Xian Zhuan</i>.<br><br>\n\n<i>Note: Includes Episodes 177-228.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "20 min",
+      "imdbRating": "7.6"
+    },
+    {
+      "id": "kitsu:47604",
+      "type": "series",
+      "name": "Soul Land 2: The Peerless Tang Clan",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137683-IMuvIECdZNBh.png",
+      "posterShape": "poster",
+      "description": "The Tang Sect in a turbulent world. There is nothing but martial spirit here. Ten thousand years after the founding of the Tang Sect, it is in relative decline. An extremely talented man was born. Can the new Shrek Seven Monsters revive the Tang Sect and bring it back to glory? A soul beast of over one million years old; Electrolux who can pick stars; The new soul utensil system that led to the decline of the Tang Sect... A lot of secrets are to be revealed. Can the secret weapons of the Tang Sect be sharp again? Can the Tang Sect regain its former glory?\n</br></br>\n(Source: WeTV)",
+      "releaseInfo": "2023",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Romance"
+      ],
+      "runtime": "20 min",
+      "imdbRating": "7.8"
     },
     {
       "id": "kitsu:50992",
@@ -498,6 +741,37 @@
       "imdbRating": "6.7"
     },
     {
+      "id": "kitsu:50851",
+      "type": "series",
+      "name": "Devils' Crest",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b203275-YyNHygkzIjMC.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/203275-4qPKsW5SXLzC.jpg",
+      "description": "Sixth-grader Yuuma Ashihara and his twin sister, Sawa, are playing Actual Magic, a brand-new virtual reality MMORPG, when it suddenly begins fusing with the real world. Amid all the chaos and confusion, it becomes clear that death is lurking around every corner, including when Yuuma runs into his classmate Sumika. Before, she was one of the cutest girls in his class, but she’s since undergone a terrible metamorphosis—into one of the game’s horrifying monsters! From the author of Sword Art Online and Accel World comes a story beyond VR and AR, where gaming and reality are one and the same…and staying alive is just the beginning!\n<br><br>\n(Source: Yen Press)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "imdbRating": "5.3"
+    },
+    {
+      "id": "kitsu:45948",
+      "type": "series",
+      "name": "Watame Did Borderline Nothing Wrong",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx146004-hH08KAB1yHlN.png",
+      "posterShape": "poster",
+      "description": "A series of comedic YouTube shorts airing every Friday on Watame's YouTube channel.<br><br>\n<i>Notes:<br>\n- Episodes 1-21 (Series 1) were originally released in a vertical format, later rereleased widescreen in 8 compilation videos.<br>\n- Contains special episode \"Best Girl？！スペシャル回！！！\"</i>",
+      "releaseInfo": "2022",
+      "genres": [
+        "Comedy",
+        "Slice of Life"
+      ],
+      "runtime": "1 min",
+      "imdbRating": "7.0"
+    },
+    {
       "id": "kitsu:46859",
       "type": "series",
       "name": "Pokémon Horizons: The Series",
@@ -608,6 +882,20 @@
       "imdbRating": "6.7"
     },
     {
+      "id": "kitsu:51123",
+      "type": "series",
+      "name": "PetitCure: Precure Fairies Season 4",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217624-Cwkze5dZ5txL.jpg",
+      "posterShape": "poster",
+      "description": "Fourth season of PetitCure: Precure Fairies.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Fantasy",
+        "Slice of Life"
+      ],
+      "runtime": "1 min"
+    },
+    {
       "id": "kitsu:48397",
       "type": "series",
       "name": "A Returner's Magic Should be Special Season 2",
@@ -622,6 +910,23 @@
         "Fantasy"
       ],
       "imdbRating": "7.0"
+    },
+    {
+      "id": "kitsu:46917",
+      "type": "series",
+      "name": "Reincarnated as a Sword Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx159042-GGFwlDskc5vR.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/159042-X0mqyaUFBkms.jpg",
+      "description": "The second season of <i>Tensei Shitara Ken Deshita</i>.<br><br>\n<i>Note: Each episode was streamed one week in advance of the TV broadcast starting on October 1, 2026 on Abema. Regular broadcasting began on October 8, 2026.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "23 min",
+      "imdbRating": "7.5"
     },
     {
       "id": "kitsu:50991",
@@ -723,6 +1028,21 @@
         "Supernatural"
       ],
       "runtime": "24 min",
+      "imdbRating": "7.0"
+    },
+    {
+      "id": "kitsu:50279",
+      "type": "series",
+      "name": "Yi Nian Yongheng 4",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199409-tZnVTAQ9P6fY.png",
+      "posterShape": "poster",
+      "description": "The fourth and final season of <i>Yi Nian Yongheng</i>.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Fantasy"
+      ],
       "imdbRating": "7.0"
     },
     {
@@ -887,6 +1207,25 @@
       "imdbRating": "6.2"
     },
     {
+      "id": "kitsu:50607",
+      "type": "series",
+      "name": "So What's Wrong with Getting Reborn as a Goblin?",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209219-3yhKlRx0LX3p.jpg",
+      "posterShape": "poster",
+      "description": "Office worker Akira Yagami’s altruistic nature usually gets him the short end of the stick. When he dies after saving a kid from oncoming traffic...he reincarnates in another world as a goblin?! Normally, goblins only live for seven days, but Akira’s newfound powers let him defy the species’ normal life span...and are the key to his path to becoming the strongest goblin ever!\n<br><br>\n(Source: Yen Press)<br><br>\n\n<i>Note: Tensei Goblin Dakedo Shitsumon Aru? is streaming 1 week in advance of the TV broadcast on ABEMA and Prime Video beginning with episode 2 on October 5th, 2026</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Fantasy",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.4"
+    },
+    {
       "id": "kitsu:50520",
       "type": "series",
       "name": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
@@ -937,6 +1276,24 @@
       "imdbRating": "6.9"
     },
     {
+      "id": "kitsu:50625",
+      "type": "series",
+      "name": "Playing Sister",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b207084-5ERIoIDjU76C.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/207084-QJoOYEulEDz5.jpg",
+      "description": "In the distant future, on the outskirts left behind by the rapid concentration of advanced science and technology in urban areas, lies a remote mountain village known as Kagami Village.<br/>\n“Behave yourself, or a Double will come for you.”<br/>\nSuch old folklore still lingers in this village.<br/><br/>\n\nAkane Higure, a middle school student living in Kagami Village, has been eagerly awaiting the return of her older sister, Sui Higure, who is finally being discharged from the hospital after a year.<br/>\nHowever, not long after her sister comes home, Akane receives a single phone call.<br/><br/>\n\n“The girl at home with you… isn’t your sister.”",
+      "releaseInfo": "2026",
+      "genres": [
+        "Mystery",
+        "Psychological",
+        "Supernatural",
+        "Thriller"
+      ],
+      "runtime": "25 min",
+      "imdbRating": "7.0"
+    },
+    {
       "id": "kitsu:12",
       "type": "series",
       "name": "ONE PIECE",
@@ -954,6 +1311,396 @@
       ],
       "runtime": "24 min",
       "imdbRating": "8.7"
+    },
+    {
+      "id": "kitsu:47439",
+      "type": "series",
+      "name": "Shrouding the Heavens",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137671-PzYKwpStSLIF.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/137671-Ifs5ZdWoDusy.jpg",
+      "description": "The story took the nine dragons and the coffin as an introduction and brought out a huge world of primeval ages. Climbing the sky road, and singing songs, to see how Ye Fan shrouding the heavens.\n<br><br>\n(Source: Webnovel)",
+      "releaseInfo": "2023",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "runtime": "22 min",
+      "imdbRating": "7.4"
+    },
+    {
+      "id": "kitsu:49871",
+      "type": "series",
+      "name": "Yu-Gi-Oh! CARD GAME: THE CHRONICLES",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx186151-oUFvXQXVBMMP.png",
+      "posterShape": "poster",
+      "description": "Yu-Gi-Oh! CARD GAME THE CHRONICLES is a monthly short-anime series showcasing Official Card Game-original card themes. It is an expansion of the demo reel of the same name released the previous year.\n<br><br>\n<b>Episodes and Themes</b>\n<ul>\n<li>01-02: Sky Striker Ace</li>\n<li>03-08: The Fallen & The Virtuous</li>\n<li>09-12: Spirit Charmers</li>\n<li>13-16: Magistus</li>\n<li>17-21: Seeker of the Sinful Spoils</li>\n</ul>",
+      "releaseInfo": "2025",
+      "genres": [
+        "Action",
+        "Fantasy"
+      ],
+      "runtime": "7 min",
+      "imdbRating": "6.0"
+    },
+    {
+      "id": "kitsu:48061",
+      "type": "series",
+      "name": "Tunshi Xingkong 4",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx166219-tREIb5l5huVe.png",
+      "posterShape": "poster",
+      "description": "The fourth season of <i>Tunshi Xingkong</i>.\n<br><br>\n<i>Note: Episodes 86 to 260.</i>",
+      "releaseInfo": "2023",
+      "genres": [
+        "Action",
+        "Sci-Fi"
+      ],
+      "runtime": "21 min",
+      "imdbRating": "8.2"
+    },
+    {
+      "id": "kitsu:44088",
+      "type": "series",
+      "name": "HOLOLIVE ALTERNATIVE Teaser PVs",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx129963-mJHVwkn9NFoz.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/129963-IDICpmMz0HqR.jpg",
+      "description": "<i>Welcome to an alternative world.</i> <br>\nAnother possibility for hololive: hololive △lternative<br><br>\n\n(Source: YouTube description)<br><br>\n\n<b>Includes:</b><br>\n<i>Note: A 30-second sneak peek of the first PV was previously released on February 17, 2021. </i> <br>\n1) 『ホロライブ・オルタナティブ』 ティザーPV（Fullver）/ [hololive Alternative] Teaser PV (full ver.), released May 21 2021.<br>\n2) 『ホロライブ・オルタナティブ』 2ndティザーPV / [hololive Alternative] 2nd Teaser, released June 11, 2022.\n\n",
+      "releaseInfo": "2021",
+      "genres": [
+        "Fantasy"
+      ],
+      "runtime": "2 min",
+      "imdbRating": "7.8"
+    },
+    {
+      "id": "kitsu:49565",
+      "type": "series",
+      "name": "Tian Guan Ci Fu Duanpian",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b186837-jFoGG2hbLnlo.jpg",
+      "posterShape": "poster",
+      "description": "A series of short episodes.",
+      "releaseInfo": "2025",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Fantasy"
+      ],
+      "runtime": "8 min",
+      "imdbRating": "8.3"
+    },
+    {
+      "id": "kitsu:50096",
+      "type": "series",
+      "name": "Dungeons & Television",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx198560-Sv9fNr4L8hp3.jpg",
+      "posterShape": "poster",
+      "description": "Once upon a time, when television broadcasting itself was an adventure.<br><br>\n\nThe invention of the television has made it possible to broadcast any event, however it is still an era where swords and sorcery abound. It has come for the cameras to turn their lens towards the darkness of dungeons, previously only known to adventurers.<br><br>\n\nFighting countless monsters and constant equipment problems, the camera-wielding adventurers continued on, hoping to broadcast the first live dungeon capture. What may await them ahead?<br><br>\n\n(Source: Official Youtube channel)\n\n",
+      "genres": [
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "5 min",
+      "imdbRating": "6.2"
+    },
+    {
+      "id": "kitsu:48761",
+      "type": "series",
+      "name": "Enter the Garden",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx204762-5TGKxC1rY63P.jpg",
+      "posterShape": "poster",
+      "description": "Three-part anthology series created by Azuki and Dentsu with creative producer, Gorou Taniguchi.",
+      "releaseInfo": "2024",
+      "genres": [],
+      "imdbRating": "5.7"
+    },
+    {
+      "id": "kitsu:44926",
+      "type": "series",
+      "name": "Ni Tian Zhizun",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx136862-s2HpY8Lg8qTS.jpg",
+      "posterShape": "poster",
+      "description": "The entire universe is divided into the inner universe and the outer universe. The two universes are enemies of each other. The outer universe is ruled by demons, and the inner universe is divided into The Realm of gods, the Eternal Realm, and the Mortal Realm. In the universe, there are countless mortal worlds like the Tianfa Continent, and they are collectively referred to as the Jiutian Xin Region. In the field of Jiutian Xin, nine immortal emperors commanded all star fields in nine layers. Above the nine heavens is the realm of purification of immortal gods.",
+      "releaseInfo": "2021",
+      "genres": [
+        "Action",
+        "Fantasy"
+      ],
+      "runtime": "12 min",
+      "imdbRating": "6.6"
+    },
+    {
+      "id": "kitsu:47151",
+      "type": "series",
+      "name": "Lian Qi Shiwan Nian",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b165524-XMXXm35IgGAB.jpg",
+      "posterShape": "poster",
+      "description": "One hundred thousand years ago, he was the founding disciple of the Tianlan Sect, his master ascended to the top, and he was refining Qi. Ninety thousand years ago, his martial nephew ascended, and he was refining Qi. Fifty thousand years ago, the old dog who was the gatekeeper of Tianlanzong also ascended, and he was still refining Qi. Thirty thousand years ago, the old tree at the foot of the mountain also became a demon, and he was still refining Qi before he could pass the catastrophe. Ten thousand years ago, Zhang Wuji, the 9872nd generation disciple of Tianlanzong, also ascended, and Xu Yang silently refined Qi. He retreated for 10,000 years, and finally, he broke through the 9999th floor of the Qi refining period! Ten thousand years later, he broke through and came out!",
+      "releaseInfo": "2023",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "10 min",
+      "imdbRating": "6.6"
+    },
+    {
+      "id": "kitsu:44593",
+      "type": "series",
+      "name": "Wu Shang Shen Di 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx134107-oJ9eQNwxM5fg.jpg",
+      "posterShape": "poster",
+      "description": "The second season of <i>Wu Shang Shen Di</i>.",
+      "releaseInfo": "2021",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "7 min",
+      "imdbRating": "6.8"
+    },
+    {
+      "id": "kitsu:48123",
+      "type": "series",
+      "name": "MyGO!!!!! Member no Nichijou",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx193414-FEAnoXeSVW5H.png",
+      "posterShape": "poster",
+      "description": "A series of shorts showing the daily lives of the MyGO!!!!! members.",
+      "releaseInfo": "2022",
+      "genres": [
+        "Comedy",
+        "Slice of Life"
+      ],
+      "runtime": "1 min",
+      "imdbRating": "6.5"
+    },
+    {
+      "id": "kitsu:47607",
+      "type": "series",
+      "name": "I.CINNAMOROLL Animation",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx169966-elyLBCoBAJxx.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/169966-dysUtZi16eNg.jpg",
+      "releaseInfo": "2023",
+      "genres": [
+        "Slice of Life"
+      ],
+      "runtime": "3 min",
+      "imdbRating": "6.0"
+    },
+    {
+      "id": "kitsu:49944",
+      "type": "series",
+      "name": "The Great Ruler 2nd Season",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx198706-H4PFRULtM4VH.jpg",
+      "posterShape": "poster",
+      "description": "Second season of <i>Da Zhuzai</i>.<br><br>\n<i>Note: Includes Episodes 53 - 104.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "18 min",
+      "imdbRating": "6.5"
+    },
+    {
+      "id": "kitsu:50671",
+      "type": "series",
+      "name": "Cang Yuan Tu 3",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206270-ypv9jIv0fsDc.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/206270-UUH4rXY410kv.jpg",
+      "description": "The third season of <i>Cang Yuan Tu</i>.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "22 min",
+      "imdbRating": "6.7"
+    },
+    {
+      "id": "kitsu:49945",
+      "type": "series",
+      "name": "Nitian Xie Shen: Nian Fan",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx184872-itLkYq3Yr3Ho.jpg",
+      "posterShape": "poster",
+      "description": "The 2nd season of <i>Nitian Xie Shen</i>.<br><br>\n<i>Note: Includes episodes 31-82.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "22 min"
+    },
+    {
+      "id": "kitsu:49313",
+      "type": "series",
+      "name": "Aikatsu Academy! Animation PVs",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx179860-24j4KEq0JMbN.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/179860-lnDbtVPrtcHm.jpg",
+      "description": "Animated promotional videos for the Aikatsu franchise's virtual YouTuber project, <i>Aikatsu Academy!</i> posted on the Streaming Club's YouTube channel.\n<br><br>\n1) Mankai! Helianthe / 満開！エリオント (16 July 2024)<br>\n2) HAPPY REFLECTION (23 November 2024)",
+      "genres": [
+        "Music"
+      ],
+      "runtime": "1 min",
+      "imdbRating": "5.8"
+    },
+    {
+      "id": "kitsu:50936",
+      "type": "series",
+      "name": "Zhu Xian Final",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206189-QEJKS9J2xXr7.png",
+      "posterShape": "poster",
+      "description": "The final season of <i>Zhu Xian</i>.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "20 min"
+    },
+    {
+      "id": "kitsu:45676",
+      "type": "series",
+      "name": "Nitian Xie Shen 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b131078-zAzVNpcOBkDe.jpg",
+      "posterShape": "poster",
+      "releaseInfo": "2021",
+      "genres": [
+        "Action",
+        "Fantasy"
+      ],
+      "runtime": "12 min"
+    },
+    {
+      "id": "kitsu:49396",
+      "type": "series",
+      "name": "Wan Jie Du Zun 3",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b185720-aY35N0kCbiZZ.jpg",
+      "posterShape": "poster",
+      "releaseInfo": "2028",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "9 min"
+    },
+    {
+      "id": "kitsu:46419",
+      "type": "series",
+      "name": "NoriPro Anime",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx153843-82HN4Ul3dvqa.jpg",
+      "posterShape": "poster",
+      "description": "Unveiling NoriPro's VTuber 3D animation <i>NoriPro Anime!</i><br><br>\nAnimation, voice acting, and scenario are all completely created from scratch!\n<br><br>\n(Source: Tsukudani Norio via Twitter, translated)",
+      "releaseInfo": "2022",
+      "genres": [
+        "Comedy",
+        "Slice of Life"
+      ],
+      "runtime": "2 min"
+    },
+    {
+      "id": "kitsu:48179",
+      "type": "series",
+      "name": "Solved with a Bang! Koyori-chan",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b170497-aIwCSQZJDAMC.png",
+      "posterShape": "poster",
+      "description": "A series of shorts starring Hakui Koyori that ends with a bang!",
+      "releaseInfo": "2023",
+      "genres": [
+        "Comedy"
+      ],
+      "runtime": "1 min"
+    },
+    {
+      "id": "kitsu:43399",
+      "type": "series",
+      "name": "Gaina Tamager",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113863-0spZC2wRaTwb.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113863-uTOSdwm4Necj.jpg",
+      "description": "Anime short centering on a boy named Tarou as he transforms into the hero Gainaman.\n<br><br>\n(Source: Anime News Network)",
+      "releaseInfo": "2020",
+      "genres": [
+        "Sci-Fi"
+      ],
+      "runtime": "4 min"
+    },
+    {
+      "id": "kitsu:47474",
+      "type": "series",
+      "name": "Xianwu Dizun",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b132472-3CELvEDWLCWb.png",
+      "posterShape": "poster",
+      "releaseInfo": "2021",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "9 min"
+    },
+    {
+      "id": "kitsu:8563",
+      "type": "series",
+      "name": "Kana Kana Kazoku",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b121080-EnfKN0aQESUE.png",
+      "posterShape": "poster",
+      "description": "An original anime series created in cooperation with Kanagawa Prefecture.",
+      "genres": [
+        "Comedy"
+      ],
+      "runtime": "2 min"
+    },
+    {
+      "id": "kitsu:48551",
+      "type": "series",
+      "name": "Gasonshi!!: Esper Shoujo to Ninja no Abiko Monogatari",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199478-ufIeilfJHhoZ.png",
+      "posterShape": "poster",
+      "releaseInfo": "2024",
+      "genres": [
+        "Comedy"
+      ],
+      "runtime": "6 min"
+    },
+    {
+      "id": "kitsu:47591",
+      "type": "series",
+      "name": "Asi Yu Xiao Liangdang",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx149074-PVM2LhqMGutn.png",
+      "posterShape": "poster",
+      "releaseInfo": "2020",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "runtime": "2 min"
+    },
+    {
+      "id": "kitsu:47590",
+      "type": "series",
+      "name": "Yichan Xiao Heshang",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx150580-JNRJsRni5pNZ.jpg",
+      "posterShape": "poster",
+      "releaseInfo": "2016",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Slice of Life"
+      ],
+      "runtime": "2 min"
     }
   ]
 }

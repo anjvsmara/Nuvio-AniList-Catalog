@@ -1,22 +1,58 @@
 {
   "version": 2,
-  "lastSuccessfulCheckAt": 1796038094,
+  "lastSuccessfulCheckAt": 1796039512,
   "byAniListId": {
     "21": {
       "episode": 1180,
       "airingAt": 1790518560
     },
+    "118123": {
+      "episode": 394,
+      "airingAt": 1795942800
+    },
+    "137653": {
+      "episode": 169,
+      "airingAt": 1796004000
+    },
+    "137671": {
+      "episode": 160,
+      "airingAt": 1777428000
+    },
+    "137683": {
+      "episode": 181,
+      "airingAt": 1795831200
+    },
+    "146004": {
+      "episode": 90,
+      "airingAt": 1795773600
+    },
     "152677": {
       "episode": 8,
       "airingAt": 1795609800
+    },
+    "155723": {
+      "episode": 433,
+      "airingAt": 1795917600
     },
     "158871": {
       "episode": 159,
       "airingAt": 1795773300
     },
+    "159042": {
+      "episode": 9,
+      "airingAt": 1795620600
+    },
     "160803": {
       "episode": 8,
       "airingAt": 1795453200
+    },
+    "166219": {
+      "episode": 123,
+      "airingAt": 1769479200
+    },
+    "169581": {
+      "episode": 10,
+      "airingAt": 1795878000
     },
     "172192": {
       "episode": 8,
@@ -42,9 +78,17 @@
       "episode": 22,
       "airingAt": 1795706760
     },
+    "180894": {
+      "episode": 9,
+      "airingAt": 1795867200
+    },
     "185756": {
       "episode": 10,
       "airingAt": 1795962600
+    },
+    "186151": {
+      "episode": 8,
+      "airingAt": 1774004400
     },
     "186541": {
       "episode": 9,
@@ -58,6 +102,10 @@
       "episode": 8,
       "airingAt": 1795530600
     },
+    "187402": {
+      "episode": 10,
+      "airingAt": 1795870800
+    },
     "187990": {
       "episode": 8,
       "airingAt": 1795528800
@@ -65,6 +113,10 @@
     "188034": {
       "episode": 8,
       "airingAt": 1795703400
+    },
+    "188753": {
+      "episode": 20,
+      "airingAt": 1796007600
     },
     "189123": {
       "episode": 8,
@@ -102,6 +154,10 @@
       "episode": 9,
       "airingAt": 1795618800
     },
+    "199409": {
+      "episode": 21,
+      "airingAt": 1795572000
+    },
     "199426": {
       "episode": 9,
       "airingAt": 1795963500
@@ -126,9 +182,17 @@
       "episode": 9,
       "airingAt": 1795883400
     },
+    "202851": {
+      "episode": 26,
+      "airingAt": 1795834800
+    },
     "202957": {
       "episode": 43,
       "airingAt": 1795908600
+    },
+    "203275": {
+      "episode": 5,
+      "airingAt": 1795780800
     },
     "203473": {
       "episode": 8,
@@ -142,6 +206,10 @@
       "episode": 6,
       "airingAt": 1794837600
     },
+    "204389": {
+      "episode": 10,
+      "airingAt": 1795872600
+    },
     "204650": {
       "episode": 9,
       "airingAt": 1795789800
@@ -153,6 +221,10 @@
     "205909": {
       "episode": 8,
       "airingAt": 1795789800
+    },
+    "206215": {
+      "episode": 1,
+      "airingAt": 1795917600
     },
     "206401": {
       "episode": 9,
@@ -170,6 +242,10 @@
       "episode": 8,
       "airingAt": 1795523100
     },
+    "207084": {
+      "episode": 2,
+      "airingAt": 1792058400
+    },
     "207191": {
       "episode": 8,
       "airingAt": 1795437000
@@ -185,6 +261,10 @@
     "209032": {
       "episode": 9,
       "airingAt": 1795959000
+    },
+    "209219": {
+      "episode": 8,
+      "airingAt": 1795438800
     },
     "209463": {
       "episode": 9,
@@ -218,9 +298,17 @@
       "episode": 9,
       "airingAt": 1795857900
     },
+    "212888": {
+      "episode": 10,
+      "airingAt": 1795962600
+    },
     "213068": {
       "episode": 8,
       "airingAt": 1795620600
+    },
+    "213356": {
+      "episode": 24,
+      "airingAt": 1795917600
     },
     "213657": {
       "episode": 8,
@@ -234,9 +322,21 @@
       "episode": 9,
       "airingAt": 1795704960
     },
+    "215835": {
+      "episode": 10,
+      "airingAt": 1795953600
+    },
     "216557": {
       "episode": 9,
       "airingAt": 1795825800
+    },
+    "217624": {
+      "episode": 9,
+      "airingAt": 1795685400
+    },
+    "218938": {
+      "episode": 8,
+      "airingAt": 1796029200
     }
   },
   "kitsuByAniListId": {
@@ -272,17 +372,101 @@
       "cachedAt": 1796032413,
       "kitsuId": "5443"
     },
+    "113863": {
+      "cachedAt": 1796039512,
+      "kitsuId": "43399"
+    },
+    "118123": {
+      "cachedAt": 1796039512,
+      "kitsuId": "43740"
+    },
+    "121080": {
+      "cachedAt": 1796039512,
+      "kitsuId": "8563"
+    },
+    "127977": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "129963": {
+      "cachedAt": 1796039512,
+      "kitsuId": "44088"
+    },
+    "131078": {
+      "cachedAt": 1796039512,
+      "kitsuId": "45676"
+    },
+    "132472": {
+      "cachedAt": 1796039512,
+      "kitsuId": "47474"
+    },
+    "134107": {
+      "cachedAt": 1796039512,
+      "kitsuId": "44593"
+    },
+    "136862": {
+      "cachedAt": 1796039512,
+      "kitsuId": "44926"
+    },
+    "137653": {
+      "cachedAt": 1796039512,
+      "kitsuId": "48036"
+    },
+    "137671": {
+      "cachedAt": 1796039512,
+      "kitsuId": "47439"
+    },
+    "137683": {
+      "cachedAt": 1796039512,
+      "kitsuId": "47604"
+    },
     "142274": {
       "cachedAt": 1796032413,
       "kitsuId": "45575"
+    },
+    "146004": {
+      "cachedAt": 1796039512,
+      "kitsuId": "45948"
+    },
+    "149074": {
+      "cachedAt": 1796039512,
+      "kitsuId": "47591"
+    },
+    "150580": {
+      "cachedAt": 1796039512,
+      "kitsuId": "47590"
+    },
+    "151778": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "152181": {
+      "cachedAt": 1796039512,
+      "notFound": true
     },
     "152677": {
       "cachedAt": 1796032413,
       "kitsuId": "46275"
     },
+    "153843": {
+      "cachedAt": 1796039512,
+      "kitsuId": "46419"
+    },
+    "155323": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "155723": {
+      "cachedAt": 1796039512,
+      "kitsuId": "48033"
+    },
     "158871": {
       "cachedAt": 1796032413,
       "kitsuId": "46859"
+    },
+    "159042": {
+      "cachedAt": 1796039512,
+      "kitsuId": "46917"
     },
     "160803": {
       "cachedAt": 1796032413,
@@ -292,9 +476,41 @@
       "cachedAt": 1796032413,
       "kitsuId": "47546"
     },
+    "165524": {
+      "cachedAt": 1796039512,
+      "kitsuId": "47151"
+    },
+    "166219": {
+      "cachedAt": 1796039512,
+      "kitsuId": "48061"
+    },
+    "168085": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "169377": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "169581": {
+      "cachedAt": 1796039512,
+      "kitsuId": "47985"
+    },
+    "169966": {
+      "cachedAt": 1796039512,
+      "kitsuId": "47607"
+    },
+    "170497": {
+      "cachedAt": 1796039512,
+      "kitsuId": "48179"
+    },
     "172192": {
       "cachedAt": 1796032413,
       "kitsuId": "48397"
+    },
+    "174706": {
+      "cachedAt": 1796039512,
+      "notFound": true
     },
     "176314": {
       "cachedAt": 1796032413,
@@ -304,21 +520,57 @@
       "cachedAt": 1796032413,
       "kitsuId": "48960"
     },
+    "178125": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
     "178868": {
       "cachedAt": 1796032413,
       "kitsuId": "49008"
+    },
+    "179860": {
+      "cachedAt": 1796039512,
+      "kitsuId": "49313"
     },
     "179876": {
       "cachedAt": 1796032413,
       "kitsuId": "50986"
     },
+    "179916": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
     "180136": {
       "cachedAt": 1796032413,
       "kitsuId": "49183"
     },
+    "180894": {
+      "cachedAt": 1796039512,
+      "kitsuId": "49196"
+    },
+    "183473": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "184872": {
+      "cachedAt": 1796039512,
+      "kitsuId": "49945"
+    },
+    "185720": {
+      "cachedAt": 1796039512,
+      "kitsuId": "49396"
+    },
+    "185725": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
     "185756": {
       "cachedAt": 1796032413,
       "kitsuId": "49437"
+    },
+    "186151": {
+      "cachedAt": 1796039512,
+      "kitsuId": "49871"
     },
     "186541": {
       "cachedAt": 1796032413,
@@ -328,9 +580,17 @@
       "cachedAt": 1796032413,
       "kitsuId": "49564"
     },
+    "186837": {
+      "cachedAt": 1796039512,
+      "kitsuId": "49565"
+    },
     "187316": {
       "cachedAt": 1796032413,
       "kitsuId": "50988"
+    },
+    "187402": {
+      "cachedAt": 1796039512,
+      "kitsuId": "50850"
     },
     "187990": {
       "cachedAt": 1796032413,
@@ -340,9 +600,21 @@
       "cachedAt": 1796032413,
       "kitsuId": "49934"
     },
+    "188036": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "188753": {
+      "cachedAt": 1796039512,
+      "kitsuId": "49961"
+    },
     "189123": {
       "cachedAt": 1796032413,
       "kitsuId": "49752"
+    },
+    "189717": {
+      "cachedAt": 1796039512,
+      "notFound": true
     },
     "191656": {
       "cachedAt": 1796032413,
@@ -351,6 +623,10 @@
     "191788": {
       "cachedAt": 1796032413,
       "kitsuId": "49883"
+    },
+    "193414": {
+      "cachedAt": 1796039512,
+      "kitsuId": "48123"
     },
     "195516": {
       "cachedAt": 1796032413,
@@ -364,6 +640,18 @@
       "cachedAt": 1796032413,
       "kitsuId": "50024"
     },
+    "196241": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "198560": {
+      "cachedAt": 1796039512,
+      "kitsuId": "50096"
+    },
+    "198706": {
+      "cachedAt": 1796039512,
+      "kitsuId": "49944"
+    },
     "198727": {
       "cachedAt": 1796032413,
       "kitsuId": "50966"
@@ -376,9 +664,17 @@
       "cachedAt": 1796032413,
       "kitsuId": "51007"
     },
+    "199409": {
+      "cachedAt": 1796039512,
+      "kitsuId": "50279"
+    },
     "199426": {
       "cachedAt": 1796032413,
       "kitsuId": "50208"
+    },
+    "199478": {
+      "cachedAt": 1796039512,
+      "kitsuId": "48551"
     },
     "199594": {
       "cachedAt": 1796032413,
@@ -387,6 +683,10 @@
     "200294": {
       "cachedAt": 1796032413,
       "kitsuId": "50261"
+    },
+    "200375": {
+      "cachedAt": 1796039512,
+      "notFound": true
     },
     "200455": {
       "cachedAt": 1796032413,
@@ -404,9 +704,17 @@
       "cachedAt": 1796032413,
       "kitsuId": "50993"
     },
+    "202851": {
+      "cachedAt": 1796039512,
+      "kitsuId": "50789"
+    },
     "202957": {
       "cachedAt": 1796032413,
       "kitsuId": "50362"
+    },
+    "203275": {
+      "cachedAt": 1796039512,
+      "kitsuId": "50851"
     },
     "203473": {
       "cachedAt": 1796032413,
@@ -420,9 +728,21 @@
       "cachedAt": 1796032413,
       "kitsuId": "50392"
     },
+    "204389": {
+      "cachedAt": 1796039512,
+      "kitsuId": "50404"
+    },
     "204650": {
       "cachedAt": 1796032413,
       "kitsuId": "51018"
+    },
+    "204656": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "204762": {
+      "cachedAt": 1796039512,
+      "kitsuId": "48761"
     },
     "205896": {
       "cachedAt": 1796032413,
@@ -431,6 +751,30 @@
     "205909": {
       "cachedAt": 1796032413,
       "kitsuId": "50471"
+    },
+    "206154": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "206189": {
+      "cachedAt": 1796039512,
+      "kitsuId": "50936"
+    },
+    "206215": {
+      "cachedAt": 1796039512,
+      "kitsuId": "50979"
+    },
+    "206244": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "206270": {
+      "cachedAt": 1796039512,
+      "kitsuId": "50671"
+    },
+    "206273": {
+      "cachedAt": 1796039512,
+      "notFound": true
     },
     "206401": {
       "cachedAt": 1796032413,
@@ -448,9 +792,17 @@
       "cachedAt": 1796032413,
       "kitsuId": "50764"
     },
+    "207084": {
+      "cachedAt": 1796039512,
+      "kitsuId": "50625"
+    },
     "207191": {
       "cachedAt": 1796032413,
       "kitsuId": "50520"
+    },
+    "207217": {
+      "cachedAt": 1796039512,
+      "notFound": true
     },
     "207329": {
       "cachedAt": 1796032413,
@@ -460,9 +812,17 @@
       "cachedAt": 1796032413,
       "kitsuId": "50562"
     },
+    "208367": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
     "209032": {
       "cachedAt": 1796032413,
       "kitsuId": "50996"
+    },
+    "209219": {
+      "cachedAt": 1796039512,
+      "kitsuId": "50607"
     },
     "209463": {
       "cachedAt": 1796032413,
@@ -488,9 +848,17 @@
       "cachedAt": 1796032413,
       "kitsuId": "50626"
     },
+    "210482": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
     "211778": {
       "cachedAt": 1796032413,
       "kitsuId": "50697"
+    },
+    "212309": {
+      "cachedAt": 1796039512,
+      "notFound": true
     },
     "212503": {
       "cachedAt": 1796032413,
@@ -500,9 +868,37 @@
       "cachedAt": 1796032413,
       "kitsuId": "51015"
     },
+    "212888": {
+      "cachedAt": 1796039512,
+      "kitsuId": "50743"
+    },
+    "212969": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
     "213068": {
       "cachedAt": 1796032413,
       "kitsuId": "50991"
+    },
+    "213102": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "213188": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "213356": {
+      "cachedAt": 1796039512,
+      "kitsuId": "50835"
+    },
+    "213427": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "213428": {
+      "cachedAt": 1796039512,
+      "notFound": true
     },
     "213657": {
       "cachedAt": 1796032413,
@@ -516,12 +912,80 @@
       "cachedAt": 1796032413,
       "kitsuId": "50827"
     },
+    "214259": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "214260": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "214829": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "214855": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "214974": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "215298": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "215526": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "215835": {
+      "cachedAt": 1796039512,
+      "kitsuId": "51017"
+    },
     "216557": {
       "cachedAt": 1796032413,
       "kitsuId": "50992"
     },
+    "216620": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "216643": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
     "216895": {
       "cachedAt": 1796032413,
+      "notFound": true
+    },
+    "217246": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "217624": {
+      "cachedAt": 1796039512,
+      "kitsuId": "51123"
+    },
+    "217628": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "218532": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "218938": {
+      "cachedAt": 1796039512,
+      "kitsuId": "51176"
+    },
+    "219507": {
+      "cachedAt": 1796039512,
+      "notFound": true
+    },
+    "220171": {
+      "cachedAt": 1796039512,
       "notFound": true
     }
   }

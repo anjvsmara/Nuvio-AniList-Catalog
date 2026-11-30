@@ -48,7 +48,7 @@ jobs:
             let page = 1, total = null, hasNext = true, pages = 0;
             while (hasNext && page <= 30 && byId.size < ids.length) {
               const schedules = await gql(`query {
-                Page(page:${page}, perPage:50) {
+                Page(page:${page}, perPage:25) {
                   pageInfo { hasNextPage total }
                   airingSchedules(notYetAired:false, airingAt_greater:${lower}, airingAt_lesser:${now}, sort:TIME_DESC, mediaId_in:[${ids.join(',')}]) {
                     episode airingAt media { id }

@@ -33,12 +33,13 @@ test("builds Nuvio-compatible catalog metadata", () => {
   assert.equal("background" in item, false);
 });
 
-test("rejects empty, duplicate, malformed, non-TV and non-releasing AniList data", () => {
+test("rejects empty, duplicate, malformed, unsupported format and non-releasing AniList data", () => {
   assert.throws(() => validateReleasingMedia([]), /empty RELEASING/);
   const valid = { id: 1, type: "ANIME", format: "TV", status: "RELEASING", isAdult: false,
     title: { romaji: "A" }, coverImage: { large: "https://img.example/a.jpg" } };
   assert.equal(validateReleasingMedia([valid]).length, 1);
   assert.throws(() => validateReleasingMedia([valid, valid]), /duplicate/);
+  assert.equal(validateReleasingMedia([{ ...valid, format: "ONA" }]).length, 1);
   assert.throws(() => validateReleasingMedia([{ ...valid, format: "MOVIE" }]), /outside/);
   assert.throws(() => validateReleasingMedia([{ ...valid, status: "FINISHED" }]), /outside/);
   assert.throws(() => validateReleasingMedia([{ ...valid, isAdult: true }]), /outside/);

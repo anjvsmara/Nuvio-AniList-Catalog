@@ -50,7 +50,7 @@ async function anilist(query, label) {
       if (![408, 429, 500, 502, 503, 504].includes(response.status)) throw lastError;
     } catch (error) {
       lastError = error;
-      if (attempt === 5 || !/HTTP (408|429|5\\d\\d)|fetch failed|timeout/i.test(error.message)) throw error;
+      if (attempt === 5 || !/HTTP (408|429|5\d\d)|fetch failed|timeout/i.test(error.message)) throw error;
     }
     const backoff = Math.min(60000, 4000 * (2 ** attempt));
     console.warn((label || "AniList") + " retry", attempt + 1, "in", backoff, "ms:", lastError.message);
@@ -60,7 +60,7 @@ async function anilist(query, label) {
 }
 
 function getAniListId(item) {
-  const match = String(item.poster || "").match(/b(?:x)?(\\d+)-/);
+  const match = String(item.poster || "").match(/b(?:x)?(\d+)-/);
   return match ? Number(match[1]) : null;
 }
 

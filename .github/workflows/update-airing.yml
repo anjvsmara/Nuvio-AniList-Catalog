@@ -11,8 +11,8 @@ on:
       - data/airing-exclude.json
   workflow_dispatch:
   schedule:
-    # Every 6 hours: 04:00, 10:00, 16:00, 22:00 WIB
-    - cron: "0 3,9,15,21 * * *"
+    # Every 3 hours: 01:00, 04:00, 07:00, 10:00, 13:00, 16:00, 19:00, 22:00 WIB
+    - cron: "0 */3 * * *"
 
 concurrency:
   group: nuvio-catalog-${{ github.ref_name }}

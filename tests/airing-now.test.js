@@ -39,7 +39,7 @@ test("rejects empty, duplicate, malformed, unsupported format and non-releasing 
     title: { romaji: "A" }, coverImage: { large: "https://img.example/a.jpg" } };
   assert.equal(validateReleasingMedia([valid]).length, 1);
   assert.throws(() => validateReleasingMedia([valid, valid]), /duplicate/);
-  assert.equal(validateReleasingMedia([{ ...valid, format: "ONA" }]).length, 1);
+  assert.throws(() => validateReleasingMedia([{ ...valid, format: "ONA" }]), /outside/);
   assert.throws(() => validateReleasingMedia([{ ...valid, format: "MOVIE" }]), /outside/);
   assert.throws(() => validateReleasingMedia([{ ...valid, status: "FINISHED" }]), /outside/);
   assert.throws(() => validateReleasingMedia([{ ...valid, isAdult: true }]), /outside/);

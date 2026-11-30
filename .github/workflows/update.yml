@@ -8,7 +8,7 @@ on:
       - scripts/build.js
   workflow_dispatch:
   schedule:
-    # Sunday 05:00 WIB (Saturday 22:00 UTC) — branch test
+    # Sunday 05:00 WIB (Saturday 22:00 UTC) — branch test / warm-cache verification
     - cron: "0 22 * * 6"
 
 concurrency:

@@ -28,7 +28,7 @@ query ($page: Int, $perPage: Int, $sort: [MediaSort], $status: MediaStatus, $sea
 }`;
 
 let lastAniListRequest = 0;
-const ANILIST_DELAY = 2000;
+const ANILIST_DELAY = 2500;
 
 async function anilistPost(payload, label) {
   let lastError;

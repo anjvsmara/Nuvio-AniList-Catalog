@@ -28,7 +28,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build and publish Airing Now using persistent schedule cache
+      - name: Build Airing Now with persistent schedule cache
         run: node scripts/build-airing.js
       - name: Publish only Airing Now
         run: |

@@ -22,6 +22,7 @@ query ($page: Int, $perPage: Int, $sort: [MediaSort], $status: MediaStatus, $sea
       seasonYear
       genres
       duration
+      nextAiringEpisode { airingAt episode }
     }
   }
 }`;
@@ -228,27 +229,28 @@ const seasonalDefinitions = [
   { season: "fall", year: 2026, id: "fall-2026" },
   { season: "summer", year: 2026, id: "summer-2026" },
   { season: "spring", year: 2026, id: "spring-2026" },
-  { season: "winter", year: 2025, id: "winter-2025" }
+  { season: "winter", year: 2026, id: "winter-2026" }
 ];
 
 const catalogs = {
-  "currently-airing": await anilist({
+  "currently-airing": (await anilist({
     page: 1, perPage: PAGE_SIZE, sort: ["POPULARITY_DESC"],
-    status: "RELEASING", minScore: 65, minPopularity: 20000, format: "TV"
-  }),
+    status: "RELEASING", minScore: 50, minPopularity: 5000, format: "TV"
+  })).sort((a, b) => Number(b.nextAiringEpisode?.episode || 0) - Number(a.nextAiringEpisode?.episode || 0)),
   "top-rated": await anilist({
-    page: 1, perPage: PAGE_SIZE, sort: ["SCORE_DESC"],
-    minScore: 80, minPopularity: 20000, format: "TV"
+    page: 1, perPage: PAGE_SIZE, sort: ["POPULARITY_DESC"],
+    minScore: 70, minPopularity: 5000, format: "TV"
   }),
   "top-rated-movies": await anilist({
-    page: 1, perPage: PAGE_SIZE, sort: ["SCORE_DESC"],
-    minScore: 80, minPopularity: 10000, format: "MOVIE"
+    page: 1, perPage: PAGE_SIZE, sort: ["POPULARITY_DESC"],
+    minScore: 65, minPopularity: 2500, format: "MOVIE"
   })
 };
 
 const seasonalMal = {};
 for (const item of seasonalDefinitions) {
-  const fresh = await jikanSeason(item.year, item.season, false);
+  const fresh = (await jikanSeason(item.year, item.season, false))
+    .sort((a, b) => Number(b.members || 0) - Number(a.members || 0));
   seasonalMal[item.id] = fresh;
   console.log(item.id + " MAL TV New:", fresh.length);
 }

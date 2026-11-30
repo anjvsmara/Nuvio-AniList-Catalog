@@ -2,13 +2,13 @@ name: Update Seasonal and Top Rated catalogs
 
 on:
   push:
-    branches: [test-airing-history]
+    branches: [main]
     paths:
       - .github/workflows/update.yml
       - scripts/build.js
   workflow_dispatch:
   schedule:
-    # Sunday 05:00 WIB (Saturday 22:00 UTC) — branch test / warm-cache verification
+    # Sunday 05:00 WIB (Saturday 22:00 UTC)
     - cron: "0 22 * * 6"
 
 concurrency:

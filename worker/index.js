@@ -1,7 +1,7 @@
 const REPO = "anjvsmara/Nuvio-AniList-Catalog";
 const CACHE_SECONDS = 6 * 60 * 60;
 const MANIFEST_CACHE_SECONDS = 60;
-const CACHE_VERSION = "v2";
+const CACHE_VERSION = "v3";
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Access-Control-Allow-Origin": "*",
@@ -49,7 +49,7 @@ export default {
 
     const isManifest = filePath === "manifest.json";
     const cacheSeconds = isManifest ? MANIFEST_CACHE_SECONDS : CACHE_SECONDS;
-    // Versioned key bypasses responses cached by the previous Worker implementation.
+    // Bump this version to bypass old Worker response-cache entries.
     const cacheKey = new Request(url.origin + url.pathname + "?cache-version=" + CACHE_VERSION, { method: "GET" });
     const cache = caches.default;
     const cached = await cache.match(cacheKey);
@@ -62,8 +62,9 @@ export default {
       });
     }
 
+    // Query parameter also bypasses stale Cloudflare caching on the raw GitHub subrequest.
     const sourceUrl = "https://raw.githubusercontent.com/" + REPO + "/" +
-      branch + "/" + filePath;
+      branch + "/" + filePath + "?catalog-cache-version=" + CACHE_VERSION;
 
     let upstream;
     try {

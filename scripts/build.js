@@ -376,3 +376,5 @@ console.log(
   totalBuilt, "total entries;",
   idByAniList.size, "unique Kitsu mappings."
 );
+
+// Cache verification run: intentionally no behavior change.

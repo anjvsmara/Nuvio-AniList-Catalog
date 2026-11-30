@@ -84,7 +84,7 @@ async function latestAiredSchedules(ids, now, cache) {
     const found = new Set();
     let page = 1;
 
-    while (page <= MAX_PAGES_PER_BATCH) {
+    while (page <= MAX_PAGES_PER_BATCH && found.size < batch.length) {
       const query = `query {
         Page(page: ${page}, perPage: ${PAGE_SIZE}) {
           pageInfo { hasNextPage }

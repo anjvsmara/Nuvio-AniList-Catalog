@@ -3,6 +3,7 @@ import path from "node:path";
 
 const ANILIST_API = "https://graphql.anilist.co";
 const KITSU_API = "https://kitsu.io/api/edge";
+const JIKAN_API = "https://api.jikan.moe/v4";
 const OUT = process.env.OUT_DIR || ".";
 const PAGE_SIZE = 50;
 const KITSU_DELAY = 400;
@@ -58,6 +59,60 @@ async function kitsuFetch(url) {
   throw new Error("Kitsu request retries exhausted");
 }
 
+let lastJikanRequest = 0;
+const JIKAN_DELAY = 1100;
+
+async function jikanSeason(year, season, continuing) {
+  const all = [];
+  let page = 1;
+  let hasNext = true;
+  while (hasNext) {
+    const wait = JIKAN_DELAY - (Date.now() - lastJikanRequest);
+    if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
+    const params = new URLSearchParams({ page: String(page), limit: "25", sfw: "" });
+    if (continuing) params.set("continuing", "");
+    const response = await fetch(JIKAN_API + "/seasons/" + year + "/" + season.toLowerCase() + "?" + params.toString(), {
+      headers: { Accept: "application/json" }
+    });
+    lastJikanRequest = Date.now();
+    if (!response.ok) throw new Error("Jikan HTTP " + response.status + " for " + year + "/" + season + " page " + page);
+    const json = await response.json();
+    all.push(...(json.data || []).filter(x => x.type === "TV"));
+    hasNext = Boolean(json.pagination?.has_next_page);
+    page++;
+    if (page > 40) throw new Error("Jikan pagination safety limit reached");
+  }
+  return all;
+}
+
+async function anilistByMalIds(entries) {
+  const unique = [...new Set(entries.map(x => x.mal_id).filter(Boolean))];
+  const found = new Map();
+  for (let i = 0; i < unique.length; i += 20) {
+    const batch = unique.slice(i, i + 20);
+    const fields = batch.map((id, index) =>
+      "m" + index + ": Media(idMal: " + Number(id) + ", type: ANIME) { id title { romaji english native } description(asHtml: false) coverImage { extraLarge large } bannerImage averageScore seasonYear genres duration }"
+    ).join("\n");
+    const response = await fetch(ANILIST_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ query: "query { " + fields + " }" })
+    });
+    if (!response.ok) throw new Error("AniList MAL mapping HTTP " + response.status);
+    const json = await response.json();
+    if (json.errors?.length) throw new Error(json.errors.map(x => x.message).join("; "));
+    for (const media of Object.values(json.data || {})) {
+      if (media?.id) found.set(media.idMal || 0, media);
+    }
+    for (let j = 0; j < batch.length; j++) {
+      const media = json.data?.["m" + j];
+      if (media?.id) found.set(batch[j], media);
+    }
+    if (i + 20 < unique.length) await new Promise(resolve => setTimeout(resolve, 500));
+  }
+  return found;
+}
+
 function omitEmpty(value) {
   return JSON.parse(JSON.stringify(value, (k, v) =>
     v === undefined || v === "" ? undefined : v
@@ -98,10 +153,10 @@ async function writeJson(file, data) {
 }
 
 const seasonalDefinitions = [
-  { season: "WINTER", id: "winter-2026", label: "Winter 2026" },
-  { season: "SPRING", id: "spring-2026", label: "Spring 2026" },
-  { season: "SUMMER", id: "summer-2026", label: "Summer 2026" },
-  { season: "FALL", id: "fall-2026", label: "Fall 2026" }
+  { season: "winter", id: "winter-2026", label: "Winter 2026" },
+  { season: "spring", id: "spring-2026", label: "Spring 2026" },
+  { season: "summer", id: "summer-2026", label: "Summer 2026" },
+  { season: "fall", id: "fall-2026", label: "Fall 2026" }
 ];
 
 const catalogs = {
@@ -115,12 +170,26 @@ const catalogs = {
   })
 };
 
+const seasonalMal = {};
 for (const item of seasonalDefinitions) {
-  catalogs[item.id] = await anilist({
-    page: 1, perPage: PAGE_SIZE, sort: ["POPULARITY_DESC"],
-    season: item.season, seasonYear: 2026,
-    minScore: 29, minPopularity: 39999
-  });
+  const [fresh, continuing] = await Promise.all([
+    jikanSeason(2026, item.season, false),
+    jikanSeason(2026, item.season, true)
+  ]);
+  seasonalMal[item.id] = { fresh, continuing };
+  console.log(item.id + " MAL TV New:", fresh.length, "TV Continuing:", continuing.length);
+}
+
+const allSeasonalMal = Object.values(seasonalMal).flatMap(x => [...x.fresh, ...x.continuing]);
+const anilistByMal = await anilistByMalIds(allSeasonalMal);
+
+for (const item of seasonalDefinitions) {
+  const groups = seasonalMal[item.id];
+  catalogs[item.id] = groups.fresh.map(x => anilistByMal.get(x.mal_id)).filter(Boolean);
+  catalogs[item.id + "-continuing"] = groups.continuing.map(x => anilistByMal.get(x.mal_id)).filter(Boolean);
+  console.log(item.id, "AniList matches:",
+    catalogs[item.id].length + "/" + groups.fresh.length,
+    "continuing:", catalogs[item.id + "-continuing"].length + "/" + groups.continuing.length);
 }
 
 const uniqueAniList = new Map();

@@ -27,6 +27,19 @@ This addon exposes catalog resources only; it does not provide metadata or episo
 - API/network errors, invalid JSON/GraphQL payloads, incomplete pagination, unexpectedly low Kitsu mapping coverage, duplicate IDs, or empty results stop the build. The workflow does not commit a partial catalog or advance the successful-check checkpoint.
 - Unit tests validate ID parsing, metadata conversion, source filtering, exclusions, duplicate protection, and stable schedule sorting.
 
+## Cloudflare Worker delivery
+
+The `catalogs` Worker serves only `manifest.json` and catalog JSON files from this repository. It does not modify or rebuild catalog data.
+
+- Production Worker reads the `main` branch.
+- Worker Preview reads the `testing` branch.
+- Manifest and catalog JSON responses use a six-hour HTTP/edge cache (`max-age=21600`).
+- Only the manifest and paths under `catalog/series/` or `catalog/movie/` are exposed. Cache and source data files are not public routes.
+- The Worker returns an error rather than caching an invalid JSON response or a failed upstream request.
+- The Cloudflare build check is `npm run worker:check`; do not use `npm run build` as the Worker build command because that command rebuilds the full static catalogs and calls the external anime APIs.
+
+The Nuvio install URL after production deployment will be `https://catalogs.anjvsmara.workers.dev/manifest.json`. The Preview URL is separate and must be used only for testing.
+
 ## Update schedule
 
 - **Airing Now:** every 6 hours (04:00, 10:00, 16:00, 22:00 WIB). The workflow publishes only catalog/series/currently-airing.json and data/airing-cache.json.
@@ -37,7 +50,7 @@ Both workflows share one publish concurrency group, so their commits cannot race
 
 ## Install
 
-https://raw.githubusercontent.com/anjvsmara/Nuvio-AniList-Catalog/main/manifest.json
+Existing GitHub Raw URL: https://raw.githubusercontent.com/anjvsmara/Nuvio-AniList-Catalog/main/manifest.json
 
 ## Mapping cache
 

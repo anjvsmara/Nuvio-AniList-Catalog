@@ -69,12 +69,12 @@ async function jikanSeason(year, season, continuing) {
   while (hasNext) {
     const wait = JIKAN_DELAY - (Date.now() - lastJikanRequest);
     if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
-    const params = new URLSearchParams({ page: String(page), limit: "25", sfw: "" });
-    if (continuing) params.set("continuing", "");
+    const params = new URLSearchParams({ page: String(page), limit: "25", sfw: "true" });
+    if (continuing) params.set("continuing", "true");
+    lastJikanRequest = Date.now();
     const response = await fetch(JIKAN_API + "/seasons/" + year + "/" + season.toLowerCase() + "?" + params.toString(), {
       headers: { Accept: "application/json" }
     });
-    lastJikanRequest = Date.now();
     if (!response.ok) throw new Error("Jikan HTTP " + response.status + " for " + year + "/" + season + " page " + page);
     const json = await response.json();
     all.push(...(json.data || []).filter(x => x.type === "TV"));
@@ -190,6 +190,10 @@ for (const item of seasonalDefinitions) {
   console.log(item.id, "AniList matches:",
     catalogs[item.id].length + "/" + groups.fresh.length,
     "continuing:", catalogs[item.id + "-continuing"].length + "/" + groups.continuing.length);
+  if ((groups.fresh.length && !catalogs[item.id].length) ||
+      (groups.continuing.length && !catalogs[item.id + "-continuing"].length)) {
+    throw new Error("No AniList matches for MAL seasonal catalog " + item.id + ". Refusing to publish incomplete seasonal lists.");
+  }
 }
 
 const uniqueAniList = new Map();

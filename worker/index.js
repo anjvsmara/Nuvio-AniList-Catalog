@@ -1,6 +1,7 @@
 const REPO = "anjvsmara/Nuvio-AniList-Catalog";
-// Cloudflare Workers Builds: branch-specific Preview delivery is configured in wrangler.toml.
 const CACHE_SECONDS = 6 * 60 * 60;
+const MANIFEST_CACHE_SECONDS = 60;
+const CACHE_VERSION = "v2";
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Access-Control-Allow-Origin": "*",
@@ -11,7 +12,7 @@ const JSON_HEADERS = {
 
 export function resolveCatalogPath(pathname) {
   if (pathname === "/" || pathname === "/manifest.json") return "manifest.json";
-  if (/^\/catalog\/(series|movie)\/[a-z0-9-]+\.json$/.test(pathname)) {
+  if (/^\\/catalog\\/(series|movie)\\/[a-z0-9-]+\\.json$/.test(pathname)) {
     return pathname.slice(1);
   }
   return null;
@@ -46,7 +47,10 @@ export default {
       return jsonError(500, "Invalid catalog branch configuration");
     }
 
-    const cacheKey = new Request(url.origin + url.pathname, { method: "GET" });
+    const isManifest = filePath === "manifest.json";
+    const cacheSeconds = isManifest ? MANIFEST_CACHE_SECONDS : CACHE_SECONDS;
+    // Versioned key bypasses responses cached by the previous Worker implementation.
+    const cacheKey = new Request(url.origin + url.pathname + "?cache-version=" + CACHE_VERSION, { method: "GET" });
     const cache = caches.default;
     const cached = await cache.match(cacheKey);
     if (cached) {
@@ -65,7 +69,7 @@ export default {
     try {
       upstream = await fetch(sourceUrl, {
         headers: { Accept: "application/json" },
-        cf: { cacheTtl: CACHE_SECONDS, cacheEverything: true }
+        cf: { cacheTtl: cacheSeconds, cacheEverything: true }
       });
     } catch {
       return jsonError(502, "Catalog source is temporarily unavailable");
@@ -84,6 +88,7 @@ export default {
     }
 
     const headers = new Headers(JSON_HEADERS);
+    headers.set("Cache-Control", "public, max-age=" + cacheSeconds + ", s-maxage=" + cacheSeconds);
     headers.set("X-Catalog-Source-Branch", branch);
     headers.set("X-Catalog-Cache", "MISS");
     const response = new Response(body, { status: 200, headers });

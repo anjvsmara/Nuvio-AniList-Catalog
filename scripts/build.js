@@ -119,7 +119,7 @@ for (const item of seasonalDefinitions) {
   catalogs[item.id] = await anilist({
     page: 1, perPage: PAGE_SIZE, sort: ["POPULARITY_DESC"],
     season: item.season, seasonYear: 2026,
-    minScore: 30, minPopularity: 40000
+    minScore: 29, minPopularity: 39999
   });
 }
 

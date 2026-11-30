@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T07:13:43.547Z",
+  "updatedAt": "2026-11-30T07:29:13.833Z",
   "malToAniList": {
     "46488": {
       "cachedAt": 1796014935502,
@@ -4528,6 +4528,10 @@
         "duration": 6
       }
     },
+    "62875": {
+      "cachedAt": 1796023751329,
+      "notFound": true
+    },
     "62876": {
       "cachedAt": 1796014933534,
       "media": {
@@ -5671,6 +5675,10 @@
         "duration": 24
       }
     },
+    "63426": {
+      "cachedAt": 1796023753827,
+      "notFound": true
+    },
     "63428": {
       "cachedAt": 1796015482402,
       "media": {
@@ -6065,6 +6073,10 @@
         "duration": 24
       }
     },
+    "63762": {
+      "cachedAt": 1796023733805,
+      "notFound": true
+    },
     "63764": {
       "cachedAt": 1796014753128,
       "media": {
@@ -6212,6 +6224,10 @@
         ],
         "duration": 24
       }
+    },
+    "63823": {
+      "cachedAt": 1796023680690,
+      "notFound": true
     },
     "63832": {
       "cachedAt": 1796014893392,
@@ -6618,6 +6634,10 @@
         "duration": 3
       }
     },
+    "64502": {
+      "cachedAt": 1796023731316,
+      "notFound": true
+    },
     "64503": {
       "cachedAt": 1796014695087,
       "media": {
@@ -6740,6 +6760,18 @@
         "duration": 2
       }
     },
+    "64679": {
+      "cachedAt": 1796023741314,
+      "notFound": true
+    },
+    "64680": {
+      "cachedAt": 1796023748816,
+      "notFound": true
+    },
+    "64684": {
+      "cachedAt": 1796023738809,
+      "notFound": true
+    },
     "64717": {
       "cachedAt": 1796014813199,
       "media": {
@@ -6810,6 +6842,10 @@
         ],
         "duration": null
       }
+    },
+    "64981": {
+      "cachedAt": 1796023678185,
+      "notFound": true
     },
     "65007": {
       "cachedAt": 1796014829180,
@@ -6909,6 +6945,10 @@
         "duration": 10
       }
     },
+    "65216": {
+      "cachedAt": 1796023690693,
+      "notFound": true
+    },
     "65409": {
       "cachedAt": 1796014875276,
       "media": {
@@ -6931,6 +6971,18 @@
         ],
         "duration": 5
       }
+    },
+    "65461": {
+      "cachedAt": 1796023728816,
+      "notFound": true
+    },
+    "65466": {
+      "cachedAt": 1796023683191,
+      "notFound": true
+    },
+    "65485": {
+      "cachedAt": 1796023688194,
+      "notFound": true
     }
   },
   "anilistToKitsu": {

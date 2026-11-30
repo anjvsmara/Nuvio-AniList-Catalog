@@ -401,15 +401,6 @@
       "imdbRating": "6.7"
     },
     {
-      "id": "kitsu:51013",
-      "type": "series",
-      "name": "Sirotan",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209709-Wz8BKL1fm5MC.png",
-      "posterShape": "poster",
-      "releaseInfo": "2026",
-      "genres": []
-    },
-    {
       "id": "kitsu:50992",
       "type": "series",
       "name": "KERORO☆",
@@ -995,67 +986,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "8.7"
-    },
-    {
-      "id": "kitsu:45575",
-      "type": "series",
-      "name": "Ninjala the Animation",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142274-qPfkeKk4caKI.png",
-      "posterShape": "poster",
-      "description": "The year is 20XX. The ninja, who once forged the history of Japan, were scattered across the country during the Meiji Restoration. As these ninja mingled with the other clans, their bloodline thinned, and they gradually faded from sight. The descendants of these ninja clans, seeking to preserve their heritage, formed the WNA (World Ninja Association) in the hope of carrying on their legacy.\n<br><br>\nAnd so it was that the WNA succeeded in developing Ninja-Gum, an art which could summon forth the strength of the Shinobi. And yet creating the most powerful Ninja-Gum requires the strongest of ninja DNA. So it was that the Ninjala Tournament was held, that the mightiest of all ninjas could be found...\n<br><br>\n(Source: Official Game website)",
-      "releaseInfo": "2022",
-      "genres": [
-        "Action",
-        "Comedy",
-        "Sci-Fi"
-      ],
-      "runtime": "23 min",
-      "imdbRating": "4.8"
-    },
-    {
-      "id": "kitsu:1766",
-      "type": "series",
-      "name": "Sore Ike! Anpanman",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1960-ueSmUxBXWuFK.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1960-9Vx6QVIU8z4Z.jpg",
-      "description": "One night, a Star of Life falls down the chimney of a bakery nestled deep in the forest, causing the dough in the oven to come to life. The dough becomes Anpanman, a superhero made of anpan (a sweet roll with bean jam filling). Together with his friends, Anpanman fights his rival Baikinman and helps the malnourished.\n<br><br>\n(Source: Anime News Network)",
-      "releaseInfo": "1988",
-      "genres": [
-        "Comedy",
-        "Fantasy"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "6.5"
-    },
-    {
-      "id": "kitsu:1078",
-      "type": "series",
-      "name": "Nintama Rantarou",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1199-qguxpAkhdzap.png",
-      "posterShape": "poster",
-      "description": "Rantarou, Shinbei and Kirimaru are ninja apprentices in the Ninja Gakuen, where first grade ones are called \"Nintamas\" (contraction of the words ninja+tama (egg). They must learn everything a ninja must know, but as for our heroes, money, food or playing are more interesting. The series show the everyday adventures of our heroes, segmentated in a cartoon fashion, like 2 small episodes in a 30-min show. The cast also includes the teachers (Doi-sensei and crossdressing Yamada-sensei), nintama kunoichis, evil guys (Dokutake ninjas) and even family members of all the cast...\n<br><br>\n(Source: Anime News Network)",
-      "releaseInfo": "1993",
-      "genres": [
-        "Comedy"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "6.5"
-    },
-    {
-      "id": "kitsu:4445",
-      "type": "series",
-      "name": "Chibi Maruko-chan",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b6149-w9IRcMlFkn4i.jpg",
-      "posterShape": "poster",
-      "description": "Momoko Sakura is an elementary school student who likes popular idol Momoe Yamaguchi and mangas. She is often called \"Chibi Maruko-chan\" due to her young age and small size. She lives together with her parents, her grandparents and her elder sister in a little town. In school, she has many friends with whom she studies and plays together everyday, including her close pal, Tama-chan; the student committee members, Maruo-kun and Migiwa-san; and the B-class trio: 'little master' Hanawa-kun, Hamaji-Bu Taro and Sekiguchi-kun. This is a fun-loving and enjoyable anime that portrays the simple things in life.\n<br><br>\n(Source: Anime News Network)",
-      "releaseInfo": "1995",
-      "genres": [
-        "Comedy",
-        "Slice of Life"
-      ],
-      "runtime": "23 min",
-      "imdbRating": "7.1"
     }
   ]
 }

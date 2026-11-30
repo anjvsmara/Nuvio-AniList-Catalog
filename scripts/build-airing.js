@@ -30,14 +30,14 @@ async function readCache() {
 async function readExcludedKitsuIds() {
   const config = JSON.parse(await fs.readFile(EXCLUDE_FILE, "utf8"));
   if (!config || !Array.isArray(config.exclude) ||
-      config.exclude.some(id => typeof id !== "string" || !/^\\d+$/.test(id))) {
+      config.exclude.some(id => typeof id !== "string" || !/^\d+$/.test(id))) {
     throw new Error("Invalid Airing exclusion file; expected an exclude array of numeric Kitsu IDs");
   }
   return new Set(config.exclude);
 }
 
 function getKitsuId(item) {
-  const match = String(item.id || "").match(/^kitsu:(\\d+)(?::.*)?$/);
+  const match = String(item.id || "").match(/^kitsu:(\d+)(?::.*)?$/);
   return match ? match[1] : null;
 }
 

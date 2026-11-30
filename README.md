@@ -4,7 +4,7 @@ Catalog-only Nuvio addon for anime discovery. AniList selects and sorts anime; K
 
 ## Catalog order
 
-1. **Airing Now** — currently releasing TV anime, score above 50 and popularity above 5,000; highest episode number first.
+1. **Airing Now** — currently releasing TV anime; all existing titles are retained and sorted by the timestamp of each title's latest aired episode.
 2. **Fall 2026** — new seasonal TV anime, ordered by MAL members/popularity.
 3. **Summer 2026** — new seasonal TV anime, ordered by MAL members/popularity.
 4. **Spring 2026** — new seasonal TV anime, ordered by MAL members/popularity.
@@ -16,7 +16,12 @@ Seasonal lists use the Jikan Edge mirror and are mapped through AniList before K
 
 This addon exposes catalog resources only; it does not provide metadata or episodes. Nuvio's configured metadata addons must resolve the `kitsu:` IDs. Playback depends on a separate stream provider.
 
-GitHub Actions rebuilds the catalogs every six hours and after pushes to `main`.
+## Update schedule
+
+- **Airing Now:** every 6 hours (04:00, 10:00, 16:00, 22:00 WIB). Its workflow only sorts and publishes `catalog/series/currently-airing.json`; it does not rebuild the other catalogs.
+- **Seasonal + Top Rated:** weekly, Sunday at 04:00 WIB. Its workflow rebuilds and publishes only the six seasonal and Top Rated catalog files.
+
+The workflows have separate concurrency groups and publish only their own catalog files.
 
 ## Install
 
@@ -24,5 +29,6 @@ GitHub Actions rebuilds the catalogs every six hours and after pushes to `main`.
 
 ## Notes
 
-- Anime without an AniList-to-Kitsu mapping are skipped.
-- If mappings fail entirely, the build fails rather than publishing empty catalogs.
+- Anime without an AniList-to-Kitsu mapping are skipped in the weekly catalogs.
+- If mappings fail entirely, the weekly build fails rather than publishing empty catalogs.
+- Airing Now titles without a matching aired schedule in the latest 365 days remain in the catalog at the bottom, preserving their original relative order.

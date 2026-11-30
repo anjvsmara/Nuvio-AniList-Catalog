@@ -3,16 +3,16 @@ import path from "node:path";
 
 const ANILIST_API = "https://graphql.anilist.co";
 const KITSU_API = "https://kitsu.io/api/edge";
-const JIKAN_API = "https://jikan.lucashdo.com/v1";
+const SEASON_API = "https://jikan.lucashdo.com/v1";
 const OUT = process.env.OUT_DIR || ".";
 const PAGE_SIZE = 50;
 const KITSU_DELAY = 400;
 let lastKitsuRequest = 0;
 
 const query = `
-query ($page: Int, $perPage: Int, $sort: [MediaSort], $status: MediaStatus, $season: MediaSeason, $seasonYear: Int, $minScore: Int, $minPopularity: Int) {
+query ($page: Int, $perPage: Int, $sort: [MediaSort], $status: MediaStatus, $season: MediaSeason, $seasonYear: Int, $minScore: Int, $minPopularity: Int, $format: MediaFormat) {
   Page(page: $page, perPage: $perPage) {
-    media(type: ANIME, format: TV, sort: $sort, status: $status, season: $season, seasonYear: $seasonYear, averageScore_greater: $minScore, popularity_greater: $minPopularity, isAdult: false) {
+    media(type: ANIME, format: $format, sort: $sort, status: $status, season: $season, seasonYear: $seasonYear, averageScore_greater: $minScore, popularity_greater: $minPopularity, isAdult: false) {
       id
       title { romaji english native }
       description(asHtml: false)
@@ -105,12 +105,12 @@ async function jikanRequest(url) {
     lastJikanRequest = Date.now();
     try {
       const response = await fetch(url, {
-        headers: { Accept: "application/json", "User-Agent": "Nuvio-AniList-Catalog/0.5.0" },
+        headers: { Accept: "application/json", "User-Agent": "Nuvio-AniList-Catalog/0.6.0" },
         signal: AbortSignal.timeout(30000)
       });
       if (response.ok) return response.json();
       const body = await response.text();
-      lastError = new Error("Jikan HTTP " + response.status + " :: " + body.slice(0, 180));
+      lastError = new Error("Season source HTTP " + response.status + " :: " + body.slice(0, 180));
       if (![408, 429, 500, 502, 503, 504].includes(response.status)) throw lastError;
       const retryAfter = Number(response.headers.get("retry-after")) || (2 ** attempt * 2);
       await new Promise(resolve => setTimeout(resolve, Math.min(retryAfter * 1000, 30000)));
@@ -120,7 +120,7 @@ async function jikanRequest(url) {
       await new Promise(resolve => setTimeout(resolve, Math.min(2000 * (2 ** attempt), 30000)));
     }
   }
-  throw new Error("Jikan request failed after retries: " + (lastError?.message || "unknown error"));
+  throw new Error("Season source request failed after retries: " + (lastError?.message || "unknown error"));
 }
 
 async function jikanSeason(year, season, continuing) {
@@ -128,7 +128,7 @@ async function jikanSeason(year, season, continuing) {
   if (!continuing) params.set("continuing", "false");
   const suffix = params.toString() ? "?" + params.toString() : "";
   const json = await jikanRequest(
-    JIKAN_API + "/seasons/" + year + "/" + season.toLowerCase() + suffix
+    SEASON_API + "/seasons/" + year + "/" + season.toLowerCase() + suffix
   );
   if (!Array.isArray(json.data)) {
     throw new Error("Season API returned an invalid data payload for " + year + "/" + season);
@@ -191,10 +191,10 @@ function omitEmpty(value) {
   ));
 }
 
-function catalogItem(m, kitsuId) {
+function catalogItem(m, kitsuId, type = "series") {
   return omitEmpty({
     id: "kitsu:" + kitsuId,
-    type: "series",
+    type,
     name: m.title.english || m.title.romaji || m.title.native || ("AniList " + m.id),
     poster: m.coverImage.extraLarge || m.coverImage.large || undefined,
     posterShape: "poster",
@@ -225,48 +225,43 @@ async function writeJson(file, data) {
 }
 
 const seasonalDefinitions = [
-  { season: "winter", id: "winter-2026", label: "Winter 2026" },
-  { season: "spring", id: "spring-2026", label: "Spring 2026" },
-  { season: "summer", id: "summer-2026", label: "Summer 2026" },
-  { season: "fall", id: "fall-2026", label: "Fall 2026" }
+  { season: "fall", year: 2026, id: "fall-2026" },
+  { season: "summer", year: 2026, id: "summer-2026" },
+  { season: "spring", year: 2026, id: "spring-2026" },
+  { season: "winter", year: 2025, id: "winter-2025" }
 ];
 
 const catalogs = {
   "currently-airing": await anilist({
     page: 1, perPage: PAGE_SIZE, sort: ["POPULARITY_DESC"],
-    status: "RELEASING", minScore: 65, minPopularity: 20000
+    status: "RELEASING", minScore: 65, minPopularity: 20000, format: "TV"
   }),
   "top-rated": await anilist({
     page: 1, perPage: PAGE_SIZE, sort: ["SCORE_DESC"],
-    minScore: 80, minPopularity: 20000
+    minScore: 80, minPopularity: 20000, format: "TV"
+  }),
+  "top-rated-movies": await anilist({
+    page: 1, perPage: PAGE_SIZE, sort: ["SCORE_DESC"],
+    minScore: 80, minPopularity: 10000, format: "MOVIE"
   })
 };
 
 const seasonalMal = {};
 for (const item of seasonalDefinitions) {
-  const [fresh, continuing] = await Promise.all([
-    jikanSeason(2026, item.season, false),
-    jikanSeason(2026, item.season, true)
-  ]);
-  const freshIds = new Set(fresh.map(x => x.malId));
-  const onlyContinuing = continuing.filter(x => x.continuing === true && !freshIds.has(x.malId));
-  seasonalMal[item.id] = { fresh, continuing: onlyContinuing };
-  console.log(item.id + " MAL TV New:", fresh.length, "TV Continuing:", continuing.length);
+  const fresh = await jikanSeason(item.year, item.season, false);
+  seasonalMal[item.id] = fresh;
+  console.log(item.id + " MAL TV New:", fresh.length);
 }
 
-const allSeasonalMal = Object.values(seasonalMal).flatMap(x => [...x.fresh, ...x.continuing]);
+const allSeasonalMal = Object.values(seasonalMal).flat();
 const anilistByMal = await anilistByMalIds(allSeasonalMal);
 
 for (const item of seasonalDefinitions) {
-  const groups = seasonalMal[item.id];
-  catalogs[item.id] = groups.fresh.map(x => anilistByMal.get(x.malId)).filter(Boolean);
-  catalogs[item.id + "-continuing"] = groups.continuing.map(x => anilistByMal.get(x.malId)).filter(Boolean);
-  console.log(item.id, "AniList matches:",
-    catalogs[item.id].length + "/" + groups.fresh.length,
-    "continuing:", catalogs[item.id + "-continuing"].length + "/" + groups.continuing.length);
-  if ((groups.fresh.length && !catalogs[item.id].length) ||
-      (groups.continuing.length && !catalogs[item.id + "-continuing"].length)) {
-    throw new Error("No AniList matches for MAL seasonal catalog " + item.id + ". Refusing to publish incomplete seasonal lists.");
+  const entries = seasonalMal[item.id];
+  catalogs[item.id] = entries.map(x => anilistByMal.get(x.malId)).filter(Boolean);
+  console.log(item.id, "AniList matches:", catalogs[item.id].length + "/" + entries.length);
+  if (entries.length && !catalogs[item.id].length) {
+    throw new Error("No AniList matches for MAL seasonal catalog " + item.id + ". Refusing to publish incomplete seasonal list.");
   }
 }
 
@@ -288,15 +283,16 @@ for (const m of uniqueAniList.values()) {
 
 let totalBuilt = 0;
 for (const [catalogId, entries] of Object.entries(catalogs)) {
+  const type = catalogId === "top-rated-movies" ? "movie" : "series";
   const metas = entries
     .filter(m => idByAniList.has(m.id))
-    .map(m => catalogItem(m, idByAniList.get(m.id)));
+    .map(m => catalogItem(m, idByAniList.get(m.id), type));
 
   if (entries.length > 0 && metas.length === 0) {
     throw new Error("No Kitsu mappings for " + catalogId + ". Refusing to publish an empty catalog.");
   }
 
-  await writeJson("catalog/series/" + catalogId + ".json", { metas });
+  await writeJson("catalog/" + type + "/" + catalogId + ".json", { metas });
   console.log(catalogId + ":", metas.length + "/" + entries.length, "entries");
   totalBuilt += metas.length;
 }

@@ -1,5 +1,5 @@
 const REPO = "anjvsmara/Nuvio-AniList-Catalog";
-const CACHE_SECONDS = 6 * 60 * 60;
+// Cloudflare Workers Builds: branch-specific Preview delivery is configured in wrangler.toml.\nconst CACHE_SECONDS = 6 * 60 * 60;
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Access-Control-Allow-Origin": "*",

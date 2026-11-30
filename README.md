@@ -4,13 +4,13 @@ Catalog-only Nuvio addon for anime discovery. AniList selects and sorts anime; K
 
 ## Catalog order
 
-1. **Airing Now** — currently releasing TV anime, score above 65 and popularity above 20,000.
-2. **Fall 2026** — new seasonal TV anime.
+1. **Airing Now** — currently releasing TV anime, score above 50 and popularity above 5,000; highest episode number first.
+2. **Fall 2026** — new seasonal TV anime, ordered by MAL members/popularity.
 3. **Summer 2026** — new seasonal TV anime.
 4. **Spring 2026** — new seasonal TV anime.
-5. **Winter 2025** — new seasonal TV anime.
-6. **Top Rated (Series)** — TV anime, score above 80 and popularity above 20,000.
-7. **Top Rated (Movies)** — anime movies, score above 80 and popularity above 10,000.
+5. **Winter 2026** — new seasonal TV anime.
+6. **Top Rated (Series)** — TV anime, score above 70 and popularity above 5,000; ordered by popularity.
+7. **Top Rated (Movies)** — anime movies, score above 65 and popularity above 2,500; ordered by popularity.
 
 Seasonal lists use the Jikan Edge mirror and are mapped through AniList before Kitsu IDs are assigned. Continuing TV shows are intentionally excluded.
 

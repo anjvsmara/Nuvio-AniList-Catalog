@@ -37,41 +37,50 @@ async function anilistPost(payload, label) {
     if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
     lastAniListRequest = Date.now();
 
+    let response;
     try {
-      const response = await fetch(ANILIST_API, {
+      response = await fetch(ANILIST_API, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(30000)
       });
-      if (response.ok) {
-        const json = await response.json();
-        if (json.errors?.length) throw new Error(json.errors.map(x => x.message).join("; "));
-        return json;
-      }
-
-      const body = await response.text();
-      lastError = new Error((label || "AniList") + " HTTP " + response.status + " :: " + body.slice(0, 200));
-      if (![408, 429, 500, 502, 503, 504].includes(response.status)) throw lastError;
-
-      const retryHeader = Number(response.headers.get("retry-after"));
-      const backoff = Math.min(60000, 5000 * (2 ** attempt));
-      const delay = retryHeader > 0 ? Math.min(retryHeader * 1000, 60000) : backoff;
-      console.warn((label || "AniList") + " throttled/temporarily unavailable; retry", attempt + 1, "in", delay, "ms");
-      await new Promise(resolve => setTimeout(resolve, delay));
     } catch (error) {
       lastError = error;
       if (attempt === 6) break;
-      if (!/HTTP (429|5\\d\\d)/.test(error.message)) throw error;
-      await new Promise(resolve => setTimeout(resolve, Math.min(60000, 5000 * (2 ** attempt))));
+      const delay = Math.min(60000, 5000 * (2 ** attempt));
+      console.warn((label || "AniList") + " network/timeout error; retry", attempt + 1, "in", delay, "ms:", error.message);
+      await new Promise(resolve => setTimeout(resolve, delay));
+      continue;
     }
-  }
-  throw new Error((label || "AniList") + " failed after retries: " + (lastError?.message || "unknown error"));
-}
 
+    if (response.ok) {
+      const json = await response.json();
+      if (json.errors?.length) {
+        throw new Error((label || "AniList") + " GraphQL error: " + json.errors.map(x => x.message).join("; "));
+      }
+      if (!json.data) throw new Error((label || "AniList") + " returned HTTP 200 without GraphQL data");
+      return json;
+    }
+
+    const body = await response.text();
+    lastError = new Error((label || "AniList") + " HTTP " + response.status + " :: " + body.slice(0, 300));
+    if (![404, 408, 429, 500, 502, 503, 504].includes(response.status)) throw lastError;
+
+    const retryHeader = Number(response.headers.get("retry-after"));
+    const delay = retryHeader > 0
+      ? Math.min(retryHeader * 1000, 60000)
+      : Math.min(60000, 5000 * (2 ** attempt));
+    console.warn((label || "AniList") + " HTTP " + response.status + "; retry", attempt + 1, "in", delay, "ms");
+    if (attempt < 6) await new Promise(resolve => setTimeout(resolve, delay));
+  }
+  throw new Error((label || "AniList") + " failed after retries; no negative cache entry was written: " + (lastError?.message || "unknown error"));
+}
 async function anilist(variables) {
   const json = await anilistPost({ query, variables }, "AniList catalog");
-  return json.data.Page.media;
+  const media = json.data?.Page?.media;
+  if (!Array.isArray(media)) throw new Error("AniList returned an invalid catalog payload");
+  return media;
 }
 
 async function kitsuFetch(url) {
@@ -165,24 +174,10 @@ async function anilistByMalIds(entries) {
       "m" + index + ": Media(idMal: " + Number(id) + ", type: ANIME) { id title { romaji english native } description(asHtml: false) coverImage { extraLarge large } bannerImage averageScore seasonYear genres duration }"
     ).join("\n");
 
-    let json;
-    try {
-      json = await anilistPost({ query: "query { " + fields + " }" }, label);
-    } catch (error) {
-      if (/HTTP 404/.test(error.message) && batch.length > 1) {
-        const middle = Math.ceil(batch.length / 2);
-        console.warn(label + " returned 404; splitting batch", batch.length, "into", middle, "and", batch.length - middle);
-        await mapBatch(batch.slice(0, middle), label + "a");
-        await mapBatch(batch.slice(middle), label + "b");
-        return;
-      }
-      if (/HTTP 404/.test(error.message) && batch.length === 1) {
-        mappingCache.malToAniList[batch[0]] = { cachedAt: Date.now(), notFound: true };
-        console.warn("AniList has no MAL mapping for ID", batch[0], "- negative result cached");
-        return;
-      }
-      throw error;
-    }
+    // Only a successful HTTP 200 GraphQL response with a null alias is a
+    // legitimate negative mapping. HTTP errors (including 404) abort after
+    // retries and are never split or cached as "not found".
+    const json = await anilistPost({ query: "query { " + fields + " }" }, label);
 
     for (let j = 0; j < batch.length; j++) {
       const id = batch[j];
@@ -294,11 +289,15 @@ const catalogs = {
     minScore: 65, minPopularity: 2500, format: "MOVIE"
   })
 };
+if (!catalogs["top-rated"].length || !catalogs["top-rated-movies"].length) {
+  throw new Error("AniList returned an empty Top Rated catalog; refusing to publish");
+}
 
 const seasonalMal = {};
 for (const item of seasonalDefinitions) {
   const fresh = (await jikanSeason(item.year, item.season, false))
     .sort((a, b) => Number(b.members || 0) - Number(a.members || 0));
+  if (!fresh.length) throw new Error("Season source returned an empty seasonal list for " + item.id + "; refusing to publish");
   seasonalMal[item.id] = fresh;
   console.log(item.id + " MAL TV New:", fresh.length);
 }
@@ -341,7 +340,7 @@ for (const m of uniqueAniList.values()) {
     if (kitsuId) idByAniList.set(m.id, String(kitsuId));
     else console.warn("No Kitsu mapping for AniList ID", m.id, "- negative result cached");
   } catch (error) {
-    console.warn("Kitsu mapping failed for AniList ID", m.id, error.message);
+    throw new Error("Kitsu mapping lookup failed for AniList ID " + m.id + "; refusing to publish a partial catalog: " + error.message);
   }
 
   kitsuLookups++;

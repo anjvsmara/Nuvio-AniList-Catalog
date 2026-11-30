@@ -1,7 +1,7 @@
 {
-  "id": "com.anjvsmara.nuvio.anilist",
+  "id": "com.anjvsmara.nuvio.anilist.preview",
   "version": "0.7.0",
-  "name": "AniList Anime Catalog",
+  "name": "AniList Anime Catalog (Preview)",
   "description": "AniList discovery catalogs with seasonal TV lists and top-rated series and movies; metadata is resolved by Nuvio's configured metadata addons.",
   "types": [
     "series",

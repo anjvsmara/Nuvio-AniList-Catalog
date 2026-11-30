@@ -38,7 +38,7 @@ test("GET reads from the configured branch and sets six-hour cache headers", asy
     const request = new Request("https://catalogs.example/manifest.json");
     const response = await worker.fetch(request, { CATALOG_BRANCH: "testing" });
     assert.equal(response.status, 200);
-    assert.equal(response.headers.get("Cache-Control"), "public, max-age=21600, s-maxage=21600");
+    assert.equal(response.headers.get("Cache-Control"), "public, max-age=60, s-maxage=60");
     assert.equal(response.headers.get("X-Catalog-Source-Branch"), "testing");
     assert.equal(response.headers.get("X-Catalog-Cache"), "MISS");
     assert.match(requestedUrl, /Nuvio-AniList-Catalog\/testing\/manifest\.json$/);

@@ -21,7 +21,7 @@ This addon exposes catalog resources only; it does not provide metadata or episo
 - **Airing Now:** every 6 hours (04:00, 10:00, 16:00, 22:00 WIB). Its workflow only sorts and publishes `catalog/series/currently-airing.json`; it does not rebuild the other catalogs.
 - **Seasonal + Top Rated:** weekly, Sunday at 05:00 WIB. Its workflow rebuilds and publishes only the six seasonal and Top Rated catalog files.
 
-The workflows have separate concurrency groups and publish only their own catalog files.
+Both workflows share one publish concurrency group, so their commits cannot race each other. Each workflow still publishes only its own catalog files.
 
 ## Install
 
@@ -43,6 +43,5 @@ The workflows have separate concurrency groups and publish only their own catalo
 The weekly builder stores MAL-to-AniList media matches and AniList-to-Kitsu IDs in
 `data/mapping-cache.json`. Existing successful matches are reused between builds;
 new IDs are looked up and added automatically. Positive entries are refreshed after
-180 days, while negative results expire after 14 days. Temporary API failures are
-not cached. The first build warms the cache; subsequent weekly builds should require
+180 days, while negative results expire after 14 days. Only confirmed empty HTTP 200 GraphQL mapping results are cached as negative. HTTP errors, including 404, are retried and fail the build if unresolved; they are never cached as missing mappings. Kitsu lookup failures also stop the build rather than publishing partial catalogs. The first build warms the cache; subsequent weekly builds should require
 far fewer AniList and Kitsu mapping requests.

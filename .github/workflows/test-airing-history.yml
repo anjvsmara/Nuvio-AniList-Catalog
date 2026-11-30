@@ -37,27 +37,30 @@ jobs:
           }
 
           (async () => {
+            const start = 1795971600; // 2026-11-30 00:00 WIB
+            const end = 1796576399;   // 2026-12-06 23:59:59 WIB
             const query = `
-              query AiringHistoryProbe {
-                sample: Media(id: 21, type: ANIME) {
-                  id
-                  title { romaji english }
-                  airingSchedule(notYetAired: false, page: 1, perPage: 25) {
-                    pageInfo { currentPage hasNextPage }
-                    nodes { episode airingAt }
-                  }
-                }
-                pageType: __type(name: "Page") {
-                  fields {
-                    name
-                    args {
-                      name
-                      type { kind name ofType { kind name ofType { kind name } } }
+              query WeeklyAiringProbe {
+                weekly: Page(page: 1, perPage: 50) {
+                  pageInfo { currentPage hasNextPage total }
+                  airingSchedules(
+                    notYetAired: false
+                    airingAt_greater: ${start}
+                    airingAt_lesser: ${end}
+                    sort: TIME_DESC
+                  ) {
+                    episode
+                    airingAt
+                    media {
+                      id
+                      title { romaji english }
+                      format
+                      status
                     }
                   }
                 }
-                airingSort: __type(name: "AiringSort") {
-                  enumValues { name }
+                scheduleType: __type(name: "AiringSchedule") {
+                  fields { name }
                 }
               }
             `;
@@ -65,9 +68,20 @@ jobs:
             const output = {
               testedAt: new Date().toISOString(),
               timezone: 'Asia/Jakarta',
-              sample: data.sample,
-              pageAiringSchedulesSchema: data.pageType.fields.find(f => f.name === 'airingSchedules') || null,
-              airingSortValues: data.airingSort?.enumValues?.map(x => x.name) || []
+              weekStartWIB: '2026-11-30T00:00:00+07:00',
+              weekEndWIB: '2026-12-06T23:59:59+07:00',
+              scheduleFields: data.scheduleType?.fields?.map(x => x.name) || [],
+              weeklyPageInfo: data.weekly.pageInfo,
+              count: data.weekly.airingSchedules.length,
+              schedules: data.weekly.airingSchedules.map(x => ({
+                title: x.media?.title?.english || x.media?.title?.romaji,
+                id: x.media?.id,
+                episode: x.episode,
+                airingAt: x.airingAt,
+                airingAtWIB: new Date(x.airingAt * 1000).toLocaleString('sv-SE', { timeZone: 'Asia/Jakarta' }),
+                format: x.media?.format,
+                status: x.media?.status
+              }))
             };
             fs.writeFileSync('airing-test-result.json', JSON.stringify(output, null, 2));
             console.log(JSON.stringify(output, null, 2));

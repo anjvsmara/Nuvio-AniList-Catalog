@@ -1,6 +1,6 @@
 # Nuvio AniList Catalog
 
-Catalog-only Nuvio addon for anime discovery. AniList selects and sorts anime; Kitsu mappings provide compatible \`kitsu:\` IDs.
+Catalog-only Nuvio addon for anime discovery. AniList selects and sorts anime; Kitsu mappings provide compatible kitsu: IDs.
 
 ## Catalog order
 
@@ -14,7 +14,7 @@ Catalog-only Nuvio addon for anime discovery. AniList selects and sorts anime; K
 
 Seasonal lists use the Jikan Edge mirror and are mapped through AniList before Kitsu IDs are assigned. Continuing TV shows are intentionally excluded from seasonal lists.
 
-This addon exposes catalog resources only; it does not provide metadata or episodes. Nuvio's configured metadata addons must resolve Kitsu IDs. Playback depends on a separate stream provider.
+This addon exposes catalog resources only; it does not provide metadata or episodes. Nuvio's configured metadata addons must resolve kitsu: IDs. Playback depends on a separate stream provider.
 
 ## Airing Now behavior
 

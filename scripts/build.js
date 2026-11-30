@@ -26,15 +26,50 @@ query ($page: Int, $perPage: Int, $sort: [MediaSort], $status: MediaStatus, $sea
   }
 }`;
 
+let lastAniListRequest = 0;
+const ANILIST_DELAY = 2000;
+
+async function anilistPost(payload, label) {
+  let lastError;
+  for (let attempt = 0; attempt < 7; attempt++) {
+    const wait = ANILIST_DELAY - (Date.now() - lastAniListRequest);
+    if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
+    lastAniListRequest = Date.now();
+
+    try {
+      const response = await fetch(ANILIST_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(30000)
+      });
+      if (response.ok) {
+        const json = await response.json();
+        if (json.errors?.length) throw new Error(json.errors.map(x => x.message).join("; "));
+        return json;
+      }
+
+      const body = await response.text();
+      lastError = new Error((label || "AniList") + " HTTP " + response.status + " :: " + body.slice(0, 200));
+      if (![408, 429, 500, 502, 503, 504].includes(response.status)) throw lastError;
+
+      const retryHeader = Number(response.headers.get("retry-after"));
+      const backoff = Math.min(60000, 5000 * (2 ** attempt));
+      const delay = retryHeader > 0 ? Math.min(retryHeader * 1000, 60000) : backoff;
+      console.warn((label || "AniList") + " throttled/temporarily unavailable; retry", attempt + 1, "in", delay, "ms");
+      await new Promise(resolve => setTimeout(resolve, delay));
+    } catch (error) {
+      lastError = error;
+      if (attempt === 6) break;
+      if (!/HTTP (429|5\\d\\d)/.test(error.message)) throw error;
+      await new Promise(resolve => setTimeout(resolve, Math.min(60000, 5000 * (2 ** attempt))));
+    }
+  }
+  throw new Error((label || "AniList") + " failed after retries: " + (lastError?.message || "unknown error"));
+}
+
 async function anilist(variables) {
-  const response = await fetch(ANILIST_API, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ query, variables })
-  });
-  if (!response.ok) throw new Error("AniList HTTP " + response.status);
-  const json = await response.json();
-  if (json.errors?.length) throw new Error(json.errors.map(x => x.message).join("; "));
+  const json = await anilistPost({ query, variables }, "AniList catalog");
   return json.data.Page.media;
 }
 
@@ -106,27 +141,23 @@ async function jikanSeason(year, season, continuing) {
 async function anilistByMalIds(entries) {
   const unique = [...new Set(entries.map(x => x.malId).filter(Boolean))];
   const found = new Map();
-  for (let i = 0; i < unique.length; i += 20) {
-    const batch = unique.slice(i, i + 20);
+  const batchSize = 10;
+
+  for (let i = 0; i < unique.length; i += batchSize) {
+    const batch = unique.slice(i, i + batchSize);
     const fields = batch.map((id, index) =>
       "m" + index + ": Media(idMal: " + Number(id) + ", type: ANIME) { id title { romaji english native } description(asHtml: false) coverImage { extraLarge large } bannerImage averageScore seasonYear genres duration }"
     ).join("\n");
-    const response = await fetch(ANILIST_API, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ query: "query { " + fields + " }" })
-    });
-    if (!response.ok) throw new Error("AniList MAL mapping HTTP " + response.status);
-    const json = await response.json();
-    if (json.errors?.length) throw new Error(json.errors.map(x => x.message).join("; "));
-    for (const media of Object.values(json.data || {})) {
-      if (media?.id) found.set(media.idMal || 0, media);
-    }
+    const json = await anilistPost(
+      { query: "query { " + fields + " }" },
+      "AniList MAL mapping batch " + (Math.floor(i / batchSize) + 1)
+    );
+
     for (let j = 0; j < batch.length; j++) {
       const media = json.data?.["m" + j];
       if (media?.id) found.set(batch[j], media);
     }
-    if (i + 20 < unique.length) await new Promise(resolve => setTimeout(resolve, 500));
+    console.log("AniList MAL mapping:", Math.min(i + batch.length, unique.length) + "/" + unique.length);
   }
   return found;
 }

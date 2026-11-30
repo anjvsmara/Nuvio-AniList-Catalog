@@ -34,6 +34,10 @@ The workflows have separate concurrency groups and publish only their own catalo
 - Airing Now titles without a matching aired schedule in the latest 365 days remain in the catalog at the bottom, preserving their original relative order.
 
 
+### Airing Now schedule cache
+
+- Airing Now keeps a separate `data/airing-cache.json` containing the latest known aired episode per AniList ID. On the first run or after a long gap it checks up to 365 days; on regular runs within 30 days it checks only the recent 30-day window and merges newer schedules with the cached latest episode. This keeps the six-hour ordering fresh while avoiding repeated scans of old schedule history. Temporary API failures stop the build and do not advance the cache checkpoint.
+
 ### Mapping cache
 
 The weekly builder stores MAL-to-AniList media matches and AniList-to-Kitsu IDs in

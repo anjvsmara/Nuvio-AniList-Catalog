@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 
-// Warm-cache verification: no behavior change.\nconst FILE = "catalog/series/currently-airing.json";
+// Persistent cache for latest aired episode timestamps.
+const FILE = "catalog/series/currently-airing.json";
 const CACHE_FILE = "data/airing-cache.json";
 const API = "https://graphql.anilist.co";
 const PAGE_SIZE = 50;

@@ -16,6 +16,21 @@
       "imdbRating": "6.9"
     },
     {
+      "id": "kitsu:50208",
+      "type": "series",
+      "name": "HOTEL INHUMANS Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199426-0nBgTV9BrcJn.jpg",
+      "posterShape": "poster",
+      "description": "The second season of <i>Hotel Inhumans</i>.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "runtime": "23 min",
+      "imdbRating": "6.1"
+    },
+    {
       "id": "kitsu:49437",
       "type": "series",
       "name": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
@@ -29,6 +44,20 @@
       ],
       "runtime": "24 min",
       "imdbRating": "6.9"
+    },
+    {
+      "id": "kitsu:51011",
+      "type": "series",
+      "name": "Full Clearing Another World under a Goddess with Zero Believers",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx205896-ElrV8oVAsuax.jpg",
+      "posterShape": "poster",
+      "description": "RPG player Makoto Takatsuki is hurled into another world with awful skills and stats. But he soon meets a goddess named Noah, who asks him to become her 1st believer in return for blessings.<br>\n<br>\n(Source: J-Novel Club)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Adventure",
+        "Fantasy"
+      ],
+      "imdbRating": "6.5"
     },
     {
       "id": "kitsu:51020",
@@ -46,20 +75,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "6.7"
-    },
-    {
-      "id": "kitsu:51011",
-      "type": "series",
-      "name": "Full Clearing Another World under a Goddess with Zero Believers",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx205896-ElrV8oVAsuax.jpg",
-      "posterShape": "poster",
-      "description": "RPG player Makoto Takatsuki is hurled into another world with awful skills and stats. But he soon meets a goddess named Noah, who asks him to become her 1st believer in return for blessings.<br>\n<br>\n(Source: J-Novel Club)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Adventure",
-        "Fantasy"
-      ],
-      "imdbRating": "6.5"
     },
     {
       "id": "kitsu:50497",
@@ -91,7 +106,23 @@
         "Sci-Fi"
       ],
       "runtime": "25 min",
-      "imdbRating": "6.2"
+      "imdbRating": "6.1"
+    },
+    {
+      "id": "kitsu:50996",
+      "type": "series",
+      "name": "Magical Sisters LuluttoLilly Part 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209032-R0gP5IFdk7Vd.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/209032-hpYi0dlKkagd.jpg",
+      "description": "<i>The second half of Mahou no Shimai LuluttoLilly.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Mahou Shoujo",
+        "Music"
+      ],
+      "runtime": "23 min",
+      "imdbRating": "6.3"
     },
     {
       "id": "kitsu:51021",
@@ -127,6 +158,36 @@
       ],
       "runtime": "24 min",
       "imdbRating": "6.9"
+    },
+    {
+      "id": "kitsu:2182",
+      "type": "series",
+      "name": "Sazae-san",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/2406-ROqXxejQ5bH9.jpg",
+      "description": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
+      "releaseInfo": "1969",
+      "genres": [
+        "Comedy",
+        "Slice of Life"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "5.6"
+    },
+    {
+      "id": "kitsu:50822",
+      "type": "series",
+      "name": "Ace of the Diamond act II -Second Season-",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213658-D3BPJaqawLxS.png",
+      "posterShape": "poster",
+      "description": "Sequel to <i>Diamond no Ace act II: Second Season</i>.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Sports"
+      ],
+      "runtime": "23 min",
+      "imdbRating": "8.2"
     },
     {
       "id": "kitsu:49883",
@@ -173,7 +234,20 @@
         "Sports"
       ],
       "runtime": "24 min",
-      "imdbRating": "8.1"
+      "imdbRating": "8.2"
+    },
+    {
+      "id": "kitsu:50571",
+      "type": "series",
+      "name": "Onegai AiPri",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
+      "posterShape": "poster",
+      "description": "The latest entry in the <i>Pretty Series</i> franchise and a new chapter in the <i>AiPri</i> series.\n<br><br>\n<i>Note: Relations are provisional and will be updated when more info is announced.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Music"
+      ],
+      "imdbRating": "5.8"
     },
     {
       "id": "kitsu:50362",
@@ -260,6 +334,22 @@
       "imdbRating": "5.8"
     },
     {
+      "id": "kitsu:50711",
+      "type": "series",
+      "name": "VERTEX FORCE",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209562-kQQbTKDuql9p.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/209562-dvyIvOOVgDNp.jpg",
+      "description": "Akira lives a peaceful life with his older sister Haruka and his mother, who runs a cafe. The family however harbors a secret — Haruka has inherited a power from her father called \"Engine,\" and she hides that power from others. Akira on the other hand has not inherited his father's power, and he has an inferiority complex about it. Amidst this, strange events start happening around the world.\n<br><br>\n(Source: Anime News Network)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Mecha"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "5.5"
+    },
+    {
       "id": "kitsu:50024",
       "type": "series",
       "name": "Black Clover Season 2",
@@ -311,6 +401,22 @@
       "imdbRating": "6.7"
     },
     {
+      "id": "kitsu:50992",
+      "type": "series",
+      "name": "KERORO☆",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx216557-b72dAqbVEDO7.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/216557-FdbwnWM2oskW.jpg",
+      "description": "Sergeant Keroro comes to conquer Earth, only to get captured and stuck living with the Hinata family!<br>\n<br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Sci-Fi"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "5.9"
+    },
+    {
       "id": "kitsu:48960",
       "type": "series",
       "name": "Tokyo Revengers: War of the Three Titans Arc",
@@ -343,6 +449,22 @@
       "imdbRating": "6.9"
     },
     {
+      "id": "kitsu:50471",
+      "type": "series",
+      "name": "Firefly Wedding",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx205909-DM0fAzNQulod.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/205909-hGeuFYrdhf9S.jpg",
+      "description": "On the surface, Satoko has it all—she’s beautiful, the daughter of a nobleman, and at a prime age for marriage. Unfortunately, she is also quite ill and only has a short time left to live. Before she can secure a marriage that will redeem her worth in her family’s eyes, she finds herself the target of the mysterious assassin Shinpei, and her plans are put in jeopardy. In order to save herself, she makes a desperate proposal—of marriage! When it comes to love, however, Shinpei takes “until death do we part” seriously.<br>\n<br>\n(Source: VIZ Media)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "runtime": "23 min",
+      "imdbRating": "7.6"
+    },
+    {
       "id": "kitsu:51018",
       "type": "series",
       "name": "TOUGEN ANKI: Nikko Kegon Falls Arc",
@@ -358,22 +480,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "7.3"
-    },
-    {
-      "id": "kitsu:50471",
-      "type": "series",
-      "name": "Firefly Wedding",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx205909-DM0fAzNQulod.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/205909-hGeuFYrdhf9S.jpg",
-      "description": "On the surface, Satoko has it all—she’s beautiful, the daughter of a nobleman, and at a prime age for marriage. Unfortunately, she is also quite ill and only has a short time left to live. Before she can secure a marriage that will redeem her worth in her family’s eyes, she finds herself the target of the mysterious assassin Shinpei, and her plans are put in jeopardy. In order to save herself, she makes a desperate proposal—of marriage! When it comes to love, however, Shinpei takes “until death do we part” seriously.<br>\n<br>\n(Source: VIZ Media)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Drama",
-        "Romance"
-      ],
-      "runtime": "23 min",
-      "imdbRating": "7.6"
     },
     {
       "id": "kitsu:50021",
@@ -406,6 +512,22 @@
       ],
       "runtime": "23 min",
       "imdbRating": "6.7"
+    },
+    {
+      "id": "kitsu:47546",
+      "type": "series",
+      "name": "BEYBLADE X",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx165159-aCFC9Sng7t4M.png",
+      "posterShape": "poster",
+      "description": "Bird Kazami, aiming to become a pro Blader, meets former champion Ekusu Kurosu, also known as 'Kamen X', and forms a team so that they can aim for the \"top\" of the X Tower. But what awaits them is a spectacular battle that no one has ever seen before. The yet unseen 'X'. The super accelerated (Xtreme) Beyblade runs through a new era!\n<br><br>\n(Source: Official website)",
+      "releaseInfo": "2023",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sports"
+      ],
+      "runtime": "22 min",
+      "imdbRating": "6.5"
     },
     {
       "id": "kitsu:46859",
@@ -456,6 +578,20 @@
       "imdbRating": "6.8"
     },
     {
+      "id": "kitsu:50217",
+      "type": "series",
+      "name": "TETSURYO! Meet With Tetsudou Musume",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199594-moYKzlfIH03U.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/199594-iw8KRAiBp3sO.jpg",
+      "description": "Misaki has often felt the urge to break free from everyday life and set out on a journey somewhere far away. Even though she doesn’t yet know what she wants to become, she longs to find something she can truly be passionate about.<br><br>\nAt the start of a new chapter on a lively campus, she meets the members of the Railway Travel Research Club—known as the “Tetsuryo Club.” As her world unfolds along the railway lines, Misaki’s heart begins to race with excitement!<br><br>\nAs TETSUDOU MUSUME celebrates its 20th anniversary, the Tetsuryo Club sets off on a journey through the world where the Railway Girls work, in search of moments of wonder.\n<br><br>\n(Source: Pony Canyon Anime)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Slice of Life"
+      ],
+      "imdbRating": "6.0"
+    },
+    {
       "id": "kitsu:50827",
       "type": "series",
       "name": "The Ramparts of Ice Season 2",
@@ -472,6 +608,20 @@
       ],
       "runtime": "25 min",
       "imdbRating": "8.2"
+    },
+    {
+      "id": "kitsu:49934",
+      "type": "series",
+      "name": "Girls und Panzer: Motto Love Love Sakusen desu!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx188034-oRwVKBMezOOk.jpg",
+      "posterShape": "poster",
+      "description": "A deep dive into the untold daily lives and the inter-school interactions of the Ooarai Girls' team and the other students (along with the colorful characters that surround them) who are wholeheartedly dedicated to the way of the tank!<br><br>\n\n(Source: Official Website, translated)<br><br>\n\n<i>Note: The series had a four-part theatrical pre-screening in Japan starting in December 2025. Regular TV broadcast began in October 2026.<br><br>\n• Part 1 releasing theatrically on December 26, 2025.<br>\n• Part 2 releasing theatrically on January 30, 2026.<br>\n• Part 3 releasing theatrically on March 6, 2026.<br>\n• Part 4 releasing theatrically on April 10, 2026.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.5"
     },
     {
       "id": "kitsu:50987",
@@ -504,6 +654,38 @@
         "Fantasy"
       ],
       "imdbRating": "7.0"
+    },
+    {
+      "id": "kitsu:50991",
+      "type": "series",
+      "name": "Dandivine",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213068-aFSedkY5bQ4m.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/213068-EQba2gbIKAy5.jpg",
+      "description": "The story takes place 20 years after the robot Dandivine defeated the mysterious Aposdoll. The world is now in peace. However, toy manufacturer Kasuga, who relied on its toys of merchandise of Dandivine, has fallen into decline. Thus, Kasuga's president Genjuro Shijima prayed for Dandivine's revival, and the Aposdoll suddenly returned. High school student Gekiha Shijima gets an invitation from his uncle Yusaku Kuroiwa, the former main pilot of Dandivine, to pilot the giant robot himself.\n<br><br>\n(Source: Anime News Network)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Mecha"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "5.0"
+    },
+    {
+      "id": "kitsu:51007",
+      "type": "series",
+      "name": "The Prince of Tennis II U-17 WORLD CUP: Final Member Selection Match",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199068-2afNaytl50Ko.png",
+      "posterShape": "poster",
+      "description": "Old rivalries reignite as Team Japan players face off to earn spots in the lineup for the World Cup final.\n<br><br>\n(Source: Crunchyroll News)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Sports"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "5.8"
     },
     {
       "id": "kitsu:49008",
@@ -576,6 +758,20 @@
       "imdbRating": "7.0"
     },
     {
+      "id": "kitsu:50986",
+      "type": "series",
+      "name": "DARK MACHINE THE ANIMATION",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx179876-Wg62CAzp5WQ1.jpg",
+      "posterShape": "poster",
+      "description": "Following his grandfather’s will to “seek out the Senki,” the protagonist Kairi visits Golden Valley, a special Dark Machine economic zone. There, he meets a mysterious girl named Rudra. Dragged into becoming a Dark Machine player by Rudra, Kairi’s talent gradually blossoms over the course of many intense battles.\n<br><br>\n(Source: Fuji Creative)\n<br><br>\n<i>Note: Part of the \"DARK MACHINE\" Web3 cross-media project where the story of the Game and its anime adaptation intertwine.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Mecha",
+        "Sci-Fi"
+      ],
+      "imdbRating": "5.2"
+    },
+    {
       "id": "kitsu:50562",
       "type": "series",
       "name": "Red River",
@@ -627,6 +823,21 @@
       "imdbRating": "5.7"
     },
     {
+      "id": "kitsu:50966",
+      "type": "series",
+      "name": "Chitose Is in the Ramune Bottle 2nd Cour",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx198727-BL0JTpg0G8tq.jpg",
+      "posterShape": "poster",
+      "description": "The second part of <i>Chitose-kun wa Ramune Bin no Naka</i>.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.8"
+    },
+    {
       "id": "kitsu:50261",
       "type": "series",
       "name": "Super Psychic Policeman Chojo",
@@ -643,19 +854,20 @@
       "imdbRating": "6.5"
     },
     {
-      "id": "kitsu:50966",
+      "id": "kitsu:50964",
       "type": "series",
-      "name": "Chitose Is in the Ramune Bottle 2nd Cour",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx198727-BL0JTpg0G8tq.jpg",
+      "name": "Battle Spirits [Re] Zekkai No Ku",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx187990-tNyQPmr9TkYi.png",
       "posterShape": "poster",
-      "description": "The second part of <i>Chitose-kun wa Ramune Bin no Naka</i>.",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/187990-iDUZ4BGtmEct.jpg",
+      "description": "Keio 3, Hinomoto, Eito. As the Bakumatsu throws Japan into turmoil, young Kuu Bashin dreams of becoming stronger through Standard Battle Spirits. His world changes when he encounters Ajara Zetsu, a wandering samurai and formidable Eternal Battler pursued by anti-shogunate forces. As the worlds of Standard and Eternal Battle collide, Kuu is pulled into Zetsu’s journey—and sets history in motion.<br><br>\n(Source: Crunchyroll)",
       "releaseInfo": "2026",
       "genres": [
-        "Comedy",
-        "Romance"
+        "Action",
+        "Fantasy"
       ],
       "runtime": "24 min",
-      "imdbRating": "7.8"
+      "imdbRating": "5.1"
     },
     {
       "id": "kitsu:51012",

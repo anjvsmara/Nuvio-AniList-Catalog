@@ -1,6 +1,6 @@
 {
   "id": "com.anjvsmara.nuvio.anilist",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "name": "AniList Anime Catalog",
   "description": "AniList discovery catalogs with seasonal TV lists and top-rated series and movies; metadata is resolved by Nuvio's configured metadata addons.",
   "types": [

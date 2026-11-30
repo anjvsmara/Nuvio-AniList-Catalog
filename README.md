@@ -19,7 +19,7 @@ This addon exposes catalog resources only; it does not provide metadata or episo
 ## Update schedule
 
 - **Airing Now:** every 6 hours (04:00, 10:00, 16:00, 22:00 WIB). Its workflow only sorts and publishes `catalog/series/currently-airing.json`; it does not rebuild the other catalogs.
-- **Seasonal + Top Rated:** weekly, Sunday at 04:00 WIB. Its workflow rebuilds and publishes only the six seasonal and Top Rated catalog files.
+- **Seasonal + Top Rated:** weekly, Sunday at 05:00 WIB. Its workflow rebuilds and publishes only the six seasonal and Top Rated catalog files.
 
 The workflows have separate concurrency groups and publish only their own catalog files.
 

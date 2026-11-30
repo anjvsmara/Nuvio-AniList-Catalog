@@ -1,7 +1,7 @@
 const REPO = "anjvsmara/Nuvio-AniList-Catalog";
 const CACHE_SECONDS = 6 * 60 * 60;
 const MANIFEST_CACHE_SECONDS = 60;
-const CACHE_VERSION = "v4";
+const CACHE_VERSION = "v5";
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Access-Control-Allow-Origin": "*",

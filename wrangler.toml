@@ -11,3 +11,11 @@ crons = ["17 * * * *"]
 
 [previews.vars]
 CATALOG_BRANCH = "testing"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+persist = true

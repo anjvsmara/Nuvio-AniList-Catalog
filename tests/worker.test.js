@@ -73,6 +73,8 @@ test("Airing watchdog uses GitHub API to dispatch main when stale", async () => 
   assert.equal(calls[1].options.method, "POST");
   assert.deepEqual(JSON.parse(calls[1].options.body), { ref: "main" });
   assert.equal(calls[0].options.headers.Authorization, "Bearer test-secret");
+  assert.equal(calls[0].options.headers["User-Agent"], "Nuvio-Airing-Watchdog/1.0 (+https://github.com/anjvsmara/Nuvio-AniList-Catalog)");
+  assert.equal(calls[1].options.headers["User-Agent"], calls[0].options.headers["User-Agent"]);
 });
 
 test("Airing watchdog never dispatches if GitHub API reports an active run", async () => {

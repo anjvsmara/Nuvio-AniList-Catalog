@@ -93,6 +93,22 @@ test("Airing watchdog reports missing token without making a request", async () 
   assert.equal(calls, 0);
 });
 
+test("scheduled handler awaits watchdog and records a completion result", async () => {
+  const originalError = console.error;
+  const messages = [];
+  console.error = (...args) => messages.push(args.join(" "));
+  try {
+    await worker.scheduled(
+      { cron: "17 * * * *", scheduledTime: Date.parse("2026-12-02T21:17:00Z") },
+      {},
+      {}
+    );
+    assert.ok(messages.some(message => message.includes("GITHUB_TOKEN secret is not configured")));
+  } finally {
+    console.error = originalError;
+  }
+});
+
 test("OPTIONS responds with CORS headers without reading upstream", async () => {
   const response = await worker.fetch(new Request("https://catalogs.example/manifest.json", { method: "OPTIONS" }), {});
   assert.equal(response.status, 204);

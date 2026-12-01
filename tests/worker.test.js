@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { resolveCatalogPath } from "../worker/index.js";
+import worker, { getAiringWatchdogDecision, resolveCatalogPath, runAiringWatchdog } from "../worker/index.js";
 
 test("only exposes the manifest and known catalog JSON routes", () => {
   assert.equal(resolveCatalogPath("/"), "manifest.json");
@@ -10,6 +10,87 @@ test("only exposes the manifest and known catalog JSON routes", () => {
   assert.equal(resolveCatalogPath("/catalog/series/../../data/airing-cache.json"), null);
   assert.equal(resolveCatalogPath("/data/airing-cache.json"), null);
   assert.equal(resolveCatalogPath("/favicon.ico"), null);
+});
+
+test("Airing watchdog skips when a run is queued or in progress", () => {
+  const result = getAiringWatchdogDecision([{ status: "in_progress" }]);
+  assert.deepEqual(result, { action: "skip", reason: "workflow_active" });
+});
+
+test("Airing watchdog dispatches when there is no successful run", () => {
+  assert.equal(getAiringWatchdogDecision([], Date.now()).action, "dispatch");
+});
+
+test("Airing watchdog dispatches when the last success is at least four hours old", () => {
+  const now = Date.parse("2026-12-02T12:00:00Z");
+  const result = getAiringWatchdogDecision([{
+    status: "completed",
+    conclusion: "success",
+    updated_at: "2026-12-02T08:00:00Z"
+  }], now);
+  assert.equal(result.action, "dispatch");
+  assert.equal(result.reason, "stale_success");
+});
+
+test("Airing watchdog skips while the latest manual dispatch is within cooldown", () => {
+  const now = Date.parse("2026-12-02T12:00:00Z");
+  const result = getAiringWatchdogDecision([
+    { status: "completed", conclusion: "success", updated_at: "2026-12-02T07:00:00Z" },
+    { event: "workflow_dispatch", status: "completed", created_at: "2026-12-02T11:30:00Z" }
+  ], now);
+  assert.equal(result.action, "skip");
+  assert.equal(result.reason, "dispatch_cooldown");
+});
+
+test("Airing watchdog skips when the last successful run is fresh", () => {
+  const now = Date.parse("2026-12-02T12:00:00Z");
+  const result = getAiringWatchdogDecision([{
+    status: "completed",
+    conclusion: "success",
+    updated_at: "2026-12-02T09:00:01Z"
+  }], now);
+  assert.equal(result.action, "skip");
+  assert.equal(result.reason, "fresh");
+});
+
+test("Airing watchdog uses GitHub API to dispatch main when stale", async () => {
+  const calls = [];
+  const now = Date.parse("2026-12-02T12:00:00Z");
+  const fetchMock = async (url, options = {}) => {
+    calls.push({ url: String(url), options });
+    if (options.method === "POST") return new Response(null, { status: 204 });
+    return new Response(JSON.stringify({ workflow_runs: [{
+      status: "completed",
+      conclusion: "success",
+      updated_at: "2026-12-02T07:00:00Z"
+    }] }), { status: 200 });
+  };
+  const result = await runAiringWatchdog({ GITHUB_TOKEN: "test-secret" }, fetchMock, now);
+  assert.deepEqual(result, { action: "dispatched", reason: "stale_success" });
+  assert.equal(calls.length, 2);
+  assert.ok(calls[0].url.includes("/actions/workflows/update-airing.yml/runs?branch=main"));
+  assert.ok(calls[1].url.endsWith("/actions/workflows/update-airing.yml/dispatches"));
+  assert.equal(calls[1].options.method, "POST");
+  assert.deepEqual(JSON.parse(calls[1].options.body), { ref: "main" });
+  assert.equal(calls[0].options.headers.Authorization, "Bearer test-secret");
+});
+
+test("Airing watchdog never dispatches if GitHub API reports an active run", async () => {
+  let calls = 0;
+  const fetchMock = async () => {
+    calls++;
+    return new Response(JSON.stringify({ workflow_runs: [{ status: "queued" }] }), { status: 200 });
+  };
+  const result = await runAiringWatchdog({ GITHUB_TOKEN: "test-secret" }, fetchMock);
+  assert.equal(result.reason, "workflow_active");
+  assert.equal(calls, 1);
+});
+
+test("Airing watchdog reports missing token without making a request", async () => {
+  let calls = 0;
+  const result = await runAiringWatchdog({}, async () => { calls++; });
+  assert.deepEqual(result, { action: "error", reason: "missing_token" });
+  assert.equal(calls, 0);
 });
 
 test("OPTIONS responds with CORS headers without reading upstream", async () => {

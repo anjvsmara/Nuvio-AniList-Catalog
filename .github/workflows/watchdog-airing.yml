@@ -1,0 +1,56 @@
+name: Airing Now watchdog
+
+on:
+  schedule:
+    # Backup check once an hour, offset from the top of the hour.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: airing-now-watchdog-main
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check Airing Now workflow health
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          runs="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/update-airing.yml/runs?branch=main&per_page=30")"
+
+          active_count="$(jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length' <<< "$runs")"
+          if [ "$active_count" -gt 0 ]; then
+            echo "Airing Now workflow is already queued or running; no recovery dispatch needed."
+            exit 0
+          fi
+
+          last_success="$(jq -r '[.workflow_runs[] | select(.status == "completed" and .conclusion == "success")] | sort_by(.updated_at) | last | .updated_at // empty' <<< "$runs")"
+
+          if [ -z "$last_success" ]; then
+            age_seconds=999999
+            echo "No successful Airing Now run found on main."
+          else
+            last_success_epoch="$(date -u -d "$last_success" +%s)"
+            now_epoch="$(date -u +%s)"
+            age_seconds=$((now_epoch - last_success_epoch))
+            echo "Last successful Airing Now run: $last_success (age: ${age_seconds}s)"
+          fi
+
+          # Normal refresh runs every 3 hours. Allow 1 extra hour for GitHub schedule delays.
+          if [ "$age_seconds" -ge 14400 ]; then
+            echo "Airing Now is stale. Dispatching the normal workflow on main."
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/workflows/update-airing.yml/dispatches" -f ref=main
+            echo "Recovery dispatch accepted by GitHub."
+          else
+            echo "Airing Now is still within the 4-hour freshness window."
+          fi

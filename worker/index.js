@@ -70,8 +70,22 @@ export async function runAiringWatchdog(env, fetchImpl = fetch, now = Date.now()
   }
 
   if (!runsResponse.ok) {
-    console.error("Airing watchdog GitHub runs API returned HTTP", runsResponse.status);
-    return { action: "error", reason: "runs_api_error", status: runsResponse.status };
+    let errorBody = "";
+    try {
+      errorBody = (await runsResponse.text()).slice(0, 500);
+    } catch {
+      errorBody = "Could not read GitHub error response body.";
+    }
+    const diagnostics = {
+      status: runsResponse.status,
+      acceptedPermissions: runsResponse.headers.get("x-accepted-github-permissions"),
+      rateLimitRemaining: runsResponse.headers.get("x-ratelimit-remaining"),
+      rateLimitReset: runsResponse.headers.get("x-ratelimit-reset"),
+      requestId: runsResponse.headers.get("x-github-request-id"),
+      body: errorBody
+    };
+    console.error("Airing watchdog GitHub runs API request failed:", diagnostics);
+    return { action: "error", reason: "runs_api_error", ...diagnostics };
   }
 
   let payload;

@@ -1,57 +1,179 @@
-# Nuvio AniList Catalog
+# ✨ AniList Anime Catalog for Nuvio
 
-Catalog-only Nuvio addon for anime discovery. AniList selects and sorts anime; Kitsu mappings provide compatible kitsu: IDs.
+<p align="center">
+  <strong>Dynamic anime discovery, powered by AniList and delivered through Cloudflare Workers.</strong>
+  <br />
+  A lightweight, catalog-only addon for <a href="https://github.com/anjvsmara/Nuvio-AniList-Catalog">Nuvio</a>.
+</p>
 
-## Catalog order
+<p align="center">
+  <img alt="Catalog version" src="https://img.shields.io/badge/catalog-v0.7.1-7c3aed?style=for-the-badge" />
+  <img alt="Data source" src="https://img.shields.io/badge/data-AniList%20%2B%20Kitsu-2563eb?style=for-the-badge" />
+  <img alt="Delivery" src="https://img.shields.io/badge/delivery-Cloudflare%20Workers-f97316?style=for-the-badge" />
+  <img alt="License" src="https://img.shields.io/badge/status-personal%20project-64748b?style=for-the-badge" />
+</p>
 
-1. **Airing Now** — dynamically discovers non-adult TV anime with AniList status RELEASING, resolves Kitsu IDs, removes titles that are no longer releasing, applies the manual exclusion list, and sorts by each title's latest episode that has actually aired.
-2. **Fall 2026** — new seasonal TV anime, ordered by MAL members/popularity.
-3. **Summer 2026** — new seasonal TV anime, ordered by MAL members/popularity.
-4. **Spring 2026** — new seasonal TV anime, ordered by MAL members/popularity.
-5. **Winter 2026** — new seasonal TV anime, ordered by MAL members/popularity.
-6. **Top Rated (Series)** — TV anime, score above 70 and popularity above 5,000; ordered by popularity.
-7. **Top Rated (Movies)** — anime movies, score above 65 and popularity above 2,500; ordered by popularity.
+---
 
-Seasonal lists use the Jikan Edge mirror and are mapped through AniList before Kitsu IDs are assigned. Continuing TV shows are intentionally excluded from seasonal lists.
+## 🎬 What is this?
 
-This addon exposes catalog resources only; it does not provide metadata or episodes. Nuvio's configured metadata addons must resolve kitsu: IDs. Playback depends on a separate stream provider.
+AniList Anime Catalog adds curated anime discovery lists to Nuvio. AniList is used to discover, score, and schedule titles; Kitsu IDs are used in catalog entries so compatible Nuvio metadata addons can resolve them.
 
-## Airing Now behavior
+**This project provides catalogs only.** It does not provide metadata, episode listings, or video streams. Those are handled by your separately configured Nuvio metadata addons and stream providers.
 
-- AniList is queried every 6 hours for the complete paginated list of non-adult TV anime with status RELEASING.
-- Every discovered AniList ID is resolved to a Kitsu ID. Successful mappings are cached for 180 days; confirmed missing mappings are cached for 14 days.
-- Titles no longer returned as RELEASING automatically leave Airing Now on the next successful run.
-- The manual exclusion list in data/airing-exclude.json removes Conan (210), Doraemon (5443), Crayon Shin-chan (856), Chibi Maruko-chan (4445), Ninjala the Animation (45575), Sore Ike! Anpanman (1766), Nintama Rantarou (1078), and Sirotan (51013).
-- The latest actually-aired episode is used for sorting. Future episodes are never used. Titles without a schedule in the 365-day lookup window remain at the bottom in AniList popularity order.
-- data/airing-cache.json stores schedule history and AniList-to-Kitsu mappings. Existing version-1 schedule cache is migrated in memory to version 2.
-- API/network errors, invalid JSON/GraphQL payloads, incomplete pagination, unexpectedly low Kitsu mapping coverage, duplicate IDs, or empty results stop the build. The workflow does not commit a partial catalog or advance the successful-check checkpoint.
-- Unit tests validate ID parsing, metadata conversion, source filtering, exclusions, duplicate protection, and stable schedule sorting.
+## 📚 Catalog lineup
 
-## Cloudflare Worker delivery
+The manifest exposes these catalogs in this order:
 
-The `catalogs` Worker serves only `manifest.json` and catalog JSON files from this repository. It does not modify or rebuild catalog data.
+| # | Catalog | Content |
+|---:|---|---|
+| 1 | **Airing Now** | Currently releasing TV anime, dynamically refreshed and ordered by the latest episode that has actually aired |
+| 2 | **Fall 2026** | Seasonal TV anime |
+| 3 | **Summer 2026** | Seasonal TV anime |
+| 4 | **Spring 2026** | Seasonal TV anime |
+| 5 | **Winter 2026** | Seasonal TV anime |
+| 6 | **Top Rated (Series)** | Highly rated TV anime, ranked by popularity |
+| 7 | **Top Rated (Movies)** | Highly rated anime movies, ranked by popularity |
 
-- Production Worker reads the `main` branch.
-- Worker Preview reads the `testing` branch.
-- Manifest responses use a 60-second HTTP/edge cache; catalog JSON responses use a six-hour cache (`max-age=21600`).
-- Only the manifest and paths under `catalog/series/` or `catalog/movie/` are exposed. Cache and source data files are not public routes.
-- The Worker returns an error rather than caching an invalid JSON response or a failed upstream request.
-- The Cloudflare build check is `npm run worker:check`; do not use `npm run build` as the Worker build command because that command rebuilds the full static catalogs and calls the external anime APIs.
+Seasonal catalogs use the Jikan Edge mirror as a source and are mapped through AniList before Kitsu IDs are assigned. Continuing TV shows are intentionally excluded from seasonal lists.
 
-The Nuvio install URL after production deployment will be `https://catalogs.anjvsmara.workers.dev/manifest.json`. The Preview URL is separate and must be used only for testing.
+## ⚡ Airing Now: dynamic by design
 
-## Update schedule
+Airing Now is built from AniList's paginated list of **non-adult TV anime with status `RELEASING`**.
 
-- **Airing Now:** dynamically discovers and refreshes the complete RELEASING list every 6 hours (04:00, 10:00, 16:00, 22:00 WIB) on `main`; the `testing` branch can be refreshed by push or manual dispatch. It publishes only catalog/series/currently-airing.json and data/airing-cache.json.
-- **Seasonal + Top Rated:** weekly, Sunday at 05:00 WIB. Its workflow rebuilds and publishes only the six seasonal and Top Rated catalog files.
-- The Airing Now workflow supports manual dispatch on the testing branch. Scheduled runs remain on the repository's default branch (main).
+- Discovers the currently releasing titles automatically.
+- Resolves AniList IDs to Kitsu IDs for Nuvio compatibility.
+- Removes titles that are no longer returned as `RELEASING` on the next successful build.
+- Sorts by the most recent episode whose scheduled airing time has passed; future episodes are not used for ranking.
+- Uses a manual exclusion list for long-running titles that should not appear in this catalog.
+- Keeps schedule history and mapping data in `data/airing-cache.json`.
+- Validates API responses, pagination, mapping coverage, duplicate IDs, and output before publishing. A failed or incomplete build must not publish a partial catalog.
 
-Both workflows share one publish concurrency group, so their commits cannot race each other. Each workflow stages only its own catalog/cache files.
+### Manual exclusions
 
-## Install
+The following Kitsu IDs are intentionally excluded:
 
-Existing GitHub Raw URL: https://raw.githubusercontent.com/anjvsmara/Nuvio-AniList-Catalog/main/manifest.json
+| Title | Kitsu ID |
+|---|---:|
+| Detective Conan | `210` |
+| Doraemon | `5443` |
+| Crayon Shin-chan | `856` |
+| Chibi Maruko-chan | `4445` |
+| Ninjala the Animation | `45575` |
+| Sore Ike! Anpanman | `1766` |
+| Nintama Rantarou | `1078` |
+| Sirotan | `51013` |
+| Sazae-san | `2182` |
+| BEYBLADE X | `47546` |
 
-## Mapping cache
+Edit `data/airing-exclude.json` to maintain this list.
 
-The weekly builder stores MAL-to-AniList media matches and AniList-to-Kitsu IDs in data/mapping-cache.json. Existing successful matches are reused between builds; new IDs are looked up and added automatically. Positive entries are refreshed after 180 days, while negative results expire after 14 days. Only confirmed missing mappings are cached as negative. Transient API failures stop the build rather than publishing partial catalogs.
+## 🔄 Automation & refresh schedule
+
+GitHub Actions builds the catalog files and commits only the outputs/cache owned by each workflow.
+
+| Workflow | Schedule (WIB) | Responsibility |
+|---|---|---|
+| **Update Airing Now catalog** | Every 3 hours: 01:00, 04:00, 07:00, 10:00, 13:00, 16:00, 19:00, 22:00 | Rebuilds Airing Now and updates its schedule/mapping cache |
+| **Airing Now watchdog** | Hourly, at minute 17 | Checks the latest successful Airing Now run; dispatches a recovery run on `main` if no success has occurred for 4 hours |
+| **Update Seasonal and Top Rated catalogs** | Sunday, 05:00 | Rebuilds the four seasonal catalogs and both Top Rated catalogs |
+| **Validate catalog Worker and project tests** | On relevant pushes or manual dispatch | Runs tests and validates the Worker/Wrangler configuration without deploying |
+
+> **Scheduling note:** GitHub scheduled workflows are best-effort and may be delayed. The watchdog is a recovery mechanism that uses GitHub Actions as well; it improves resilience but is not an independent external scheduler. A watchdog check does not rebuild the catalog when the latest successful run is still within the 4-hour freshness window.
+
+### Safe publishing
+
+- Airing Now publishes only `catalog/series/currently-airing.json` and `data/airing-cache.json`.
+- The weekly builder publishes only the four seasonal files, `catalog/series/top-rated.json`, `catalog/movie/top-rated-movies.json`, and `data/mapping-cache.json`.
+- Both build workflows share a branch-specific concurrency group to avoid competing commits.
+- If generated files have not changed, no catalog commit is created.
+
+## 🧠 Mapping and cache data
+
+| File | Purpose |
+|---|---|
+| `data/airing-cache.json` | Airing Now schedule history and AniList-to-Kitsu mapping cache |
+| `data/mapping-cache.json` | Mapping cache used by the seasonal and Top Rated builder |
+| `data/airing-exclude.json` | Explicit Kitsu IDs excluded from Airing Now |
+
+Successful mappings are cached for 180 days; confirmed missing mappings are cached for 14 days. Transient API failures are treated as errors, not as confirmed missing mappings.
+
+## ☁️ Cloudflare Worker delivery
+
+The `catalogs` Worker serves the manifest and catalog JSON from this repository. **It does not build or modify catalog data.**
+
+| Setting | Production | Preview |
+|---|---|---|
+| Source branch | `main` | `testing` |
+| Manifest | [Open manifest](https://catalogs.anjvsmara.workers.dev/manifest.json) | [Preview manifest](https://raw.githubusercontent.com/anjvsmara/Nuvio-AniList-Catalog/testing/manifest.json) |
+
+**Production endpoints**
+- Manifest: [`/manifest.json`](https://catalogs.anjvsmara.workers.dev/manifest.json)
+- Airing Now: [`/catalog/series/currently-airing.json`](https://catalogs.anjvsmara.workers.dev/catalog/series/currently-airing.json)
+
+The Worker exposes only `manifest.json` and paths under `catalog/series/` or `catalog/movie/`. Internal cache and source data files are not public routes. It rejects failed upstream responses and invalid JSON rather than caching them.
+
+### Cache behavior
+
+- Manifest HTTP/edge cache: 60 seconds.
+- Catalog internal Worker cache: 10 minutes.
+- Catalog responses instruct clients to revalidate rather than relying on a long-lived browser cache.
+- Nuvio may maintain its own local cache, separate from the Worker cache. If an updated catalog does not appear in the app, refresh the addon/catalog or clear the relevant Nuvio cache.
+
+## 🧰 Project structure
+
+```text
+.
+├── .github/workflows/   # Build, watchdog, and validation automation
+├── catalog/             # Generated catalog JSON served to Nuvio
+│   ├── movie/
+│   └── series/
+├── data/                # Persistent mapping, schedule, and exclusion data
+├── scripts/             # Catalog generation scripts
+├── tests/               # Automated tests
+├── worker/              # Cloudflare Worker request handler
+├── manifest.json        # Nuvio addon manifest
+├── package.json         # Node scripts and Wrangler dependency
+└── wrangler.toml        # Cloudflare Worker configuration
+```
+
+Generated catalog files and cache JSON are intentional repository data, not disposable build leftovers.
+
+## 🧪 Development & validation
+
+Requirements: Node.js 22 and npm.
+
+```bash
+npm install
+npm test
+npm run worker:check
+```
+
+Useful commands:
+
+| Command | Purpose |
+|---|---|
+| `npm test` | Run the project test suite |
+| `npm run worker:check` | Check Worker JavaScript syntax and run tests |
+| `npm run build` | Rebuild seasonal and Top Rated catalogs |
+| `npm run preview` | Start Wrangler preview |
+| `npm run deploy` | Deploy the Worker |
+
+The GitHub Worker validation workflow also runs `npx wrangler deploy --dry-run`. It validates the deployment bundle but does not deploy it.
+
+## 📲 Install in Nuvio
+
+Use the production manifest URL:
+
+```text
+https://catalogs.anjvsmara.workers.dev/manifest.json
+```
+
+After adding the addon, Nuvio should display the seven catalogs listed above. Metadata resolution and playback require separately configured addons/providers.
+
+---
+
+<p align="center">
+  <strong>Built for anime discovery in Nuvio.</strong><br />
+  <sub>Catalog data • Automated builds • Cloudflare delivery</sub>
+</p>

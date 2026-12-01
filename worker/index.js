@@ -1,4 +1,7 @@
 const REPO = "anjvsmara/Nuvio-AniList-Catalog";
+const AIRING_WORKFLOW = "update-airing.yml";
+const AIRING_FRESHNESS_MS = 4 * 60 * 60 * 1000;
+const DISPATCH_COOLDOWN_MS = 60 * 60 * 1000;
 const CACHE_SECONDS = 10 * 60;
 const MANIFEST_CACHE_SECONDS = 60;
 const CACHE_VERSION = "v11";
@@ -18,6 +21,101 @@ export function resolveCatalogPath(pathname) {
   return null;
 }
 
+export function getAiringWatchdogDecision(runs, now = Date.now()) {
+  const workflowRuns = Array.isArray(runs) ? runs : [];
+  if (workflowRuns.some(run => run.status === "queued" || run.status === "in_progress")) {
+    return { action: "skip", reason: "workflow_active" };
+  }
+
+  const lastSuccess = workflowRuns
+    .filter(run => run.status === "completed" && run.conclusion === "success" && run.updated_at)
+    .sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))[0];
+
+  const lastDispatch = workflowRuns
+    .filter(run => run.event === "workflow_dispatch" && run.created_at)
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0];
+
+  if (lastDispatch && now - Date.parse(lastDispatch.created_at) < DISPATCH_COOLDOWN_MS) {
+    return { action: "skip", reason: "dispatch_cooldown", lastSuccess: lastSuccess?.updated_at || null };
+  }
+
+  const lastSuccessTime = lastSuccess ? Date.parse(lastSuccess.updated_at) : 0;
+  if (!lastSuccess || !Number.isFinite(lastSuccessTime) || now - lastSuccessTime >= AIRING_FRESHNESS_MS) {
+    return { action: "dispatch", reason: lastSuccess ? "stale_success" : "no_success", lastSuccess: lastSuccess?.updated_at || null };
+  }
+
+  return { action: "skip", reason: "fresh", lastSuccess: lastSuccess.updated_at };
+}
+
+export async function runAiringWatchdog(env, fetchImpl = fetch, now = Date.now()) {
+  if (!env.GITHUB_TOKEN) {
+    console.error("Airing watchdog skipped: GITHUB_TOKEN secret is not configured.");
+    return { action: "error", reason: "missing_token" };
+  }
+
+  const headers = {
+    Accept: "application/vnd.github+json",
+    Authorization: "Bearer " + env.GITHUB_TOKEN,
+    "X-GitHub-Api-Version": "2022-11-28"
+  };
+  const runsUrl = "https://api.github.com/repos/" + REPO +
+    "/actions/workflows/" + AIRING_WORKFLOW + "/runs?branch=main&per_page=30";
+
+  let runsResponse;
+  try {
+    runsResponse = await fetchImpl(runsUrl, { headers });
+  } catch (error) {
+    console.error("Airing watchdog could not read GitHub Actions runs:", error);
+    return { action: "error", reason: "runs_request_failed" };
+  }
+
+  if (!runsResponse.ok) {
+    console.error("Airing watchdog GitHub runs API returned HTTP", runsResponse.status);
+    return { action: "error", reason: "runs_api_error", status: runsResponse.status };
+  }
+
+  let payload;
+  try {
+    payload = await runsResponse.json();
+  } catch {
+    console.error("Airing watchdog received invalid JSON from GitHub.");
+    return { action: "error", reason: "invalid_runs_json" };
+  }
+
+  if (!Array.isArray(payload.workflow_runs)) {
+    console.error("Airing watchdog response did not contain workflow_runs.");
+    return { action: "error", reason: "invalid_runs_payload" };
+  }
+
+  const decision = getAiringWatchdogDecision(payload.workflow_runs, now);
+  if (decision.action !== "dispatch") {
+    console.log("Airing watchdog:", decision.reason, decision.lastSuccess || "");
+    return decision;
+  }
+
+  const dispatchUrl = "https://api.github.com/repos/" + REPO +
+    "/actions/workflows/" + AIRING_WORKFLOW + "/dispatches";
+  let dispatchResponse;
+  try {
+    dispatchResponse = await fetchImpl(dispatchUrl, {
+      method: "POST",
+      headers: { ...headers, "Content-Type": "application/json" },
+      body: JSON.stringify({ ref: "main" })
+    });
+  } catch (error) {
+    console.error("Airing watchdog dispatch request failed:", error);
+    return { action: "error", reason: "dispatch_request_failed" };
+  }
+
+  if (dispatchResponse.status !== 204) {
+    console.error("Airing watchdog dispatch API returned HTTP", dispatchResponse.status);
+    return { action: "error", reason: "dispatch_api_error", status: dispatchResponse.status };
+  }
+
+  console.log("Airing watchdog dispatched update-airing.yml on main:", decision.reason);
+  return { action: "dispatched", reason: decision.reason };
+}
+
 function jsonError(status, message) {
   return new Response(JSON.stringify({ error: message }), {
     status,
@@ -29,6 +127,10 @@ function jsonError(status, message) {
 }
 
 export default {
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(runAiringWatchdog(env));
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url);
 
@@ -94,7 +196,6 @@ export default {
     headers.set("X-Catalog-Source-Branch", branch);
     headers.set("X-Catalog-Cache", "MISS");
 
-    // Store catalogs with a ten-minute internal TTL, but tell clients to revalidate.
     const storedHeaders = new Headers(headers);
     storedHeaders.set("Cache-Control", "public, max-age=" + cacheSeconds + ", s-maxage=" + cacheSeconds);
     await cache.put(cacheKey, new Response(body, { status: 200, headers: storedHeaders }));

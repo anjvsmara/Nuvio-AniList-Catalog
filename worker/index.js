@@ -127,8 +127,26 @@ function jsonError(status, message) {
 }
 
 export default {
-  async scheduled(controller, env, ctx) {
-    ctx.waitUntil(runAiringWatchdog(env));
+  async scheduled(controller, env) {
+    const startedAt = Date.now();
+    const scheduledAt = controller?.scheduledTime
+      ? new Date(controller.scheduledTime).toISOString()
+      : "unknown";
+    console.log("Airing watchdog cron started:", {
+      cron: controller?.cron || "unknown",
+      scheduledAt
+    });
+
+    try {
+      const result = await runAiringWatchdog(env);
+      console.log("Airing watchdog cron finished:", {
+        ...result,
+        durationMs: Date.now() - startedAt
+      });
+    } catch (error) {
+      console.error("Airing watchdog cron crashed:", error);
+      throw error;
+    }
   },
 
   async fetch(request, env) {

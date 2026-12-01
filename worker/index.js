@@ -56,7 +56,8 @@ export async function runAiringWatchdog(env, fetchImpl = fetch, now = Date.now()
   const headers = {
     Accept: "application/vnd.github+json",
     Authorization: "Bearer " + env.GITHUB_TOKEN,
-    "X-GitHub-Api-Version": "2022-11-28"
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "Nuvio-Airing-Watchdog/1.0 (+https://github.com/anjvsmara/Nuvio-AniList-Catalog)"
   };
   const runsUrl = "https://api.github.com/repos/" + REPO +
     "/actions/workflows/" + AIRING_WORKFLOW + "/runs?branch=main&per_page=30";

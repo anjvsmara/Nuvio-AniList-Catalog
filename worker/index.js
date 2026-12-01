@@ -1,13 +1,13 @@
 const REPO = "anjvsmara/Nuvio-AniList-Catalog";
-const CACHE_SECONDS = 60 * 60;
+const CACHE_SECONDS = 10 * 60;
 const MANIFEST_CACHE_SECONDS = 60;
-const CACHE_VERSION = "v10";
+const CACHE_VERSION = "v11";
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
-  "Cache-Control": "public, max-age=3600, s-maxage=3600"
+  "Cache-Control": "public, max-age=600, s-maxage=600"
 };
 
 export function resolveCatalogPath(pathname) {
@@ -94,7 +94,7 @@ export default {
     headers.set("X-Catalog-Source-Branch", branch);
     headers.set("X-Catalog-Cache", "MISS");
 
-    // Store catalogs with a one-hour internal TTL, but tell clients to revalidate.
+    // Store catalogs with a ten-minute internal TTL, but tell clients to revalidate.
     const storedHeaders = new Headers(headers);
     storedHeaders.set("Cache-Control", "public, max-age=" + cacheSeconds + ", s-maxage=" + cacheSeconds);
     await cache.put(cacheKey, new Response(body, { status: 200, headers: storedHeaders }));

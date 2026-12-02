@@ -7,7 +7,7 @@ workers_dev = true
 CATALOG_BRANCH = "main"
 
 [triggers]
-crons = ["17 * * * *"]
+crons = ["*/15 * * * *"]
 
 [previews.vars]
 CATALOG_BRANCH = "testing"

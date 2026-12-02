@@ -21,12 +21,12 @@ test("Airing watchdog dispatches when there is no successful run", () => {
   assert.equal(getAiringWatchdogDecision([], Date.now()).action, "dispatch");
 });
 
-test("Airing watchdog dispatches when the last success is at least four hours old", () => {
+test("Airing watchdog dispatches when the last success is at least three hours old", () => {
   const now = Date.parse("2026-12-02T12:00:00Z");
   const result = getAiringWatchdogDecision([{
     status: "completed",
     conclusion: "success",
-    updated_at: "2026-12-02T08:00:00Z"
+    updated_at: "2026-12-02T09:00:00Z"
   }], now);
   assert.equal(result.action, "dispatch");
   assert.equal(result.reason, "stale_success");
@@ -101,7 +101,7 @@ test("scheduled handler awaits watchdog and records a completion result", async 
   console.error = (...args) => messages.push(args.join(" "));
   try {
     await worker.scheduled(
-      { cron: "17 * * * *", scheduledTime: Date.parse("2026-12-02T21:17:00Z") },
+      { cron: "*/15 * * * *", scheduledTime: Date.parse("2026-12-02T21:15:00Z") },
       {},
       {}
     );

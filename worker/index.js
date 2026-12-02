@@ -1,6 +1,6 @@
 const REPO = "anjvsmara/Nuvio-AniList-Catalog";
 const AIRING_WORKFLOW = "update-airing.yml";
-const AIRING_FRESHNESS_MS = 4 * 60 * 60 * 1000;
+const AIRING_FRESHNESS_MS = 3 * 60 * 60 * 1000;
 const DISPATCH_COOLDOWN_MS = 60 * 60 * 1000;
 const CACHE_SECONDS = 10 * 60;
 const MANIFEST_CACHE_SECONDS = 60;

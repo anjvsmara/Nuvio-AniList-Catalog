@@ -75,11 +75,11 @@ GitHub Actions builds the catalog files and commits only the outputs/cache owned
 | Workflow | Schedule (WIB) | Responsibility |
 |---|---|---|
 | **Update Airing Now catalog** | Every 3 hours: 01:00, 04:00, 07:00, 10:00, 13:00, 16:00, 19:00, 22:00 | Rebuilds Airing Now and updates its schedule/mapping cache |
-| **Airing Now watchdog** | Hourly, at minute 17 | Checks the latest successful Airing Now run; dispatches a recovery run on `main` if no success has occurred for 4 hours |
+| **Airing Now watchdog** | Every 15 minutes (00, 15, 30, 45) | Checks the latest successful Airing Now run; dispatches a recovery run on `main` if no success has occurred for 3 hours |
 | **Update Seasonal and Top Rated catalogs** | Sunday, 05:00 | Rebuilds the four seasonal catalogs and both Top Rated catalogs |
 | **Validate catalog Worker and project tests** | On relevant pushes or manual dispatch | Runs tests and validates the Worker/Wrangler configuration without deploying |
 
-> **Scheduling note:** GitHub scheduled workflows are best-effort and may be delayed. The watchdog is a recovery mechanism that uses GitHub Actions as well; it improves resilience but is not an independent external scheduler. A watchdog check does not rebuild the catalog when the latest successful run is still within the 4-hour freshness window.
+> **Scheduling note:** GitHub scheduled workflows are best-effort and may be delayed. Cloudflare Cron provides an external watchdog scheduler; it dispatches the GitHub Actions build when needed, while the native GitHub schedule remains enabled. A watchdog check does not rebuild the catalog when the latest successful run is still within the 3-hour freshness window.
 
 ### Safe publishing
 

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   getKitsuId, getAniListId, catalogItem, validateReleasingMedia,
-  validateFinalCatalog, sortByLatestAired
+  validateFinalCatalog, sortByLatestAired, validateMappingCoverage
 } from "../scripts/build-airing.js";
 
 test("parses Kitsu IDs including optional season suffixes", () => {
@@ -67,4 +67,18 @@ test("sorts by latest aired timestamp and keeps original order for ties/missing 
   ]);
   const sorted = sortByLatestAired(rows, schedules);
   assert.deepEqual(sorted.map(x => x.aniListId), [2, 3, 1, 4]);
+});
+
+test("mapping coverage counts mapped exclusions but still rejects low coverage and empty output", () => {
+  const media = Array.from({ length: 10 }, (_, i) => ({ id: i + 1 }));
+  const kitsu = new Map(media.map(m => [m.id, String(m.id)]));
+  const excluded = new Set(["1", "2", "3", "4", "5", "6"]);
+  const included = media.filter(m => kitsu.has(m.id) && !excluded.has(kitsu.get(m.id)));
+  assert.equal(included.length, 4);
+  assert.doesNotThrow(() => validateMappingCoverage(media, kitsu, included));
+  const partial = new Map(media.slice(0, 4).map(m => [m.id, String(m.id)]));
+  assert.throws(() => validateMappingCoverage(media, partial, media.slice(0, 4)), /4\/10/);
+  assert.throws(() => validateMappingCoverage(media, kitsu, []), /No eligible/);
+  const boundary = new Map(media.slice(0, 5).map(m => [m.id, String(m.id)]));
+  assert.doesNotThrow(() => validateMappingCoverage(media, boundary, media.slice(0, 5)));
 });

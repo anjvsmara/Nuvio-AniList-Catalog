@@ -224,6 +224,13 @@ async function latestSchedules(ids, now, cache) {
   }
   return { latest, read };
 }
+export function validateMappingCoverage(media, kitsu, included) {
+  if (!included.length) throw new Error("No eligible Kitsu-mapped RELEASING anime; refusing publish");
+  if (media.length >= 10 && kitsu.size < Math.ceil(media.length * 0.5)) {
+    throw new Error("Kitsu mapping coverage unexpectedly low (" + kitsu.size + "/" + media.length + "); refusing publish");
+  }
+}
+
 export async function main() {
   const excluded = await readExclusions(), now = Math.floor(Date.now() / 1000), cache = await readCache();
   console.log("Airing cache", Object.keys(cache.byAniListId).length, "schedule entries;", Object.keys(cache.kitsuByAniListId).length, "mapping entries");
@@ -233,10 +240,7 @@ export async function main() {
   const unmapped = media.filter(m => !kitsu.has(m.id));
   const included = media.filter(m => kitsu.has(m.id) && !excluded.has(kitsu.get(m.id)));
   const excludedItems = media.filter(m => kitsu.has(m.id) && excluded.has(kitsu.get(m.id)));
-  if (!included.length) throw new Error("No eligible Kitsu-mapped RELEASING anime; refusing publish");
-  if (media.length >= 10 && included.length < Math.ceil(media.length * 0.5)) {
-    throw new Error("Kitsu mapping coverage unexpectedly low (" + included.length + "/" + media.length + "); refusing publish");
-  }
+  validateMappingCoverage(media, kitsu, included);
   const scheduleResult = await latestSchedules(included.map(m => m.id), now, cache);
   const rows = included.map(m => ({ aniListId: m.id, item: catalogItem(m, kitsu.get(m.id)) }));
   const sorted = sortByLatestAired(rows, scheduleResult.latest).map(x => x.item);

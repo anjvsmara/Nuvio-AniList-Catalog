@@ -41,7 +41,7 @@ test("GET reads the configured branch and applies the short manifest cache", asy
     assert.equal(response.headers.get("Cache-Control"), "public, max-age=60, s-maxage=60");
     assert.equal(response.headers.get("X-Catalog-Source-Branch"), "testing");
     assert.equal(response.headers.get("X-Catalog-Cache"), "MISS");
-    assert.match(requestedUrl, /Nuvio-AniList-Catalog\/testing\/manifest\.json\?catalog-cache-version=v6$/);
+    assert.match(requestedUrl, /Nuvio-AniList-Catalog\/testing\/manifest\.json\?catalog-cache-version=v7$/);
     assert.deepEqual(await response.json(), { id: "test-addon" });
   } finally {
     globalThis.fetch = oldFetch;
@@ -49,7 +49,7 @@ test("GET reads the configured branch and applies the short manifest cache", asy
   }
 });
 
-test("cached responses are served without a second upstream request", async () => {
+test("catalog cache stays within a branch and clients revalidate", async () => {
   const oldFetch = globalThis.fetch;
   const oldCaches = globalThis.caches;
   const stored = new Map();
@@ -60,18 +60,36 @@ test("cached responses are served without a second upstream request", async () =
     }
   };
   let calls = 0;
-  globalThis.fetch = async () => {
+  globalThis.fetch = async url => {
     calls++;
-    return new Response(JSON.stringify({ metas: [] }), { status: 200 });
+    const branch = String(url).includes("/testing/") ? "testing" : "main";
+    return new Response(JSON.stringify({ metas: [{ id: branch }] }), { status: 200 });
   };
 
   try {
     const request = new Request("https://catalogs.example/catalog/series/currently-airing.json");
-    await worker.fetch(request, { CATALOG_BRANCH: "testing" });
+    const first = await worker.fetch(request, { CATALOG_BRANCH: "testing" });
+    assert.equal(first.headers.get("Cache-Control"), "no-cache, must-revalidate");
+    assert.equal(first.headers.get("X-Catalog-Cache"), "MISS");
     const second = await worker.fetch(request, { CATALOG_BRANCH: "testing" });
     assert.equal(calls, 1);
     assert.equal(second.headers.get("X-Catalog-Cache"), "HIT");
-    assert.deepEqual(await second.json(), { metas: [] });
+    assert.equal(second.headers.get("Cache-Control"), "no-cache, must-revalidate");
+    assert.deepEqual(await second.json(), { metas: [{ id: "testing" }] });
+    const main = await worker.fetch(request, { CATALOG_BRANCH: "main" });
+    assert.equal(calls, 2);
+    assert.equal(main.headers.get("X-Catalog-Source-Branch"), "main");
+    assert.equal(main.headers.get("X-Catalog-Cache"), "MISS");
+    assert.deepEqual(await main.json(), { metas: [{ id: "main" }] });
+    assert.equal(stored.size, 2);
+    for (const value of stored.values()) {
+      assert.equal(value.headers.get("Cache-Control"), "public, max-age=600, s-maxage=600");
+    }
+    const head = await worker.fetch(new Request(request.url, { method: "HEAD" }), { CATALOG_BRANCH: "testing" });
+    assert.equal(head.headers.get("X-Catalog-Cache"), "HIT");
+    assert.equal(head.headers.get("Cache-Control"), "no-cache, must-revalidate");
+    assert.equal(await head.text(), "");
+    assert.equal(calls, 2);
   } finally {
     globalThis.fetch = oldFetch;
     globalThis.caches = oldCaches;

@@ -1,13 +1,13 @@
 const REPO = "anjvsmara/Nuvio-AniList-Catalog";
-const CACHE_SECONDS = 6 * 60 * 60;
+const CACHE_SECONDS = 10 * 60;
 const MANIFEST_CACHE_SECONDS = 60;
-const CACHE_VERSION = "v6";
+const CACHE_VERSION = "v7";
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
-  "Cache-Control": "public, max-age=21600, s-maxage=21600"
+  "Cache-Control": "public, max-age=600, s-maxage=600"
 };
 
 export function resolveCatalogPath(pathname) {
@@ -50,12 +50,13 @@ export default {
     const isManifest = filePath === "manifest.json";
     const cacheSeconds = isManifest ? MANIFEST_CACHE_SECONDS : CACHE_SECONDS;
     // Bump this version to bypass old Worker response-cache entries.
-    const cacheKey = new Request(url.origin + url.pathname + "?cache-version=" + CACHE_VERSION, { method: "GET" });
+    const cacheKey = new Request(url.origin + url.pathname + "?branch=" + branch + "&cache-version=" + CACHE_VERSION, { method: "GET" });
     const cache = caches.default;
     const cached = await cache.match(cacheKey);
     if (cached) {
       const headers = new Headers(cached.headers);
       headers.set("X-Catalog-Cache", "HIT");
+      if (!isManifest) headers.set("Cache-Control", "no-cache, must-revalidate");
       return new Response(request.method === "HEAD" ? null : cached.body, {
         status: cached.status,
         headers
@@ -89,12 +90,16 @@ export default {
     }
 
     const headers = new Headers(JSON_HEADERS);
-    headers.set("Cache-Control", "public, max-age=" + cacheSeconds + ", s-maxage=" + cacheSeconds);
+    headers.set("Cache-Control", isManifest
+      ? "public, max-age=" + cacheSeconds + ", s-maxage=" + cacheSeconds
+      : "no-cache, must-revalidate");
     headers.set("X-Catalog-Source-Branch", branch);
     headers.set("X-Catalog-Cache", "MISS");
     const response = new Response(body, { status: 200, headers });
 
-    await cache.put(cacheKey, response.clone());
+    const storedHeaders = new Headers(headers);
+    storedHeaders.set("Cache-Control", "public, max-age=" + cacheSeconds + ", s-maxage=" + cacheSeconds);
+    await cache.put(cacheKey, new Response(body, { status: 200, headers: storedHeaders }));
     if (request.method === "HEAD") {
       return new Response(null, { status: 200, headers });
     }

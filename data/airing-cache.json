@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "lastSuccessfulCheckAt": 1796422856,
+  "lastSuccessfulCheckAt": 1796434237,
   "byAniListId": {
     "21": {
       "episode": 1180,
@@ -235,8 +235,8 @@
       "airingAt": 1796309760
     },
     "216557": {
-      "episode": 9,
-      "airingAt": 1795825800
+      "episode": 10,
+      "airingAt": 1796430600
     }
   },
   "kitsuByAniListId": {

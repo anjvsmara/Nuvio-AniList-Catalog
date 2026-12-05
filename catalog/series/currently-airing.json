@@ -1,6 +1,39 @@
 {
   "metas": [
     {
+      "id": "kitsu:51015",
+      "type": "series",
+      "name": "The Seven Knights of the Marronnier Kingdom",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx212799-n7WDdic7IL1z.png",
+      "posterShape": "poster",
+      "description": "At the heart of a continent of eight kingdoms lies the Marronnier Kingdom. Its general, Baribara, has seven sons, each with a unique gift and serving as a knight commander. Bound by a single noble cause of heroically rescuing a princess someday, the brothers set out as goodwill ambassadors to the seven neighboring kingdoms. What encounters, trials, and destinies await them in these unknown lands?\n<br><br>\n(Source: Amazon Prime Video)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Romance"
+      ],
+      "runtime": "25 min",
+      "imdbRating": "7.0"
+    },
+    {
+      "id": "kitsu:50336",
+      "type": "series",
+      "name": "The Vermilion Mask",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195571-fvj7u5GI7BRT.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/195571-UkdB06UpyL8k.jpg",
+      "description": "\"The Mask” gives power to anyone who wears it.<br><br>\n\nAt times, that means endless possibility, or unimaginable tragedy…<br><br>\n\nPeru, pupil of the legendary mask maker Gaston Roux, becomes controlled by the “Mask of the Warrior God,” and unintentionally kills his friends, and even his own master.\n<br><br>\nIn order to prevent this type of tragedy from reoccurring, Peru swears to destroy all of Gaston’s masks that are spread around the world. Confronting the sins that he has committed, he embarks on his voyage. Meeting new friends, then confronting powerful foes. The boy continues on. Until the day he can atone for his sins against his master.\n<br><br>\n(Source: The Vermillion Mask English Site)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Drama",
+        "Supernatural"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.7"
+    },
+    {
       "id": "kitsu:50992",
       "type": "series",
       "name": "KERORO☆",
@@ -14,7 +47,7 @@
         "Sci-Fi"
       ],
       "runtime": "24 min",
-      "imdbRating": "5.9"
+      "imdbRating": "6.0"
     },
     {
       "id": "kitsu:48960",
@@ -869,39 +902,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "8.8"
-    },
-    {
-      "id": "kitsu:51015",
-      "type": "series",
-      "name": "The Seven Knights of the Marronnier Kingdom",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx212799-n7WDdic7IL1z.png",
-      "posterShape": "poster",
-      "description": "At the heart of a continent of eight kingdoms lies the Marronnier Kingdom. Its general, Baribara, has seven sons, each with a unique gift and serving as a knight commander. Bound by a single noble cause of heroically rescuing a princess someday, the brothers set out as goodwill ambassadors to the seven neighboring kingdoms. What encounters, trials, and destinies await them in these unknown lands?\n<br><br>\n(Source: Amazon Prime Video)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Drama",
-        "Fantasy",
-        "Romance"
-      ],
-      "runtime": "25 min",
-      "imdbRating": "7.0"
-    },
-    {
-      "id": "kitsu:50336",
-      "type": "series",
-      "name": "The Vermilion Mask",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195571-fvj7u5GI7BRT.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/195571-UkdB06UpyL8k.jpg",
-      "description": "\"The Mask” gives power to anyone who wears it.<br><br>\n\nAt times, that means endless possibility, or unimaginable tragedy…<br><br>\n\nPeru, pupil of the legendary mask maker Gaston Roux, becomes controlled by the “Mask of the Warrior God,” and unintentionally kills his friends, and even his own master.\n<br><br>\nIn order to prevent this type of tragedy from reoccurring, Peru swears to destroy all of Gaston’s masks that are spread around the world. Confronting the sins that he has committed, he embarks on his voyage. Meeting new friends, then confronting powerful foes. The boy continues on. Until the day he can atone for his sins against his master.\n<br><br>\n(Source: The Vermillion Mask English Site)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Action",
-        "Drama",
-        "Supernatural"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "6.7"
     },
     {
       "id": "kitsu:49877",

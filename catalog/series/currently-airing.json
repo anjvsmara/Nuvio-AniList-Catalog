@@ -1,6 +1,67 @@
 {
   "metas": [
     {
+      "id": "kitsu:50822",
+      "type": "series",
+      "name": "Ace of the Diamond act II -Second Season-",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213658-D3BPJaqawLxS.png",
+      "posterShape": "poster",
+      "description": "Sequel to <i>Diamond no Ace act II: Second Season</i>.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Sports"
+      ],
+      "runtime": "23 min",
+      "imdbRating": "8.3"
+    },
+    {
+      "id": "kitsu:49883",
+      "type": "series",
+      "name": "Aoashi Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx191788-XC6F24LdX6a4.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/191788-tyhsHpXeF26X.jpg",
+      "description": "Aoi Ashito’s game has now earned him a spot on the A team, but he is quickly overwhelmed by his harsh new reality. Surrounded by elite players like Kuribayashi and Akutsu, practices are just as merciless as the matches. In this U-18 Premier League of powerhouse talent, Ashito must evolve or be crushed, if he’s ever to be acknowledged.\n<br><br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Sports"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "8.2"
+    },
+    {
+      "id": "kitsu:50823",
+      "type": "series",
+      "name": "Mission: Yozakura Family Season 2 Part 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213657-ORNXVEBCjXaz.jpg",
+      "posterShape": "poster",
+      "description": "The second cour of the second season of <i>Yozakura-san Chi no Daisakusen</i>.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Romance"
+      ],
+      "imdbRating": "7.3"
+    },
+    {
+      "id": "kitsu:49752",
+      "type": "series",
+      "name": "Blue Box Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx189123-0secXELIhkIW.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/189123-aGJ7pIDUo2Xs.jpg",
+      "description": "The second season of <i>Ao no Hako</i>.<br><br>\n\nAs Taiki and Chinatsu navigate their evolving feelings, a fractured friendship from the past and fierce competition cloud the road to nationals.<br><br>\n\n(Source: Netflix, edited)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Romance",
+        "Slice of Life",
+        "Sports"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "8.2"
+    },
+    {
       "id": "kitsu:50571",
       "type": "series",
       "name": "Onegai AiPri",
@@ -856,67 +917,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "6.9"
-    },
-    {
-      "id": "kitsu:50822",
-      "type": "series",
-      "name": "Ace of the Diamond act II -Second Season-",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213658-D3BPJaqawLxS.png",
-      "posterShape": "poster",
-      "description": "Sequel to <i>Diamond no Ace act II: Second Season</i>.",
-      "releaseInfo": "2026",
-      "genres": [
-        "Sports"
-      ],
-      "runtime": "23 min",
-      "imdbRating": "8.3"
-    },
-    {
-      "id": "kitsu:49883",
-      "type": "series",
-      "name": "Aoashi Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx191788-XC6F24LdX6a4.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/191788-tyhsHpXeF26X.jpg",
-      "description": "Aoi Ashito’s game has now earned him a spot on the A team, but he is quickly overwhelmed by his harsh new reality. Surrounded by elite players like Kuribayashi and Akutsu, practices are just as merciless as the matches. In this U-18 Premier League of powerhouse talent, Ashito must evolve or be crushed, if he’s ever to be acknowledged.\n<br><br>\n(Source: Crunchyroll)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Sports"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "8.2"
-    },
-    {
-      "id": "kitsu:50823",
-      "type": "series",
-      "name": "Mission: Yozakura Family Season 2 Part 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213657-ORNXVEBCjXaz.jpg",
-      "posterShape": "poster",
-      "description": "The second cour of the second season of <i>Yozakura-san Chi no Daisakusen</i>.",
-      "releaseInfo": "2026",
-      "genres": [
-        "Action",
-        "Comedy",
-        "Romance"
-      ],
-      "imdbRating": "7.3"
-    },
-    {
-      "id": "kitsu:49752",
-      "type": "series",
-      "name": "Blue Box Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx189123-0secXELIhkIW.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/189123-aGJ7pIDUo2Xs.jpg",
-      "description": "The second season of <i>Ao no Hako</i>.<br><br>\n\nAs Taiki and Chinatsu navigate their evolving feelings, a fractured friendship from the past and fierce competition cloud the road to nationals.<br><br>\n\n(Source: Netflix, edited)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Romance",
-        "Slice of Life",
-        "Sports"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "8.2"
     },
     {
       "id": "kitsu:50392",

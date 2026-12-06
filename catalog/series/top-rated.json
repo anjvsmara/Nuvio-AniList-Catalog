@@ -349,24 +349,6 @@
       "imdbRating": "8.4"
     },
     {
-      "id": "kitsu:8640",
-      "type": "series",
-      "name": "Assassination Classroom",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20755-dWrhs569YGUO.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20755-D4ipww9U8YkC.jpg",
-      "description": "Tucked in the mountains near the elite Kunugigaoka Middle School lies a small derelict building that houses the delinquents and dropouts of Class 3-E. Looked down upon by their peers, the students in this class appear to have little hope in advancing their academic careers. That is, until the national government tasks them with eliminating the greatest threat to their planet: their new teacher.\n<br><br>\nHaving already destroyed the moon, the octopus-like professor—dubbed \"Koro-sensei\"—has now threatened to destroy the Earth by March of the following year. In light of their mission, the students have found that killing him is easier said than done. Not only can Koro-sensei move at speeds of up to Mach 20, but he can also resist almost every earthly weapon. Ironically, he also proves to be one of the best teachers Class 3-E has ever had. Training the class to excel in both their studies as students and skills as assassins, Koro-sensei is confident that his students' ingenuity and indomitable will could return them to the main campus.\n<br><br>\nThrough trial and error, Nagisa Shiota, as well as the other students of Class 3-E, must figure out Koro-sensei's weaknesses—and fast, for the very fate of the world depends upon it.\n<br><br>\n(Source: MAL Rewrite)",
-      "releaseInfo": "2015",
-      "genres": [
-        "Action",
-        "Comedy",
-        "Drama",
-        "Supernatural"
-      ],
-      "runtime": "23 min",
-      "imdbRating": "7.9"
-    },
-    {
       "id": "kitsu:11209",
       "type": "series",
       "name": "Re:ZERO -Starting Life in Another World-",
@@ -386,6 +368,24 @@
       ],
       "runtime": "25 min",
       "imdbRating": "8.1"
+    },
+    {
+      "id": "kitsu:8640",
+      "type": "series",
+      "name": "Assassination Classroom",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20755-dWrhs569YGUO.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20755-D4ipww9U8YkC.jpg",
+      "description": "Tucked in the mountains near the elite Kunugigaoka Middle School lies a small derelict building that houses the delinquents and dropouts of Class 3-E. Looked down upon by their peers, the students in this class appear to have little hope in advancing their academic careers. That is, until the national government tasks them with eliminating the greatest threat to their planet: their new teacher.\n<br><br>\nHaving already destroyed the moon, the octopus-like professor—dubbed \"Koro-sensei\"—has now threatened to destroy the Earth by March of the following year. In light of their mission, the students have found that killing him is easier said than done. Not only can Koro-sensei move at speeds of up to Mach 20, but he can also resist almost every earthly weapon. Ironically, he also proves to be one of the best teachers Class 3-E has ever had. Training the class to excel in both their studies as students and skills as assassins, Koro-sensei is confident that his students' ingenuity and indomitable will could return them to the main campus.\n<br><br>\nThrough trial and error, Nagisa Shiota, as well as the other students of Class 3-E, must figure out Koro-sensei's weaknesses—and fast, for the very fate of the world depends upon it.\n<br><br>\n(Source: MAL Rewrite)",
+      "releaseInfo": "2015",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Drama",
+        "Supernatural"
+      ],
+      "runtime": "23 min",
+      "imdbRating": "7.9"
     },
     {
       "id": "kitsu:8403",
@@ -753,6 +753,23 @@
       "imdbRating": "7.8"
     },
     {
+      "id": "kitsu:244",
+      "type": "series",
+      "name": "Bleach",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx269-d2GmRkJbMopq.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg",
+      "description": "Ichigo Kurosaki is a rather normal high school student apart from the fact he has the ability to see ghosts. This ability never impacted his life in a major way until the day he encounters the Shinigami Kuchiki Rukia, who saves him and his family's lives from a Hollow, a corrupt spirit that devours human souls. \n<br><br>\nWounded during the fight against the Hollow, Rukia chooses the only option available to defeat the monster and passes her Shinigami powers to Ichigo. Now forced to act as a substitute until Rukia recovers, Ichigo hunts down the Hollows that plague his town. \n\n\n",
+      "releaseInfo": "2004",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Supernatural"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.9"
+    },
+    {
       "id": "kitsu:8699",
       "type": "series",
       "name": "The Seven Deadly Sins",
@@ -771,23 +788,6 @@
       ],
       "runtime": "25 min",
       "imdbRating": "7.2"
-    },
-    {
-      "id": "kitsu:244",
-      "type": "series",
-      "name": "Bleach",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx269-d2GmRkJbMopq.png",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg",
-      "description": "Ichigo Kurosaki is a rather normal high school student apart from the fact he has the ability to see ghosts. This ability never impacted his life in a major way until the day he encounters the Shinigami Kuchiki Rukia, who saves him and his family's lives from a Hollow, a corrupt spirit that devours human souls. \n<br><br>\nWounded during the fight against the Hollow, Rukia chooses the only option available to defeat the monster and passes her Shinigami powers to Ichigo. Now forced to act as a substitute until Rukia recovers, Ichigo hunts down the Hollows that plague his town. \n\n\n",
-      "releaseInfo": "2004",
-      "genres": [
-        "Action",
-        "Adventure",
-        "Supernatural"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "7.9"
     },
     {
       "id": "kitsu:10941",
@@ -827,6 +827,23 @@
       "imdbRating": "8.5"
     },
     {
+      "id": "kitsu:45857",
+      "type": "series",
+      "name": "JUJUTSU KAISEN Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx145064-hSNRJM03pvv1.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/145064-esDtAY2He7sk.jpg",
+      "description": "The past comes to light when second-year students Satoru Gojou and Suguru Getou are tasked with escorting young Riko Amanai to Master Tengen. But when a non-sorcerer user tries to kill them, their mission to protect the Star Plasma Vessel threatens to turn them into bitter enemies and cement their destinies—one as the world’s strongest sorcerer, and the other its most twisted curse user!<br>\n<br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2023",
+      "genres": [
+        "Action",
+        "Drama",
+        "Supernatural"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "8.6"
+    },
+    {
       "id": "kitsu:8147",
       "type": "series",
       "name": "Parasyte -the maxim-",
@@ -844,23 +861,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "8.1"
-    },
-    {
-      "id": "kitsu:45857",
-      "type": "series",
-      "name": "JUJUTSU KAISEN Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx145064-hSNRJM03pvv1.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/145064-esDtAY2He7sk.jpg",
-      "description": "The past comes to light when second-year students Satoru Gojou and Suguru Getou are tasked with escorting young Riko Amanai to Master Tengen. But when a non-sorcerer user tries to kill them, their mission to protect the Star Plasma Vessel threatens to turn them into bitter enemies and cement their destinies—one as the world’s strongest sorcerer, and the other its most twisted curse user!<br>\n<br>\n(Source: Crunchyroll)",
-      "releaseInfo": "2023",
-      "genres": [
-        "Action",
-        "Drama",
-        "Supernatural"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "8.6"
     },
     {
       "id": "kitsu:21",

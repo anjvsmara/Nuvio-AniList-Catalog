@@ -330,6 +330,23 @@
       "imdbRating": "7.3"
     },
     {
+      "id": "kitsu:49839",
+      "type": "series",
+      "name": "Agents of the Four Seasons: Dance of Spring",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx190143-IqqbkMAF0GOo.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/190143-0Ffw9Tb9Sjdo.jpg",
+      "description": "When the Agent of Spring, Hinagiku Kayo, is abducted, spring itself vanishes—plunging the world into unending winter. Refusing to give up, her devoted guard, Sakura Himedaka, searches for her for years. When Hinagiku suddenly returns, the two set out to restore the lost season, face the past that tore them apart, and reclaim the warmth they refuse to lose again.\n<br><br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.6"
+    },
+    {
       "id": "kitsu:49854",
       "type": "series",
       "name": "Mistress Kanan is Devilishly Easy",
@@ -346,23 +363,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "7.0"
-    },
-    {
-      "id": "kitsu:49839",
-      "type": "series",
-      "name": "Agents of the Four Seasons: Dance of Spring",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx190143-IqqbkMAF0GOo.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/190143-0Ffw9Tb9Sjdo.jpg",
-      "description": "When the Agent of Spring, Hinagiku Kayo, is abducted, spring itself vanishes—plunging the world into unending winter. Refusing to give up, her devoted guard, Sakura Himedaka, searches for her for years. When Hinagiku suddenly returns, the two set out to restore the lost season, face the past that tore them apart, and reclaim the warmth they refuse to lose again.\n<br><br>\n(Source: Crunchyroll)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Drama",
-        "Fantasy",
-        "Romance"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "7.6"
     },
     {
       "id": "kitsu:49983",

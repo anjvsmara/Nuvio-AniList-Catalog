@@ -102,22 +102,6 @@
       "imdbRating": "7.5"
     },
     {
-      "id": "kitsu:48960",
-      "type": "series",
-      "name": "Tokyo Revengers: War of the Three Titans Arc",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178083-bg7pg6TCHwtG.jpg",
-      "posterShape": "poster",
-      "description": "Sequel to <i>Tokyo Revengers: Tenjiku-hen</i>.",
-      "releaseInfo": "2026",
-      "genres": [
-        "Action",
-        "Drama",
-        "Romance",
-        "Supernatural"
-      ],
-      "imdbRating": "7.8"
-    },
-    {
       "id": "kitsu:50743",
       "type": "series",
       "name": "Overgeared",
@@ -133,6 +117,22 @@
         "Fantasy"
       ],
       "runtime": "24 min",
+      "imdbRating": "7.8"
+    },
+    {
+      "id": "kitsu:48960",
+      "type": "series",
+      "name": "Tokyo Revengers: War of the Three Titans Arc",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178083-bg7pg6TCHwtG.jpg",
+      "posterShape": "poster",
+      "description": "Sequel to <i>Tokyo Revengers: Tenjiku-hen</i>.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Drama",
+        "Romance",
+        "Supernatural"
+      ],
       "imdbRating": "7.8"
     },
     {
@@ -302,23 +302,6 @@
       "imdbRating": "7.4"
     },
     {
-      "id": "kitsu:50626",
-      "type": "series",
-      "name": "Ranma1/2 (2024) Season 3",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209872-RBeVPqwejHFp.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/209872-Qczb4k9Mw0pq.jpg",
-      "description": "The third season of <i>Ranma 1/2 (2024)</i>.<br><br>\n\nMore rivals and misadventures follow Ranma and Akane as Cologne trains Ryouga, a cookie war crumbles out of control, and Shampoo brews new schemes.<br><br>\n\n(Source: Netflix, edited)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Action",
-        "Comedy",
-        "Romance"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "7.9"
-    },
-    {
       "id": "kitsu:51005",
       "type": "series",
       "name": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
@@ -336,6 +319,40 @@
       ],
       "runtime": "24 min",
       "imdbRating": "6.9"
+    },
+    {
+      "id": "kitsu:50626",
+      "type": "series",
+      "name": "Ranma1/2 (2024) Season 3",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209872-RBeVPqwejHFp.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/209872-Qczb4k9Mw0pq.jpg",
+      "description": "The third season of <i>Ranma 1/2 (2024)</i>.<br><br>\n\nMore rivals and misadventures follow Ranma and Akane as Cologne trains Ryouga, a cookie war crumbles out of control, and Shampoo brews new schemes.<br><br>\n\n(Source: Netflix, edited)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.9"
+    },
+    {
+      "id": "kitsu:49196",
+      "type": "series",
+      "name": "Romelia War Chronicle",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180894-o3pz4DWFm3je.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/180894-msSUHJ5Qejvf.jpg",
+      "description": "Romelia and her party succeed in defeating the Demon King Zelgis, though Prince Henri’s reckless charge forces them into a grueling battle. In the aftermath, Romelia is branded \"dead weight\" for not fighting directly, and the Prince unilaterally breaks off their engagement. Denied a place in the victory celebrations, Romelia returns home, only to be met with cold indifference from her family and society. Yet, she refuses to break. She has already set her sights on the path that lies ahead.\n<br><br>\n(Source: Crunchyroll)\n<br><br>\n<i>Note: Romelia War Chronicle streamed 2 days in advance of the TV broadcast on AnimeTimes, U-NEXT, and Netflix beginning October 3, 2026. Regular broadcasting began on October 5, 2026.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Fantasy"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.3"
     },
     {
       "id": "kitsu:47985",
@@ -369,23 +386,6 @@
         "Action",
         "Mystery",
         "Supernatural"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "7.3"
-    },
-    {
-      "id": "kitsu:49196",
-      "type": "series",
-      "name": "Romelia War Chronicle",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180894-o3pz4DWFm3je.png",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/180894-msSUHJ5Qejvf.jpg",
-      "description": "Romelia and her party succeed in defeating the Demon King Zelgis, though Prince Henri’s reckless charge forces them into a grueling battle. In the aftermath, Romelia is branded \"dead weight\" for not fighting directly, and the Prince unilaterally breaks off their engagement. Denied a place in the victory celebrations, Romelia returns home, only to be met with cold indifference from her family and society. Yet, she refuses to break. She has already set her sights on the path that lies ahead.\n<br><br>\n(Source: Crunchyroll)\n<br><br>\n<i>Note: Romelia War Chronicle streamed 2 days in advance of the TV broadcast on AnimeTimes, U-NEXT, and Netflix beginning October 3, 2026. Regular broadcasting began on October 5, 2026.</i>",
-      "releaseInfo": "2026",
-      "genres": [
-        "Adventure",
-        "Drama",
-        "Fantasy"
       ],
       "runtime": "24 min",
       "imdbRating": "7.3"
@@ -522,6 +522,20 @@
       "imdbRating": "6.7"
     },
     {
+      "id": "kitsu:51011",
+      "type": "series",
+      "name": "Full Clearing Another World under a Goddess with Zero Believers",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx205896-ElrV8oVAsuax.jpg",
+      "posterShape": "poster",
+      "description": "RPG player Makoto Takatsuki is hurled into another world with awful skills and stats. But he soon meets a goddess named Noah, who asks him to become her 1st believer in return for blessings.<br>\n<br>\n(Source: J-Novel Club)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Adventure",
+        "Fantasy"
+      ],
+      "imdbRating": "6.5"
+    },
+    {
       "id": "kitsu:50966",
       "type": "series",
       "name": "Chitose Is in the Ramune Bottle 2nd Cour",
@@ -537,18 +551,21 @@
       "imdbRating": "7.8"
     },
     {
-      "id": "kitsu:51011",
+      "id": "kitsu:50697",
       "type": "series",
-      "name": "Full Clearing Another World under a Goddess with Zero Believers",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx205896-ElrV8oVAsuax.jpg",
+      "name": "The World's Strongest Witch",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx211778-0MXK5HqVFBYH.jpg",
       "posterShape": "poster",
-      "description": "RPG player Makoto Takatsuki is hurled into another world with awful skills and stats. But he soon meets a goddess named Noah, who asks him to become her 1st believer in return for blessings.<br>\n<br>\n(Source: J-Novel Club)",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/211778-ZbXEhqfFkj62.jpg",
+      "description": "After using her SSS-Rank skill, Internet, to crush her former family’s ambitions, Lorna is free to travel the world. Her next stop is the port town of Aquas, where she hopes to see the sights and chow down on some fresh seafood. But when she arrives, the place is on the brink of destruction thanks to a certain Weekly Quest… Good thing Lorna has the gods on her side!\n<br><br>\n(Source: Crunchyroll)",
       "releaseInfo": "2026",
       "genres": [
-        "Adventure",
+        "Action",
+        "Comedy",
         "Fantasy"
       ],
-      "imdbRating": "6.5"
+      "runtime": "24 min",
+      "imdbRating": "7.1"
     },
     {
       "id": "kitsu:50607",
@@ -568,23 +585,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "6.4"
-    },
-    {
-      "id": "kitsu:50697",
-      "type": "series",
-      "name": "The World's Strongest Witch",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx211778-0MXK5HqVFBYH.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/211778-ZbXEhqfFkj62.jpg",
-      "description": "After using her SSS-Rank skill, Internet, to crush her former family’s ambitions, Lorna is free to travel the world. Her next stop is the port town of Aquas, where she hopes to see the sights and chow down on some fresh seafood. But when she arrives, the place is on the brink of destruction thanks to a certain Weekly Quest… Good thing Lorna has the gods on her side!\n<br><br>\n(Source: Crunchyroll)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Action",
-        "Comedy",
-        "Fantasy"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "7.1"
     },
     {
       "id": "kitsu:50336",

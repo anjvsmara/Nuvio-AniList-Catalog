@@ -1,6 +1,39 @@
 {
   "metas": [
     {
+      "id": "kitsu:50392",
+      "type": "series",
+      "name": "PSYREN",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx204011-j45RZoqYbdZK.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/204011-hBOwte9MzykA.jpg",
+      "description": "One day, high schooler Ageha Yoshina picks up a mysterious “red phone card” left behind in a public telephone booth.\nA few days later, his childhood friend and classmate, Sakurako Amamiya—who possessed the same card—suddenly vanishes without a trace. In search of her, Ageha finds himself drawn into the rumors surrounding a nationwide string of mysterious disappearances, said to be the work of a secret organization known only as “Psyren.”<br><br>\nWhen he accesses the group, a deadly game begins—one that will change his fate forever.\n<br><br>\n(Source: PSYЯEN Official Site)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.9"
+    },
+    {
+      "id": "kitsu:50520",
+      "type": "series",
+      "name": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx207191-VgkIzfH92WoZ.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/207191-xYgpkCDnXc5m.jpg",
+      "description": "<b>“Make me a love potion.”</b>\n<br><br>\nAnd with that single sentence, the Good Witch of the Lake’s secret crush on the dashing Sir Harij ends in heartbreak. Still, when he promises to help her gather the ingredients, Rose is thrilled at the chance to gaze upon a man she’d normally never get to interact with. She learns to brace her pounding heart for their usual stilted conversations…but what is she to do when he inexplicably shows up at her doorstep with bread and a jar of apple butter?\n<br><br>\n(Source: Yen Press)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Fantasy",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.6"
+    },
+    {
       "id": "kitsu:50610",
       "type": "series",
       "name": "From Far Away",
@@ -901,39 +934,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "6.2"
-    },
-    {
-      "id": "kitsu:50520",
-      "type": "series",
-      "name": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx207191-VgkIzfH92WoZ.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/207191-xYgpkCDnXc5m.jpg",
-      "description": "<b>“Make me a love potion.”</b>\n<br><br>\nAnd with that single sentence, the Good Witch of the Lake’s secret crush on the dashing Sir Harij ends in heartbreak. Still, when he promises to help her gather the ingredients, Rose is thrilled at the chance to gaze upon a man she’d normally never get to interact with. She learns to brace her pounding heart for their usual stilted conversations…but what is she to do when he inexplicably shows up at her doorstep with bread and a jar of apple butter?\n<br><br>\n(Source: Yen Press)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Fantasy",
-        "Romance"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "7.6"
-    },
-    {
-      "id": "kitsu:50392",
-      "type": "series",
-      "name": "PSYREN",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx204011-j45RZoqYbdZK.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/204011-hBOwte9MzykA.jpg",
-      "description": "One day, high schooler Ageha Yoshina picks up a mysterious “red phone card” left behind in a public telephone booth.\nA few days later, his childhood friend and classmate, Sakurako Amamiya—who possessed the same card—suddenly vanishes without a trace. In search of her, Ageha finds himself drawn into the rumors surrounding a nationwide string of mysterious disappearances, said to be the work of a secret organization known only as “Psyren.”<br><br>\nWhen he accesses the group, a deadly game begins—one that will change his fate forever.\n<br><br>\n(Source: PSYЯEN Official Site)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Action",
-        "Adventure",
-        "Sci-Fi"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "6.9"
     },
     {
       "id": "kitsu:12",

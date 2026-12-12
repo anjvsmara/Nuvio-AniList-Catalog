@@ -1,6 +1,22 @@
 {
   "metas": [
     {
+      "id": "kitsu:51015",
+      "type": "series",
+      "name": "The Seven Knights of the Marronnier Kingdom",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx212799-n7WDdic7IL1z.png",
+      "posterShape": "poster",
+      "description": "At the heart of a continent of eight kingdoms lies the Marronnier Kingdom. Its general, Baribara, has seven sons, each with a unique gift and serving as a knight commander. Bound by a single noble cause of heroically rescuing a princess someday, the brothers set out as goodwill ambassadors to the seven neighboring kingdoms. What encounters, trials, and destinies await them in these unknown lands?\n<br><br>\n(Source: Amazon Prime Video)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Romance"
+      ],
+      "runtime": "25 min",
+      "imdbRating": "7.1"
+    },
+    {
       "id": "kitsu:50336",
       "type": "series",
       "name": "The Vermilion Mask",
@@ -192,7 +208,7 @@
         "Slice of Life"
       ],
       "runtime": "25 min",
-      "imdbRating": "8.3"
+      "imdbRating": "8.4"
     },
     {
       "id": "kitsu:49934",
@@ -595,7 +611,7 @@
         "Romance"
       ],
       "runtime": "24 min",
-      "imdbRating": "6.7"
+      "imdbRating": "6.6"
     },
     {
       "id": "kitsu:50497",
@@ -627,7 +643,7 @@
         "Sci-Fi"
       ],
       "runtime": "25 min",
-      "imdbRating": "6.2"
+      "imdbRating": "6.1"
     },
     {
       "id": "kitsu:50996",
@@ -886,22 +902,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "8.8"
-    },
-    {
-      "id": "kitsu:51015",
-      "type": "series",
-      "name": "The Seven Knights of the Marronnier Kingdom",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx212799-n7WDdic7IL1z.png",
-      "posterShape": "poster",
-      "description": "At the heart of a continent of eight kingdoms lies the Marronnier Kingdom. Its general, Baribara, has seven sons, each with a unique gift and serving as a knight commander. Bound by a single noble cause of heroically rescuing a princess someday, the brothers set out as goodwill ambassadors to the seven neighboring kingdoms. What encounters, trials, and destinies await them in these unknown lands?\n<br><br>\n(Source: Amazon Prime Video)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Drama",
-        "Fantasy",
-        "Romance"
-      ],
-      "runtime": "25 min",
-      "imdbRating": "7.1"
     },
     {
       "id": "kitsu:49564",

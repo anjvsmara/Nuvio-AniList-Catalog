@@ -1,6 +1,22 @@
 {
   "metas": [
     {
+      "id": "kitsu:50992",
+      "type": "series",
+      "name": "KERORO☆",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx216557-b72dAqbVEDO7.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/216557-FdbwnWM2oskW.jpg",
+      "description": "Sergeant Keroro comes to conquer Earth, only to get captured and stuck living with the Hinata family!<br>\n<br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Sci-Fi"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "5.9"
+    },
+    {
       "id": "kitsu:48960",
       "type": "series",
       "name": "Tokyo Revengers: War of the Three Titans Arc",
@@ -886,22 +902,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "6.7"
-    },
-    {
-      "id": "kitsu:50992",
-      "type": "series",
-      "name": "KERORO☆",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx216557-b72dAqbVEDO7.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/216557-FdbwnWM2oskW.jpg",
-      "description": "Sergeant Keroro comes to conquer Earth, only to get captured and stuck living with the Hinata family!<br>\n<br>\n(Source: Crunchyroll)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Comedy",
-        "Sci-Fi"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "5.9"
     },
     {
       "id": "kitsu:49564",

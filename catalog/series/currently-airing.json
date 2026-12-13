@@ -1,6 +1,19 @@
 {
   "metas": [
     {
+      "id": "kitsu:50571",
+      "type": "series",
+      "name": "Onegai AiPri",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
+      "posterShape": "poster",
+      "description": "The latest entry in the <i>Pretty Series</i> franchise and a new chapter in the <i>AiPri</i> series.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Music"
+      ],
+      "imdbRating": "5.8"
+    },
+    {
       "id": "kitsu:50362",
       "type": "series",
       "name": "Star Detective Precure!",
@@ -890,19 +903,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "8.3"
-    },
-    {
-      "id": "kitsu:50571",
-      "type": "series",
-      "name": "Onegai AiPri",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
-      "posterShape": "poster",
-      "description": "The latest entry in the <i>Pretty Series</i> franchise and a new chapter in the <i>AiPri</i> series.",
-      "releaseInfo": "2026",
-      "genres": [
-        "Music"
-      ],
-      "imdbRating": "5.8"
     },
     {
       "id": "kitsu:49564",

@@ -172,6 +172,22 @@
       "imdbRating": "7.4"
     },
     {
+      "id": "kitsu:50520",
+      "type": "series",
+      "name": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx207191-VgkIzfH92WoZ.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/207191-xYgpkCDnXc5m.jpg",
+      "description": "<b>“Make me a love potion.”</b>\n<br><br>\nAnd with that single sentence, the Good Witch of the Lake’s secret crush on the dashing Sir Harij ends in heartbreak. Still, when he promises to help her gather the ingredients, Rose is thrilled at the chance to gaze upon a man she’d normally never get to interact with. She learns to brace her pounding heart for their usual stilted conversations…but what is she to do when he inexplicably shows up at her doorstep with bread and a jar of apple butter?\n<br><br>\n(Source: Yen Press)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Fantasy",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.5"
+    },
+    {
       "id": "kitsu:46275",
       "type": "series",
       "name": "The Detective Is Already Dead Season 2",
@@ -188,22 +204,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "7.0"
-    },
-    {
-      "id": "kitsu:50520",
-      "type": "series",
-      "name": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx207191-VgkIzfH92WoZ.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/207191-xYgpkCDnXc5m.jpg",
-      "description": "<b>“Make me a love potion.”</b>\n<br><br>\nAnd with that single sentence, the Good Witch of the Lake’s secret crush on the dashing Sir Harij ends in heartbreak. Still, when he promises to help her gather the ingredients, Rose is thrilled at the chance to gaze upon a man she’d normally never get to interact with. She learns to brace her pounding heart for their usual stilted conversations…but what is she to do when he inexplicably shows up at her doorstep with bread and a jar of apple butter?\n<br><br>\n(Source: Yen Press)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Fantasy",
-        "Romance"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "7.5"
     },
     {
       "id": "kitsu:48397",
@@ -439,23 +439,6 @@
       "imdbRating": "6.6"
     },
     {
-      "id": "kitsu:50392",
-      "type": "series",
-      "name": "PSYREN",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx204011-j45RZoqYbdZK.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/204011-hBOwte9MzykA.jpg",
-      "description": "One day, high schooler Ageha Yoshina picks up a mysterious “red phone card” left behind in a public telephone booth.\nA few days later, his childhood friend and classmate, Sakurako Amamiya—who possessed the same card—suddenly vanishes without a trace. In search of her, Ageha finds himself drawn into the rumors surrounding a nationwide string of mysterious disappearances, said to be the work of a secret organization known only as “Psyren.”<br><br>\nWhen he accesses the group, a deadly game begins—one that will change his fate forever.\n<br><br>\n(Source: PSYЯEN Official Site)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Action",
-        "Adventure",
-        "Sci-Fi"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "6.9"
-    },
-    {
       "id": "kitsu:50850",
       "type": "series",
       "name": "A Tale of the Secret Saint",
@@ -473,21 +456,21 @@
       "imdbRating": "6.9"
     },
     {
-      "id": "kitsu:48651",
+      "id": "kitsu:50392",
       "type": "series",
-      "name": "Sasaki and Peeps Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx176314-lpvca6vjmkeO.jpg",
+      "name": "PSYREN",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx204011-j45RZoqYbdZK.jpg",
       "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/176314-nj2hmqbGQ9HJ.jpg",
-      "description": "The second season of <i>Sasaki to Pii-chan</i>.",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/204011-hBOwte9MzykA.jpg",
+      "description": "One day, high schooler Ageha Yoshina picks up a mysterious “red phone card” left behind in a public telephone booth.\nA few days later, his childhood friend and classmate, Sakurako Amamiya—who possessed the same card—suddenly vanishes without a trace. In search of her, Ageha finds himself drawn into the rumors surrounding a nationwide string of mysterious disappearances, said to be the work of a secret organization known only as “Psyren.”<br><br>\nWhen he accesses the group, a deadly game begins—one that will change his fate forever.\n<br><br>\n(Source: PSYЯEN Official Site)",
       "releaseInfo": "2026",
       "genres": [
-        "Comedy",
-        "Fantasy",
-        "Mahou Shoujo"
+        "Action",
+        "Adventure",
+        "Sci-Fi"
       ],
       "runtime": "24 min",
-      "imdbRating": "7.0"
+      "imdbRating": "6.9"
     },
     {
       "id": "kitsu:50987",
@@ -504,6 +487,23 @@
       ],
       "runtime": "24 min",
       "imdbRating": "6.7"
+    },
+    {
+      "id": "kitsu:48651",
+      "type": "series",
+      "name": "Sasaki and Peeps Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx176314-lpvca6vjmkeO.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/176314-nj2hmqbGQ9HJ.jpg",
+      "description": "The second season of <i>Sasaki to Pii-chan</i>.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Fantasy",
+        "Mahou Shoujo"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.0"
     },
     {
       "id": "kitsu:49564",
@@ -534,21 +534,6 @@
         "Fantasy"
       ],
       "imdbRating": "6.5"
-    },
-    {
-      "id": "kitsu:50966",
-      "type": "series",
-      "name": "Chitose Is in the Ramune Bottle 2nd Cour",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx198727-BL0JTpg0G8tq.jpg",
-      "posterShape": "poster",
-      "description": "The second part of <i>Chitose-kun wa Ramune Bin no Naka</i>.",
-      "releaseInfo": "2026",
-      "genres": [
-        "Comedy",
-        "Romance"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "7.8"
     },
     {
       "id": "kitsu:50697",
@@ -585,6 +570,21 @@
       ],
       "runtime": "24 min",
       "imdbRating": "6.4"
+    },
+    {
+      "id": "kitsu:50966",
+      "type": "series",
+      "name": "Chitose Is in the Ramune Bottle 2nd Cour",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx198727-BL0JTpg0G8tq.jpg",
+      "posterShape": "poster",
+      "description": "The second part of <i>Chitose-kun wa Ramune Bin no Naka</i>.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.8"
     },
     {
       "id": "kitsu:50336",
@@ -751,21 +751,6 @@
       "imdbRating": "6.5"
     },
     {
-      "id": "kitsu:50610",
-      "type": "series",
-      "name": "From Far Away",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209463-Yxk2q10RXgg8.jpg",
-      "posterShape": "poster",
-      "description": "On her way home from school one day, Noriko is unexpectedly plunged into a strange and extraordinary fantasy world. Her troubles compound exponentially when she is rescued and befriended by a handsome young man by the name of Izark. He may be brave and courageous, but inside Izark lurks the darkest evil imaginable. And according to an ancient prophecy, Noriko possesses the power to unleash that evil. Now, inexorably bound together, these two unlikely allies must navigate a world both wondrous and hostile.\n<br><br>\n(Source: VIZ Media)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Adventure",
-        "Fantasy",
-        "Romance"
-      ],
-      "imdbRating": "6.9"
-    },
-    {
       "id": "kitsu:51015",
       "type": "series",
       "name": "The Seven Knights of the Marronnier Kingdom",
@@ -779,6 +764,21 @@
         "Romance"
       ],
       "runtime": "25 min",
+      "imdbRating": "6.9"
+    },
+    {
+      "id": "kitsu:50610",
+      "type": "series",
+      "name": "From Far Away",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209463-Yxk2q10RXgg8.jpg",
+      "posterShape": "poster",
+      "description": "On her way home from school one day, Noriko is unexpectedly plunged into a strange and extraordinary fantasy world. Her troubles compound exponentially when she is rescued and befriended by a handsome young man by the name of Izark. He may be brave and courageous, but inside Izark lurks the darkest evil imaginable. And according to an ancient prophecy, Noriko possesses the power to unleash that evil. Now, inexorably bound together, these two unlikely allies must navigate a world both wondrous and hostile.\n<br><br>\n(Source: VIZ Media)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Romance"
+      ],
       "imdbRating": "6.9"
     },
     {
@@ -887,22 +887,6 @@
       "imdbRating": "5.2"
     },
     {
-      "id": "kitsu:50992",
-      "type": "series",
-      "name": "KERORO☆",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx216557-b72dAqbVEDO7.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/216557-FdbwnWM2oskW.jpg",
-      "description": "Sergeant Keroro comes to conquer Earth, only to get captured and stuck living with the Hinata family!<br>\n<br>\n(Source: Crunchyroll)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Comedy",
-        "Sci-Fi"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "5.9"
-    },
-    {
       "id": "kitsu:50991",
       "type": "series",
       "name": "Dandivine",
@@ -917,6 +901,22 @@
       ],
       "runtime": "24 min",
       "imdbRating": "5.0"
+    },
+    {
+      "id": "kitsu:50992",
+      "type": "series",
+      "name": "KERORO☆",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx216557-b72dAqbVEDO7.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/216557-FdbwnWM2oskW.jpg",
+      "description": "Sergeant Keroro comes to conquer Earth, only to get captured and stuck living with the Hinata family!<br>\n<br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Sci-Fi"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "5.9"
     },
     {
       "id": "kitsu:51007",

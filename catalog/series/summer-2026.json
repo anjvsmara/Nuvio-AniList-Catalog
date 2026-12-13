@@ -19,22 +19,6 @@
       "imdbRating": "8.6"
     },
     {
-      "id": "kitsu:44778",
-      "type": "series",
-      "name": "Saga of Tanya the Evil Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx135865-T7XIPMAbqcxN.png",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/135865-Ws3e7BhBkFxd.jpg",
-      "description": "The second season of <i>Youjo Senki</i>.",
-      "releaseInfo": "2026",
-      "genres": [
-        "Action",
-        "Fantasy"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "8.0"
-    },
-    {
       "id": "kitsu:50040",
       "type": "series",
       "name": "Smoking Behind the Supermarket with You",
@@ -50,6 +34,22 @@
       ],
       "runtime": "24 min",
       "imdbRating": "8.1"
+    },
+    {
+      "id": "kitsu:44778",
+      "type": "series",
+      "name": "Saga of Tanya the Evil Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx135865-T7XIPMAbqcxN.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/135865-Ws3e7BhBkFxd.jpg",
+      "description": "The second season of <i>Youjo Senki</i>.",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Fantasy"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "8.0"
     },
     {
       "id": "kitsu:49444",

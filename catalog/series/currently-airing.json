@@ -108,7 +108,7 @@
         "Mecha"
       ],
       "runtime": "24 min",
-      "imdbRating": "5.0"
+      "imdbRating": "4.9"
     },
     {
       "id": "kitsu:51007",
@@ -238,7 +238,7 @@
         "Romance"
       ],
       "runtime": "24 min",
-      "imdbRating": "7.8"
+      "imdbRating": "7.9"
     },
     {
       "id": "kitsu:50261",
@@ -319,7 +319,7 @@
         "Thriller"
       ],
       "runtime": "24 min",
-      "imdbRating": "6.2"
+      "imdbRating": "6.3"
     },
     {
       "id": "kitsu:50392",
@@ -835,23 +835,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "8.5"
-    },
-    {
-      "id": "kitsu:46859",
-      "type": "series",
-      "name": "Pokémon Horizons: The Series",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx158871-GBM9AMDfDRSu.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/158871-PtipBrtn93hB.jpg",
-      "description": "A new dream and adventure set throughout the entire Pokémon world unfolds in a brand new Pokémon-series following a girl named Liko and a boy named Roy.",
-      "releaseInfo": "2023",
-      "genres": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "7.3"
     },
     {
       "id": "kitsu:49008",

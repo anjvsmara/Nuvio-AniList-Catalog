@@ -1,6 +1,21 @@
 {
   "metas": [
     {
+      "id": "kitsu:50610",
+      "type": "series",
+      "name": "From Far Away",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209463-Yxk2q10RXgg8.jpg",
+      "posterShape": "poster",
+      "description": "On her way home from school one day, Noriko is unexpectedly plunged into a strange and extraordinary fantasy world. Her troubles compound exponentially when she is rescued and befriended by a handsome young man by the name of Izark. He may be brave and courageous, but inside Izark lurks the darkest evil imaginable. And according to an ancient prophecy, Noriko possesses the power to unleash that evil. Now, inexorably bound together, these two unlikely allies must navigate a world both wondrous and hostile.\n<br><br>\n(Source: VIZ Media)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Romance"
+      ],
+      "imdbRating": "7.0"
+    },
+    {
       "id": "kitsu:50208",
       "type": "series",
       "name": "HOTEL INHUMANS Season 2",
@@ -693,21 +708,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "7.7"
-    },
-    {
-      "id": "kitsu:50610",
-      "type": "series",
-      "name": "From Far Away",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209463-Yxk2q10RXgg8.jpg",
-      "posterShape": "poster",
-      "description": "On her way home from school one day, Noriko is unexpectedly plunged into a strange and extraordinary fantasy world. Her troubles compound exponentially when she is rescued and befriended by a handsome young man by the name of Izark. He may be brave and courageous, but inside Izark lurks the darkest evil imaginable. And according to an ancient prophecy, Noriko possesses the power to unleash that evil. Now, inexorably bound together, these two unlikely allies must navigate a world both wondrous and hostile.\n<br><br>\n(Source: VIZ Media)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Adventure",
-        "Fantasy",
-        "Romance"
-      ],
-      "imdbRating": "7.0"
     },
     {
       "id": "kitsu:49008",

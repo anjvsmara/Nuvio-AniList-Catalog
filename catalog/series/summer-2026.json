@@ -443,6 +443,22 @@
       "imdbRating": "6.2"
     },
     {
+      "id": "kitsu:50480",
+      "type": "series",
+      "name": "Tomb Raider King",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx184356-SlFIstXUXJYP.png",
+      "posterShape": "poster",
+      "description": "Chaos ensues overnight when mysterious tombs suddenly surface, filled with divine relics granting overwhelming power, triggering a global power struggle to claim them for dominion. Among the havoc, a raider, Jooheon Suh, is betrayed and left for dead until a second chance brings him back years before the relics. Fueled by fury and future knowledge, he sets out to raid each tomb before they arise.<br>\n<br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "23 min",
+      "imdbRating": "6.8"
+    },
+    {
       "id": "kitsu:50109",
       "type": "series",
       "name": "The Villager of Level 999",
@@ -459,22 +475,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "6.1"
-    },
-    {
-      "id": "kitsu:50480",
-      "type": "series",
-      "name": "Tomb Raider King",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx184356-SlFIstXUXJYP.png",
-      "posterShape": "poster",
-      "description": "Chaos ensues overnight when mysterious tombs suddenly surface, filled with divine relics granting overwhelming power, triggering a global power struggle to claim them for dominion. Among the havoc, a raider, Jooheon Suh, is betrayed and left for dead until a second chance brings him back years before the relics. Fueled by fury and future knowledge, he sets out to raid each tomb before they arise.<br>\n<br>\n(Source: Crunchyroll)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ],
-      "runtime": "23 min",
-      "imdbRating": "6.8"
     },
     {
       "id": "kitsu:48880",
@@ -761,22 +761,6 @@
       "imdbRating": "6.4"
     },
     {
-      "id": "kitsu:50244",
-      "type": "series",
-      "name": "Draw This, Then Die!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx188525-uWhw4rQcqOyF.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/188525-Vnei12N4wZsM.jpg",
-      "description": "First-year high school student Ai Yasumi lives on the island of Izu Oshima and loves reading manga. But after a certain turning point, she sets her sights on creating stories of her own! As she dives into the world of manga-making, Ai faces challenges, growth, and the excitement of chasing her creative dreams. Where will her creative journey take her?<br>\n<br>\n(Source: Crunchyroll)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Comedy",
-        "Slice of Life"
-      ],
-      "runtime": "23 min",
-      "imdbRating": "8.1"
-    },
-    {
       "id": "kitsu:50797",
       "type": "series",
       "name": "Please Excuse My Younger Brothers",
@@ -791,6 +775,22 @@
       ],
       "runtime": "24 min",
       "imdbRating": "6.9"
+    },
+    {
+      "id": "kitsu:50244",
+      "type": "series",
+      "name": "Draw This, Then Die!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx188525-uWhw4rQcqOyF.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/188525-Vnei12N4wZsM.jpg",
+      "description": "First-year high school student Ai Yasumi lives on the island of Izu Oshima and loves reading manga. But after a certain turning point, she sets her sights on creating stories of her own! As she dives into the world of manga-making, Ai faces challenges, growth, and the excitement of chasing her creative dreams. Where will her creative journey take her?<br>\n<br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Slice of Life"
+      ],
+      "runtime": "23 min",
+      "imdbRating": "8.1"
     },
     {
       "id": "kitsu:50801",

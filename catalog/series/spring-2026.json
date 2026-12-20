@@ -330,23 +330,6 @@
       "imdbRating": "7.3"
     },
     {
-      "id": "kitsu:49839",
-      "type": "series",
-      "name": "Agents of the Four Seasons: Dance of Spring",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx190143-IqqbkMAF0GOo.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/190143-0Ffw9Tb9Sjdo.jpg",
-      "description": "When the Agent of Spring, Hinagiku Kayo, is abducted, spring itself vanishes—plunging the world into unending winter. Refusing to give up, her devoted guard, Sakura Himedaka, searches for her for years. When Hinagiku suddenly returns, the two set out to restore the lost season, face the past that tore them apart, and reclaim the warmth they refuse to lose again.\n<br><br>\n(Source: Crunchyroll)",
-      "releaseInfo": "2026",
-      "genres": [
-        "Drama",
-        "Fantasy",
-        "Romance"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "7.6"
-    },
-    {
       "id": "kitsu:49854",
       "type": "series",
       "name": "Mistress Kanan is Devilishly Easy",
@@ -363,6 +346,23 @@
       ],
       "runtime": "24 min",
       "imdbRating": "7.0"
+    },
+    {
+      "id": "kitsu:49839",
+      "type": "series",
+      "name": "Agents of the Four Seasons: Dance of Spring",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx190143-IqqbkMAF0GOo.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/190143-0Ffw9Tb9Sjdo.jpg",
+      "description": "When the Agent of Spring, Hinagiku Kayo, is abducted, spring itself vanishes—plunging the world into unending winter. Refusing to give up, her devoted guard, Sakura Himedaka, searches for her for years. When Hinagiku suddenly returns, the two set out to restore the lost season, face the past that tore them apart, and reclaim the warmth they refuse to lose again.\n<br><br>\n(Source: Crunchyroll)",
+      "releaseInfo": "2026",
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "7.6"
     },
     {
       "id": "kitsu:49983",
@@ -784,24 +784,6 @@
       "imdbRating": "6.8"
     },
     {
-      "id": "kitsu:50580",
-      "type": "series",
-      "name": "Marika's Love Meter Malfunction",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx202523-NHeyiypiPnGP.jpg",
-      "posterShape": "poster",
-      "description": "Confessing to my childhood friend Marika was impossible for someone as unpopular as me. So, I did what any desperate boy would do—I wished upon a shooting star! When I woke up, that dream had come true?! I could see a love meter for people, just like in a love simulation game. Once I realized this was real and not a dream I went straight to see Marika. Her love meter was so low it had broken and practically fallen all the way to hell! If she hated me so much why was she so nice?! Is this how she really felt or...?!\n<br><br>\n(Source: Coolmic)\n<br><br>\n<i>Note: Episode 1 received an advanced distribution on AnimeFesta on March 13th, 2026. The start date reflects the start of the regular series broadcasting.</i>",
-      "releaseInfo": "2026",
-      "genres": [
-        "Comedy",
-        "Drama",
-        "Ecchi",
-        "Romance",
-        "Supernatural"
-      ],
-      "runtime": "6 min",
-      "imdbRating": "4.7"
-    },
-    {
       "id": "kitsu:50643",
       "type": "series",
       "name": "Pardon the Intrusion, I'm Home!",
@@ -947,20 +929,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "6.3"
-    },
-    {
-      "id": "kitsu:50651",
-      "type": "series",
-      "name": "Ingoku Danchi:Deviant's Apartment Complex",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206166-xTJ9h6RmMCKR.jpg",
-      "posterShape": "poster",
-      "description": "It's a place where greedy wives live... A married woman's erotic suspense!\n<br><br>\nThis is the extreme suspense of a married woman by the author of <i>Libido Hunter Takeru</i>! In this story, a group of perverted married women wearing the mysterious \"libido cross\" costume that amplifies human desires come under attack! Protect the apartment complex from the threat of perverted wives, new janitor Yoshida!",
-      "releaseInfo": "2026",
-      "genres": [
-        "Ecchi"
-      ],
-      "runtime": "3 min",
-      "imdbRating": "4.5"
     },
     {
       "id": "kitsu:50648",

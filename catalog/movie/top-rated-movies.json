@@ -32,7 +32,7 @@
         "Supernatural"
       ],
       "runtime": "107 min",
-      "imdbRating": "8.5"
+      "imdbRating": "8.6"
     },
     {
       "id": "kitsu:42586",
@@ -52,7 +52,7 @@
         "Supernatural"
       ],
       "runtime": "117 min",
-      "imdbRating": "8.3"
+      "imdbRating": "8.4"
     },
     {
       "id": "kitsu:176",
@@ -196,25 +196,6 @@
       "imdbRating": "8.4"
     },
     {
-      "id": "kitsu:23",
-      "type": "movie",
-      "name": "Neon Genesis Evangelion: The End of Evangelion",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx32-5JYsv0wc122I.jpg",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/n32-BH9yHJBQqeOa.jpg",
-      "description": "Shinji Ikari is left emotionally comatose after the death of a dear friend. With his son mentally unable to pilot the humanoid robot Evangelion Unit-01, Gendou Ikari's NERV races against the shadow organization SEELE to see who can enact their ultimate plan first. SEELE desires to create a godlike being by fusing their own souls into an Evangelion unit, while Gendou wishes to revert all of humanity into one primordial being so that he can be reunited with Yui, his deceased wife.\n<br><br>\nSEELE unleashes its military forces in a lethal invasion of NERV headquarters. As SEELE's forces cut down NERV's scientists and security personnel, Asuka Langley Souryuu pilots Evangelion Unit-02 in a desperate last stand against SEELE's heaviest weaponry.\n<br><br>\nThe battle rages on, and a depressed Shinji hides deep within NERV's headquarters. With the fate of the world resting in Shinji's hands, Captain Misato Katsuragi hunts for the teenage boy as society crumbles around them.\n<br><br>\n(Source: MAL Rewrite)\n<br><br>\n<i>Note: Alternate version of the Shin Seiki Evangelion ending, which either supplements or replaces episodes 25 and 26, depending on how they are viewed.</i>",
-      "releaseInfo": "1997",
-      "genres": [
-        "Action",
-        "Drama",
-        "Mecha",
-        "Psychological",
-        "Sci-Fi"
-      ],
-      "runtime": "87 min",
-      "imdbRating": "8.6"
-    },
-    {
       "id": "kitsu:48323",
       "type": "movie",
       "name": "Chainsaw Man – The Movie: Reze Arc",
@@ -232,6 +213,25 @@
       ],
       "runtime": "100 min",
       "imdbRating": "9.0"
+    },
+    {
+      "id": "kitsu:23",
+      "type": "movie",
+      "name": "Neon Genesis Evangelion: The End of Evangelion",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx32-5JYsv0wc122I.jpg",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/n32-BH9yHJBQqeOa.jpg",
+      "description": "Shinji Ikari is left emotionally comatose after the death of a dear friend. With his son mentally unable to pilot the humanoid robot Evangelion Unit-01, Gendou Ikari's NERV races against the shadow organization SEELE to see who can enact their ultimate plan first. SEELE desires to create a godlike being by fusing their own souls into an Evangelion unit, while Gendou wishes to revert all of humanity into one primordial being so that he can be reunited with Yui, his deceased wife.\n<br><br>\nSEELE unleashes its military forces in a lethal invasion of NERV headquarters. As SEELE's forces cut down NERV's scientists and security personnel, Asuka Langley Souryuu pilots Evangelion Unit-02 in a desperate last stand against SEELE's heaviest weaponry.\n<br><br>\nThe battle rages on, and a depressed Shinji hides deep within NERV's headquarters. With the fate of the world resting in Shinji's hands, Captain Misato Katsuragi hunts for the teenage boy as society crumbles around them.\n<br><br>\n(Source: MAL Rewrite)\n<br><br>\n<i>Note: Alternate version of the Shin Seiki Evangelion ending, which either supplements or replaces episodes 25 and 26, depending on how they are viewed.</i>",
+      "releaseInfo": "1997",
+      "genres": [
+        "Action",
+        "Drama",
+        "Mecha",
+        "Psychological",
+        "Sci-Fi"
+      ],
+      "runtime": "87 min",
+      "imdbRating": "8.6"
     },
     {
       "id": "kitsu:1517",
@@ -449,7 +449,7 @@
         "Sci-Fi"
       ],
       "runtime": "119 min",
-      "imdbRating": "7.3"
+      "imdbRating": "7.4"
     },
     {
       "id": "kitsu:6169",
@@ -535,7 +535,7 @@
         "Slice of Life"
       ],
       "runtime": "98 min",
-      "imdbRating": "8.2"
+      "imdbRating": "8.3"
     },
     {
       "id": "kitsu:471",
@@ -586,7 +586,7 @@
         "Sci-Fi"
       ],
       "runtime": "104 min",
-      "imdbRating": "7.8"
+      "imdbRating": "7.9"
     },
     {
       "id": "kitsu:2027",
@@ -667,6 +667,23 @@
       "imdbRating": "7.9"
     },
     {
+      "id": "kitsu:13612",
+      "type": "movie",
+      "name": "Maquia: When the Promised Flower Blooms",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99457-OD0xtM8NlHNQ.png",
+      "posterShape": "poster",
+      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/99457-OvX44AF17mEL.jpg",
+      "description": "The people of Iorph live far away from the lands of men, weaving the happenings of each day into a fabric called Hibiol. They live for centuries while maintaining their youthful appearance. Maquia, an orphaned Iorph girl, lives her life in an oasis surrounded by friends, yet somehow feels “alone”. But the tranquil lives of the Iorph are shattered in an instant when the Mezarte army invades their territory on a dragon fleet, seeking the blood that grants the Iorph long life. Maquia manages to escape, but loses her friends and her home in the chaos. She then encounters an orphaned baby who is “alone”. Maquia raises this boy \"Ariel\", with the help of some new friends. But as the era changes, the bond between Maquia and Ariel changes too, amidst a backdrop of racial tensions between the Iorph and the Mezarte. This is a story of irreplaceable time, woven by two lonely people who can only find solace in each other.\n<br><br>\n(Source: Eleven Arts)",
+      "releaseInfo": "2018",
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Psychological"
+      ],
+      "runtime": "115 min",
+      "imdbRating": "8.2"
+    },
+    {
       "id": "kitsu:4938",
       "type": "movie",
       "name": "The Disappearance of Haruhi Suzumiya",
@@ -683,23 +700,6 @@
       ],
       "runtime": "162 min",
       "imdbRating": "8.6"
-    },
-    {
-      "id": "kitsu:13612",
-      "type": "movie",
-      "name": "Maquia: When the Promised Flower Blooms",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99457-OD0xtM8NlHNQ.png",
-      "posterShape": "poster",
-      "background": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/99457-OvX44AF17mEL.jpg",
-      "description": "The people of Iorph live far away from the lands of men, weaving the happenings of each day into a fabric called Hibiol. They live for centuries while maintaining their youthful appearance. Maquia, an orphaned Iorph girl, lives her life in an oasis surrounded by friends, yet somehow feels “alone”. But the tranquil lives of the Iorph are shattered in an instant when the Mezarte army invades their territory on a dragon fleet, seeking the blood that grants the Iorph long life. Maquia manages to escape, but loses her friends and her home in the chaos. She then encounters an orphaned baby who is “alone”. Maquia raises this boy \"Ariel\", with the help of some new friends. But as the era changes, the bond between Maquia and Ariel changes too, amidst a backdrop of racial tensions between the Iorph and the Mezarte. This is a story of irreplaceable time, woven by two lonely people who can only find solace in each other.\n<br><br>\n(Source: Eleven Arts)",
-      "releaseInfo": "2018",
-      "genres": [
-        "Drama",
-        "Fantasy",
-        "Psychological"
-      ],
-      "runtime": "115 min",
-      "imdbRating": "8.2"
     },
     {
       "id": "kitsu:11407",

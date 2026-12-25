@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "lastSuccessfulCheckAt": 1798203646,
+  "lastSuccessfulCheckAt": 1798215342,
   "byAniListId": {
     "21": {
       "episode": 1180,
@@ -21,10 +21,6 @@
     "186541": {
       "episode": 12,
       "airingAt": 1797769800
-    },
-    "186742": {
-      "episode": 10,
-      "airingAt": 1797600600
     },
     "187316": {
       "episode": 12,
@@ -73,10 +69,6 @@
     "205896": {
       "episode": 11,
       "airingAt": 1797777000
-    },
-    "205909": {
-      "episode": 11,
-      "airingAt": 1797604200
     },
     "206523": {
       "episode": 38,

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "lastSuccessfulCheckAt": 1798288244,
+  "lastSuccessfulCheckAt": 1798299942,
   "byAniListId": {
     "21": {
       "episode": 1180,
@@ -30,18 +30,6 @@
       "episode": 11,
       "airingAt": 1797751800
     },
-    "191656": {
-      "episode": 11,
-      "airingAt": 1797694200
-    },
-    "195604": {
-      "episode": 12,
-      "airingAt": 1797688800
-    },
-    "199007": {
-      "episode": 11,
-      "airingAt": 1797690600
-    },
     "199426": {
       "episode": 12,
       "airingAt": 1797777900
@@ -51,8 +39,8 @@
       "airingAt": 1797723000
     },
     "203473": {
-      "episode": 11,
-      "airingAt": 1797691500
+      "episode": 12,
+      "airingAt": 1798296300
     },
     "204011": {
       "episode": 9,

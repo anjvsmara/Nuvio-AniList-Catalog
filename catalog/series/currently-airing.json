@@ -1,21 +1,6 @@
 {
   "metas": [
     {
-      "id": "kitsu:50208",
-      "type": "series",
-      "name": "HOTEL INHUMANS Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199426-0nBgTV9BrcJn.jpg",
-      "posterShape": "poster",
-      "description": "The second season of <i>Hotel Inhumans</i>.",
-      "releaseInfo": "2026",
-      "genres": [
-        "Action",
-        "Drama"
-      ],
-      "runtime": "23 min",
-      "imdbRating": "6.2"
-    },
-    {
       "id": "kitsu:50497",
       "type": "series",
       "name": "Dragon Ball Super: Beerus",

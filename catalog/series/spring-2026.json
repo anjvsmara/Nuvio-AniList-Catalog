@@ -516,6 +516,21 @@
       "imdbRating": "5.7"
     },
     {
+      "id": "kitsu:50182",
+      "type": "series",
+      "name": "Rent-a-Girlfriend Season 5",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199029-8eMkhHlD62Ik.png",
+      "posterShape": "poster",
+      "description": "With his family's traditional spa resort trip underway, Kazuya Kinoshita has been unable to take his relationship further with his rental girlfriend Chizuru Ichinose. After receiving mixed signals from her, Kazuya comes to the decision to finally end their long-lasting facade upon returning to Tokyo.\n<br><br>\nMeanwhile, Kazuya's ex-girlfriend Mami Nanami is willing to do anything to break Chizuru's pretense with him. As Mami abruptly causes the couple's fake relationship to collapse in front of his family and friends, Kazuya will have to take immediate action if he wants to save his social life.\n<br><br>\n(Source: MAL Rewrite)\n<br><br>\n<i>Note: Kanojo, Okarishimasu 5th Season was streamed 2 days in advance of the TV broadcast on DMM TV beginning April 8, 2026. Regular broadcasting began on April 11, 2026.</i>",
+      "releaseInfo": "2026",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "runtime": "24 min",
+      "imdbRating": "6.2"
+    },
+    {
       "id": "kitsu:49118",
       "type": "series",
       "name": "Petals of Reincarnation",
@@ -530,21 +545,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "6.0"
-    },
-    {
-      "id": "kitsu:50182",
-      "type": "series",
-      "name": "Rent-a-Girlfriend Season 5",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199029-8eMkhHlD62Ik.png",
-      "posterShape": "poster",
-      "description": "With his family's traditional spa resort trip underway, Kazuya Kinoshita has been unable to take his relationship further with his rental girlfriend Chizuru Ichinose. After receiving mixed signals from her, Kazuya comes to the decision to finally end their long-lasting facade upon returning to Tokyo.\n<br><br>\nMeanwhile, Kazuya's ex-girlfriend Mami Nanami is willing to do anything to break Chizuru's pretense with him. As Mami abruptly causes the couple's fake relationship to collapse in front of his family and friends, Kazuya will have to take immediate action if he wants to save his social life.\n<br><br>\n(Source: MAL Rewrite)\n<br><br>\n<i>Note: Kanojo, Okarishimasu 5th Season was streamed 2 days in advance of the TV broadcast on DMM TV beginning April 8, 2026. Regular broadcasting began on April 11, 2026.</i>",
-      "releaseInfo": "2026",
-      "genres": [
-        "Comedy",
-        "Romance"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "6.2"
     },
     {
       "id": "kitsu:50320",

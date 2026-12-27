@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T00:29:32.292Z",
+  "updatedAt": "2026-12-27T01:11:05.922Z",
   "malToAniList": {
     "46488": {
       "cachedAt": 1796014935502,
@@ -6982,6 +6982,22 @@
     },
     "65485": {
       "cachedAt": 1797726500387,
+      "notFound": true
+    },
+    "65821": {
+      "cachedAt": 1798333863415,
+      "notFound": true
+    },
+    "65823": {
+      "cachedAt": 1798333855919,
+      "notFound": true
+    },
+    "65824": {
+      "cachedAt": 1798333858419,
+      "notFound": true
+    },
+    "65872": {
+      "cachedAt": 1798333865917,
       "notFound": true
     }
   },

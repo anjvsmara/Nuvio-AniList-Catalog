@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "lastSuccessfulCheckAt": 1798357555,
+  "lastSuccessfulCheckAt": 1798369244,
   "byAniListId": {
     "21": {
       "episode": 1180,
@@ -62,17 +62,13 @@
       "episode": 12,
       "airingAt": 1798277100
     },
-    "213657": {
-      "episode": 11,
-      "airingAt": 1797753600
-    },
-    "213658": {
-      "episode": 11,
-      "airingAt": 1797755400
-    },
     "216557": {
       "episode": 12,
       "airingAt": 1797640200
+    },
+    "219548": {
+      "episode": 1,
+      "airingAt": 1798362000
     }
   },
   "kitsuByAniListId": {
@@ -359,6 +355,10 @@
     "216895": {
       "cachedAt": 1797255039,
       "notFound": true
+    },
+    "219548": {
+      "cachedAt": 1798369244,
+      "kitsuId": "51168"
     }
   }
 }

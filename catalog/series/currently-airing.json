@@ -1,6 +1,22 @@
 {
   "metas": [
     {
+      "id": "kitsu:51168",
+      "type": "series",
+      "name": "Spirit Circle",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx219548-VaPHiy1b7U2X.jpg",
+      "posterShape": "poster",
+      "description": "Fuuta Okeya, a 14-year-old student, can see ghosts and wears a bandage on his left cheek to hide his striking birthmark. One day, a girl with a scar on her forehead named Kouko Ishigami, accompanied by a ghost of a tall and friendly man, transfers into his class.\n<br><br>\nFuuta quickly takes a liking to Kouko, wondering if it might be love at first sight. After waking up crying from a strange dream involving her, he feels a nostalgic connection to Kouko and becomes determined to befriend her. However, a chain of events forces Fuuta to reveal his birthmark to Kouko, to which she declares him to be the enemy of her life. A furious Kouko explains that the two are bound by reincarnation, and that Fuuta's birthmark is a curse she engraved on him in one of their past lives to recognize and eventually defeat him.\n<br><br>\nKouko brings out a circular object made of flames known as the \"spirit circle\" and attacks Fuuta, pushing him off a flight of stairs. As he falls, Fuuta is thrown back into the insight of one of his previous lives. Spirit Circle chronicles Fuuta's journey back and forth his several past lives as he gradually unravels the mysteries behind his apparent bad blood with Kouko.",
+      "releaseInfo": "2027",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Romance",
+        "Sci-Fi",
+        "Supernatural"
+      ]
+    },
+    {
       "id": "kitsu:50571",
       "type": "series",
       "name": "Onegai AiPri",
@@ -76,7 +92,7 @@
         "Adventure",
         "Fantasy"
       ],
-      "imdbRating": "5.7"
+      "imdbRating": "5.6"
     },
     {
       "id": "kitsu:50964",
@@ -140,7 +156,7 @@
         "Fantasy",
         "Romance"
       ],
-      "imdbRating": "7.0"
+      "imdbRating": "7.1"
     },
     {
       "id": "kitsu:50208",
@@ -207,36 +223,6 @@
       ],
       "runtime": "24 min",
       "imdbRating": "6.8"
-    },
-    {
-      "id": "kitsu:50822",
-      "type": "series",
-      "name": "Ace of the Diamond act II -Second Season-",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213658-D3BPJaqawLxS.png",
-      "posterShape": "poster",
-      "description": "Sequel to <i>Diamond no Ace act II: Second Season</i>.",
-      "releaseInfo": "2026",
-      "genres": [
-        "Sports"
-      ],
-      "runtime": "23 min",
-      "imdbRating": "8.4"
-    },
-    {
-      "id": "kitsu:50823",
-      "type": "series",
-      "name": "Mission: Yozakura Family Season 2 Part 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213657-ORNXVEBCjXaz.jpg",
-      "posterShape": "poster",
-      "description": "The second cour of the second season of <i>Yozakura-san Chi no Daisakusen</i>.",
-      "releaseInfo": "2026",
-      "genres": [
-        "Action",
-        "Comedy",
-        "Romance"
-      ],
-      "runtime": "24 min",
-      "imdbRating": "7.3"
     },
     {
       "id": "kitsu:50992",

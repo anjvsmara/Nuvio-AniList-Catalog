@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "lastSuccessfulCheckAt": 1798455246,
+  "lastSuccessfulCheckAt": 1798466442,
   "byAniListId": {
     "21": {
       "episode": 1180,
@@ -27,8 +27,8 @@
       "airingAt": 1798327800
     },
     "204011": {
-      "episode": 9,
-      "airingAt": 1797861600
+      "episode": 10,
+      "airingAt": 1798466400
     },
     "206523": {
       "episode": 39,
@@ -213,7 +213,7 @@
       "kitsuId": "51020"
     },
     "201910": {
-      "cachedAt": 1797255039,
+      "cachedAt": 1798466442,
       "notFound": true
     },
     "202079": {

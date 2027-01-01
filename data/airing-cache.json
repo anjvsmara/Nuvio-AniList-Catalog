@@ -1,10 +1,14 @@
 {
   "version": 2,
-  "lastSuccessfulCheckAt": 1798814089,
+  "lastSuccessfulCheckAt": 1798825554,
   "byAniListId": {
     "21": {
       "episode": 1180,
       "airingAt": 1790518560
+    },
+    "174427": {
+      "episode": 1,
+      "airingAt": 1798819200
     },
     "178868": {
       "episode": 10,
@@ -107,6 +111,10 @@
     "172192": {
       "cachedAt": 1796037005,
       "kitsuId": "48397"
+    },
+    "174427": {
+      "cachedAt": 1798825554,
+      "kitsuId": "48480"
     },
     "176314": {
       "cachedAt": 1796037005,

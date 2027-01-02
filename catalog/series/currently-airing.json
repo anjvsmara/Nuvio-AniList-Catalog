@@ -13,7 +13,8 @@
         "Ecchi",
         "Supernatural",
         "Thriller"
-      ]
+      ],
+      "imdbRating": "5.9"
     },
     {
       "id": "kitsu:50855",
@@ -26,7 +27,8 @@
       "genres": [
         "Fantasy",
         "Romance"
-      ]
+      ],
+      "imdbRating": "6.6"
     },
     {
       "id": "kitsu:50497",
